@@ -257,7 +257,7 @@ export function NovaAutomacaoSupervisionStep({
               onChange={(e) => setKeepCurrentAgent(e.target.checked)}
               className="size-4 rounded"
             />
-            <span className="text-sm">Manter corretor atual (não substituir responsável)</span>
+            <span className="text-sm">Manter consultor atual (não substituir responsável)</span>
           </label>
           <label className="flex items-center gap-3">
             <input

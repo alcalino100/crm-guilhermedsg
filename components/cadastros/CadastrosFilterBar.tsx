@@ -100,10 +100,10 @@ export function CadastrosFilterBar({
         <Select
           value={corretor}
           onChange={(e) => onChangeFilters({ corretor: e.target.value })}
-          aria-label="Filtrar por corretor"
+          aria-label="Filtrar por consultor"
           className="w-44 text-xs h-8"
         >
-          <option value="todos">Corretor: todos</option>
+          <option value="todos">Consultor: todos</option>
           {corretores.map((c) => (
             <option key={c.id} value={c.id}>
               {c.nome}

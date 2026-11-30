@@ -31,7 +31,7 @@ export default function AIAgentsList(){
       <div className="flex items-center justify-between">
         <div>
           <h1 className="font-display text-xl font-bold">IA Conversacional</h1>
-          <p className="text-sm text-muted-foreground">Gerencie agentes para reativação e follow-up (Patrícia)</p>
+          <p className="text-sm text-muted-foreground">Gerencie agentes para reativação e follow-up (Assistente IA)</p>
         </div>
         <Button onClick={()=>{
           const id=`ai_${Date.now()}`

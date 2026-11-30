@@ -15,7 +15,7 @@ export function DashboardFunilCharts({
   return (
     <div className="-mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
       <Card>
-        <CardHeader><CardTitle>Leads por corretor</CardTitle></CardHeader>
+        <CardHeader><CardTitle>Leads por consultor</CardTitle></CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={leadsPorCorretor}>

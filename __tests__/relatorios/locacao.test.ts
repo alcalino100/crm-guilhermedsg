@@ -177,8 +177,8 @@ describe("texto do bloco de Locação", () => {
     expect(texto).toContain("🏠 *LOCAÇÃO*")
     expect(texto).toContain("Novos leads de locação: 3")
     expect(texto).toContain("  - Ana: 2")
-    expect(texto).toContain("Locados no dia: 2 (comissão")
-    expect(texto).toContain("Funil em aberto (202): Novo 46 | Em atendimento 77 | Procurando imóvel 61 | Visita agendada 8 | Negociando 10")
+    expect(texto).toContain("Locados no dia: 2 (receita")
+    expect(texto).toContain("Funil em aberto (202): Novo 46 | Em atendimento 77 | Procurando serviço 61 | Reunião agendada 8 | Negociando 10")
     expect(texto).toContain("🔥 51 quentes | 225 mornos | 44 frios")
     expect(texto).toContain("Acumulado: 35 locados | 83 perdidos")
     expect(texto).toContain("  - 10:00 — Beto")
@@ -216,7 +216,7 @@ describe("relatório de Locação traz só a equipe de Locação", () => {
 
   it("no relatório completo (com blocos de vendas), o Tempo continua listando todos", () => {
     const texto = formatarRelatorioWhatsApp(dadosBase({ ...SECOES_PADRAO, locacao: true }))
-    expect(texto).toContain("5. TEMPO DOS CORRETORES NO CRM")
+    expect(texto).toContain("5. TEMPO DOS CONSULTORES NO CRM")
     expect(texto).toContain("• Daline: 24m")
     expect(texto).toContain("• Felipe Braga: 2m")
   })
@@ -247,7 +247,7 @@ describe("envio: cada destinatário recebe só os blocos dele", () => {
     for (const d of [kleber, ricardo]) {
       await enviarRelatorioParaDestinatario(supabaseDeEnvios(), {
         destinatario: d,
-        instanceName: "patricia-6c2875b4",
+        instanceName: "assistente-6c2875b4",
         origem: "automatico",
         dadosConsolidados: uniao,
         secoesGerais: SECOES_PADRAO,

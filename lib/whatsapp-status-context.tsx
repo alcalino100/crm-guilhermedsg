@@ -18,7 +18,7 @@ export interface WhatsAppInstance {
   criado_em?: string
   atualizado_em?: string
   corretorNome?: string
-  isPatricia?: boolean
+  isIA?: boolean
 }
 
 export interface ReconnectTarget {
@@ -36,8 +36,8 @@ interface WhatsAppStatusContextType {
   myInstanceDisconnected: boolean
   disconnectedInstances: WhatsAppInstance[]
   connectedInstances: WhatsAppInstance[]
-  patriciaInstances: WhatsAppInstance[]
-  patriciaDisconnected: boolean
+  iaInstances: WhatsAppInstance[]
+  iaDisconnected: boolean
   isGestor: boolean
   soundEnabled: boolean
   toggleSound: () => void
@@ -149,9 +149,9 @@ export function WhatsAppStatusProvider({ children }: { children: React.ReactNode
       if (Array.isArray(json.data)) {
         const mapped: WhatsAppInstance[] = json.data.map((item: any) => ({
           ...item,
-          isPatricia:
-            item.instance_name?.toLowerCase().includes("patricia") ||
-            item.corretorNome?.toLowerCase().includes("patricia"),
+          isIA:
+            item.instance_name?.toLowerCase().includes("assistente") ||
+            item.corretorNome?.toLowerCase().includes("assistente"),
         }))
         setInstances(mapped)
       }
@@ -199,14 +199,14 @@ export function WhatsAppStatusProvider({ children }: { children: React.ReactNode
                 const nome = current?.corretorNome ?? newRow.instance_name
                 const isMyInst = user?.id && current?.corretor_id === user.id
                 const isPat =
-                  newRow.instance_name?.toLowerCase().includes("patricia") ||
-                  nome.toLowerCase().includes("patricia")
+                  newRow.instance_name?.toLowerCase().includes("assistente") ||
+                  nome.toLowerCase().includes("assistente")
 
                 if (isMyInst) {
                   toast("🚨 Seu WhatsApp foi desconectado! Reconecte para continuar recebendo leads.", "error")
                 } else if (isGestor) {
                   if (isPat) {
-                    toast("🚨 URGENTE: O WhatsApp da Patricia (IA) desconectou!", "error")
+                    toast("🚨 URGENTE: O WhatsApp do Assistente IA desconectou!", "error")
                   } else {
                     toast(`🚨 WhatsApp de ${nome} desconectou!`, "error")
                   }
@@ -224,9 +224,9 @@ export function WhatsAppStatusProvider({ children }: { children: React.ReactNode
                   return {
                     ...item,
                     ...newRow,
-                    isPatricia:
-                      newRow.instance_name?.toLowerCase().includes("patricia") ||
-                      item.corretorNome?.toLowerCase().includes("patricia"),
+                    isIA:
+                      newRow.instance_name?.toLowerCase().includes("assistente") ||
+                      item.corretorNome?.toLowerCase().includes("assistente"),
                   }
                 }
                 return item
@@ -327,13 +327,13 @@ export function WhatsAppStatusProvider({ children }: { children: React.ReactNode
     return instances.filter((i) => i.status === "conectado")
   }, [instances])
 
-  const patriciaInstances = useMemo(() => {
-    return instances.filter((i) => i.isPatricia)
+  const iaInstances = useMemo(() => {
+    return instances.filter((i) => i.isIA)
   }, [instances])
 
-  const patriciaDisconnected = useMemo(() => {
-    return patriciaInstances.some((i) => i.status !== "conectado")
-  }, [patriciaInstances])
+  const iaDisconnected = useMemo(() => {
+    return iaInstances.some((i) => i.status !== "conectado")
+  }, [iaInstances])
 
   return (
     <WhatsAppStatusCtx.Provider
@@ -345,8 +345,8 @@ export function WhatsAppStatusProvider({ children }: { children: React.ReactNode
         myInstanceDisconnected,
         disconnectedInstances,
         connectedInstances,
-        patriciaInstances,
-        patriciaDisconnected,
+        iaInstances,
+        iaDisconnected,
         isGestor,
         soundEnabled,
         toggleSound,

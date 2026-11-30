@@ -187,7 +187,7 @@ export function ProximosEnviosFeedSection({
                             </Badge>
                           </div>
                           <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                            Corretor: {userName(job.assigned_agent_id ?? "")} · Agendado para {fmtDateTime(job.scheduled_at)}
+                            Consultor: {userName(job.assigned_agent_id ?? "")} · Agendado para {fmtDateTime(job.scheduled_at)}
                           </p>
                         </div>
 

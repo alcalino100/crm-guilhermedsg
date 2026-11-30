@@ -80,10 +80,10 @@ export const DEFAULT_LIMITS_CONFIG: AutomationLimitsConfig = {
 
 export function formatCancelRule(key: string): string {
   const map: Record<string, string> = {
-    cancel_on_manual_message: "Corretor enviou mensagem manual",
-    cancel_on_note: "Corretor adicionou observação",
+    cancel_on_manual_message: "Consultor enviou mensagem manual",
+    cancel_on_note: "Consultor adicionou observação",
     cancel_on_stage_change: "Lead mudou de etapa no kanban",
-    cancel_on_responsible_change: "Corretor responsável alterado",
+    cancel_on_responsible_change: "Consultor responsável alterado",
     cancel_on_temperature_change: "Temperatura do lead alterada",
     cancel_on_tag_removed: "Tag removida do lead",
     cancel_on_stage_left: "Lead saiu da etapa Novo Lead",
@@ -113,7 +113,7 @@ export function renderPreviewMessage(content: string): string {
   msg = msg.replaceAll("{{nome_lead}}", "Maria Silva")
   msg = msg.replaceAll("{{primeiro_nome}}", "Maria")
   msg = msg.replaceAll("{{nome_corretor}}", "João Santos")
-  msg = msg.replaceAll("{{nome_imobiliaria}}", "Sua Imobiliária")
+  msg = msg.replaceAll("{{nome_imobiliaria}}", "Sua Agência")
   msg = msg.replaceAll("{{cidade_lead}}", "Presidente Prudente")
   msg = msg.replaceAll("{{empreendimento_interesse}}", "Residencial Parque")
   msg = msg.replaceAll("{{origem_lead}}", "Tráfego Pago")

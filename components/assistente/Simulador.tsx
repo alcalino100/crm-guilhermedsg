@@ -89,7 +89,7 @@ export function Simulador() {
         <div className="flex flex-wrap items-center gap-2 border-b border-border bg-emerald-600 px-4 py-3 text-white">
           <Bot className="size-5" />
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold">Assistente Colucci</p>
+            <p className="text-sm font-semibold">Assistente GA Gestão de Tráfego</p>
             <p className="text-xs text-emerald-50">simulação · dados fictícios</p>
           </div>
           <Button size="sm" variant="outline" className="border-white/40 bg-transparent text-white hover:bg-white/10" onClick={() => reiniciar()}>

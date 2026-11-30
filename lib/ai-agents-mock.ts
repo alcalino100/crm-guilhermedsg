@@ -23,8 +23,8 @@ export type AIAgent = {
 export const mockAgents: AIAgent[] = [
   {
     id: "ai_patricia_01",
-    name: "Patrícia - Reativação",
-    description: "IA para reativação de base da Patrícia (Tráfego Pago)",
+    name: "Assistente IA - Reativação",
+    description: "IA para reativação de base da Assistente IA (Tráfego Pago)",
     botTemplate: "vendas",
     channels: ["whatsapp"],
     responseMode: "auto",
@@ -32,10 +32,10 @@ export const mockAgents: AIAgent[] = [
     messageCap: 10,
     isActive: true,
     systemPrompt: "Você é uma assistente especialista em reativação de leads frios de Tráfego Pago...",
-    additionalInstructions: "Sempre ofereça visita, nunca prometa desconto sem autorização.",
+    additionalInstructions: "Sempre ofereça uma reunião, nunca prometa desconto sem autorização.",
     brandVoice: "Profissional, acolhedora, objetiva",
-    goals: [{ id:"g1", name:"Agendar visita", type:"booking", prompt:"Pergunte disponibilidade para visita"}],
-    knowledgeBase: { id:"kb1", name:"Base de imóveis", documents: [{id:"d1", name:"tabela_imoveis.pdf", type:"pdf"}] }
+    goals: [{ id:"g1", name:"Agendar reunião", type:"booking", prompt:"Pergunte disponibilidade para reunião"}],
+    knowledgeBase: { id:"kb1", name:"Base de serviços", documents: [{id:"d1", name:"tabela_servicos.pdf", type:"pdf"}] }
   },
   {
     id: "ai_geral_02",

@@ -31,7 +31,7 @@ export function formatarRelatorioWhatsApp(dados: RelatorioDiaDados): string {
   // -------------------------------------------------------------
   if (secoesAtivas.trafego) {
     const linhas: string[] = [
-      `🎯 *1. TRÁFEGO PAGO POR CORRETOR*`,
+      `🎯 *1. TRÁFEGO PAGO POR CONSULTOR*`,
       `• Novos leads: ${trafego.totalLeadsNovos} (${trafego.totalTelefonesUnicos} contatos únicos)`,
     ]
 
@@ -46,7 +46,7 @@ export function formatarRelatorioWhatsApp(dados: RelatorioDiaDados): string {
     if (trafego.corretoresSemLeads.length > 0) {
       linhas.push(`• Sem leads no dia: ${trafego.corretoresSemLeads.join(", ")}`)
     } else if (trafego.porCorretor.length > 0) {
-      linhas.push(`• Sem leads no dia: todos os corretores ativos receberam leads`)
+      linhas.push(`• Sem leads no dia: todos os consultores ativos receberam leads`)
     }
 
     if (trafego.reengajadosAnuncioAntigos !== null) {
@@ -85,13 +85,13 @@ export function formatarRelatorioWhatsApp(dados: RelatorioDiaDados): string {
       `• Responderam e foram para IA: ${ia.responderamParaIA}`,
       `• IA assumiu atendimento: ${ia.iaAssumiuAtendimento}`,
       `• IA escalou para humano (handoff): ${ia.iaEscalouParaHumano}`,
-      `• Visitas agendadas pela IA: ${ia.visitasAgendadasIA}`,
+      `• Reuniões agendadas pela IA: ${ia.visitasAgendadasIA}`,
     ]
 
     if (ia.porCorretor.length > 0) {
-      linhas.push(`• Atendimentos por corretor:`)
+      linhas.push(`• Atendimentos por consultor:`)
       for (const c of ia.porCorretor) {
-        linhas.push(`  - ${c.corretorNome}: ${c.leadsAtendidosIA} atendidos${c.visitasAgendadasIA > 0 ? ` (${c.visitasAgendadasIA} visitas)` : ""}`)
+        linhas.push(`  - ${c.corretorNome}: ${c.leadsAtendidosIA} atendidos${c.visitasAgendadasIA > 0 ? ` (${c.visitasAgendadasIA} reuniões)` : ""}`)
       }
     }
 
@@ -119,7 +119,7 @@ export function formatarRelatorioWhatsApp(dados: RelatorioDiaDados): string {
     linhas.push(`• Vão reaparecer hoje: ${arquivados.vaoReaparecerHoje}`)
 
     if (arquivados.porCorretor.length > 0) {
-      linhas.push(`• Movimentação por corretor:`)
+      linhas.push(`• Movimentação por consultor:`)
       for (const c of arquivados.porCorretor) {
         const partes: string[] = []
         if (c.arquivados > 0) partes.push(`${c.arquivados} arquivados`)
@@ -139,7 +139,7 @@ export function formatarRelatorioWhatsApp(dados: RelatorioDiaDados): string {
       ? `⏱️ *TEMPO DA EQUIPE DE LOCAÇÃO NO CRM*`
       : tempo.incluiuGestores
         ? `⏱️ *5. TEMPO DA EQUIPE NO CRM*`
-        : `⏱️ *5. TEMPO DOS CORRETORES NO CRM*`
+        : `⏱️ *5. TEMPO DOS CONSULTORES NO CRM*`
     const linhas: string[] = [titulo]
 
     // Relatório de Locação: só a equipe de Locação (nada de corretores de vendas)
@@ -175,15 +175,15 @@ export function formatarRelatorioWhatsApp(dados: RelatorioDiaDados): string {
     }
     linhas.push(`• Entraram em negociação: ${locacao.negociacoesIniciadas}`)
     linhas.push(
-      `• Locados no dia: ${locacao.locadosNoDia}${locacao.locadosNoDia > 0 && locacao.comissaoLocadosNoDia > 0 ? ` (comissão ${brl(locacao.comissaoLocadosNoDia)})` : ""}`
+      `• Locados no dia: ${locacao.locadosNoDia}${locacao.locadosNoDia > 0 && locacao.comissaoLocadosNoDia > 0 ? ` (receita ${brl(locacao.comissaoLocadosNoDia)})` : ""}`
     )
     linhas.push(
       `• Contratos assinados: ${locacao.contratosAssinados}${locacao.contratosAssinados > 0 && locacao.valorAluguelContratos > 0 ? ` (aluguéis somam ${brl(locacao.valorAluguelContratos)})` : ""}`
     )
-    linhas.push(`• Visitas registradas no dia: ${locacao.visitasRegistradasNoDia}`)
+    linhas.push(`• Reuniões registradas no dia: ${locacao.visitasRegistradasNoDia}`)
 
     const quando = locacao.diaVisitas && locacao.diaVisitas !== hojeYmdBRT() ? formatarDataBr(locacao.diaVisitas) : "hoje"
-    linhas.push(`• Visitas agendadas para ${quando}: ${locacao.visitasAgendadasTotal}`)
+    linhas.push(`• Reuniões agendadas para ${quando}: ${locacao.visitasAgendadasTotal}`)
     for (const v of locacao.visitasAgendadas) {
       linhas.push(`  - ${v.horario} — ${v.corretorNome}${v.leadNome ? ` com ${v.leadNome}` : ""}`)
     }
@@ -193,7 +193,7 @@ export function formatarRelatorioWhatsApp(dados: RelatorioDiaDados): string {
 
     const f = locacao.funil
     linhas.push(
-      `• Funil em aberto (${locacao.totalEmAberto}): Novo ${f.novo} | Em atendimento ${f.emAtendimento} | Procurando imóvel ${f.procurandoImovel} | Visita agendada ${f.visitaAgendada} | Negociando ${f.negociando}`
+      `• Funil em aberto (${locacao.totalEmAberto}): Novo ${f.novo} | Em atendimento ${f.emAtendimento} | Procurando serviço ${f.procurandoImovel} | Reunião agendada ${f.visitaAgendada} | Negociando ${f.negociando}`
     )
     linhas.push(
       `• Temperatura (em aberto): 🔥 ${locacao.temperatura.quente} quentes | ${locacao.temperatura.morno} mornos | ${locacao.temperatura.frio} frios`
@@ -208,7 +208,7 @@ export function formatarRelatorioWhatsApp(dados: RelatorioDiaDados): string {
   for (const b of finais) if (b) blocos.push(b)
 
   // Rodapé
-  blocos.push(`_CRM Colucci • Relatório Automático_`)
+  blocos.push(`_CRM • Relatório Automático_`)
 
   return blocos.join("\n\n")
 }

@@ -44,7 +44,7 @@ export default function AuditReconciliation({ reconciliacoes, corretores, totais
         {/* ROAS Real em Comissão */}
         <div className="rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/10 via-card to-card p-4 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">ROAS Real (Comissão)</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">ROAS Real (Receita)</span>
             <span className="flex size-8 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600">
               <TrendingUp className="size-4.5" />
             </span>
@@ -53,7 +53,7 @@ export default function AuditReconciliation({ reconciliacoes, corretores, totais
             {totais.roasComissaoGeral.toFixed(2)}x
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Comissão gerada: <strong className="text-foreground">{brl2(totais.comissaoTotalFechada)}</strong>
+            Receita gerada: <strong className="text-foreground">{brl2(totais.comissaoTotalFechada)}</strong>
           </p>
           <div className="mt-2 text-[11px] text-emerald-700">
             Retorno direto sobre R$ {totais.gastoTotalMeta.toFixed(0)} investidos
@@ -63,7 +63,7 @@ export default function AuditReconciliation({ reconciliacoes, corretores, totais
         {/* Faturamento Total em VGV Fechado */}
         <div className="rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-card to-card p-4 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">VGV Fechado</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Valor fechado Fechado</span>
             <span className="flex size-8 items-center justify-center rounded-xl bg-primary/15 text-primary">
               <CircleDollarSign className="size-4.5" />
             </span>
@@ -75,7 +75,7 @@ export default function AuditReconciliation({ reconciliacoes, corretores, totais
             Contratos: <strong className="text-foreground">{totais.fechamentosTotal} fechados</strong>
           </p>
           <div className="mt-2 text-[11px] text-primary">
-            ROAS VGV: <strong>{totais.roasVgvGeral.toFixed(1)}x</strong> do valor investido
+            ROAS Valor fechado: <strong>{totais.roasVgvGeral.toFixed(1)}x</strong> do valor investido
           </div>
         </div>
 
@@ -94,7 +94,7 @@ export default function AuditReconciliation({ reconciliacoes, corretores, totais
             Custo real por venda ou locação concluída
           </p>
           <div className="mt-2 text-[11px] text-muted-foreground">
-            CPV (Custo por Visita): <strong className="text-foreground">{totais.cpvRealMedio > 0 ? brl2(totais.cpvRealMedio) : "—"}</strong>
+            CPV (Custo por Reunião): <strong className="text-foreground">{totais.cpvRealMedio > 0 ? brl2(totais.cpvRealMedio) : "—"}</strong>
           </div>
         </div>
 
@@ -128,7 +128,7 @@ export default function AuditReconciliation({ reconciliacoes, corretores, totais
                 Funil Real de Tráfego Pago (Auditoria Meta × CRM)
               </CardTitle>
               <p className="text-xs text-muted-foreground">
-                Do primeiro clique no anúncio até o contrato assinado e comissão faturada
+                Do primeiro clique no anúncio até o contrato assinado e receita faturada
               </p>
             </div>
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -164,7 +164,7 @@ export default function AuditReconciliation({ reconciliacoes, corretores, totais
 
             {/* Etapa 4: Visitas Agendadas/Feitas */}
             <div className="flex flex-col rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 text-center">
-              <span className="text-[11px] uppercase tracking-wide text-amber-600 font-semibold">4. Visitas</span>
+              <span className="text-[11px] uppercase tracking-wide text-amber-600 font-semibold">4. Reuniões</span>
               <p className="mt-1 text-xl font-bold tabular-nums text-amber-600">{fmt(totais.visitasTotal)}</p>
               <span className="mt-1 text-[11px] text-muted-foreground">
                 {totais.leadsTotalCrm > 0 ? `${((totais.visitasTotal / totais.leadsTotalCrm) * 100).toFixed(1)}% dos leads` : "—"}
@@ -176,13 +176,13 @@ export default function AuditReconciliation({ reconciliacoes, corretores, totais
               <span className="text-[11px] uppercase tracking-wide text-emerald-600 font-semibold">5. Fechamentos</span>
               <p className="mt-1 text-xl font-bold tabular-nums text-emerald-600">{fmt(totais.fechamentosTotal)}</p>
               <span className="mt-1 text-[11px] text-muted-foreground">
-                {totais.visitasTotal > 0 ? `${((totais.fechamentosTotal / totais.visitasTotal) * 100).toFixed(0)}% das visitas` : "—"}
+                {totais.visitasTotal > 0 ? `${((totais.fechamentosTotal / totais.visitasTotal) * 100).toFixed(0)}% das reuniões` : "—"}
               </span>
             </div>
 
             {/* Etapa 6: Comissão Gerada */}
             <div className="flex flex-col rounded-xl border border-emerald-600/30 bg-emerald-600/10 p-3 text-center">
-              <span className="text-[11px] uppercase tracking-wide text-emerald-700 font-semibold">6. Comissão</span>
+              <span className="text-[11px] uppercase tracking-wide text-emerald-700 font-semibold">6. Receita</span>
               <p className="mt-1 text-lg font-bold tabular-nums text-emerald-700">{brl(totais.comissaoTotalFechada)}</p>
               <span className="mt-1 text-[11px] font-semibold text-emerald-700">{totais.roasComissaoGeral.toFixed(1)}x de retorno</span>
             </div>
@@ -200,7 +200,7 @@ export default function AuditReconciliation({ reconciliacoes, corretores, totais
                 Auditoria de Campanhas — Meta vs. CRM
               </CardTitle>
               <p className="text-xs text-muted-foreground">
-                Cruzamento de gastos do Meta com conversões reais no funil da imobiliária
+                Cruzamento de gastos do Meta com conversões reais no funil da agência
               </p>
             </div>
 
@@ -253,9 +253,9 @@ export default function AuditReconciliation({ reconciliacoes, corretores, totais
                   <th className="py-3 pr-3 text-right">Leads Meta</th>
                   <th className="py-3 pr-3 text-right">Leads CRM</th>
                   <th className="py-3 pr-3 text-right">CPL Real</th>
-                  <th className="py-3 pr-3 text-right">Visitas</th>
+                  <th className="py-3 pr-3 text-right">Reuniões</th>
                   <th className="py-3 pr-3 text-right">Fechamentos</th>
-                  <th className="py-3 pr-3 text-right">Comissão Real</th>
+                  <th className="py-3 pr-3 text-right">Receita Real</th>
                   <th className="py-3 pr-3 text-right">ROAS Real</th>
                   <th className="py-3 pr-4 text-center">Diagnóstico</th>
                 </tr>
@@ -338,10 +338,10 @@ export default function AuditReconciliation({ reconciliacoes, corretores, totais
             <div>
               <CardTitle className="text-base font-bold flex items-center gap-2">
                 <UserCheck className="size-5 text-primary" />
-                Performance de Conversão por Corretor (Tráfego Pago)
+                Performance de Conversão por Consultor (Tráfego Pago)
               </CardTitle>
               <p className="text-xs text-muted-foreground">
-                Quais corretores convertem melhor os leads vindos dos anúncios do Meta
+                Quais consultores convertem melhor os leads vindos dos anúncios do Meta
               </p>
             </div>
             <Award className="size-5 text-muted-foreground/60" />
@@ -352,14 +352,14 @@ export default function AuditReconciliation({ reconciliacoes, corretores, totais
             <table className="w-full text-left text-xs">
               <thead className="bg-muted/40 text-[11px] font-semibold text-muted-foreground border-b border-border">
                 <tr>
-                  <th className="py-3 pl-4 pr-3">Corretor</th>
+                  <th className="py-3 pl-4 pr-3">Consultor</th>
                   <th className="py-3 pr-3 text-right">Leads Recebidos</th>
-                  <th className="py-3 pr-3 text-right">Visitas Realizadas</th>
-                  <th className="py-3 pr-3 text-right">Taxa Visita/Lead</th>
+                  <th className="py-3 pr-3 text-right">Reuniões Realizadas</th>
+                  <th className="py-3 pr-3 text-right">Taxa Reunião/Lead</th>
                   <th className="py-3 pr-3 text-right">Fechamentos</th>
                   <th className="py-3 pr-3 text-right">Taxa Fechamento</th>
-                  <th className="py-3 pr-3 text-right">VGV Fechado</th>
-                  <th className="py-3 pr-4 text-right">Comissão Gerada</th>
+                  <th className="py-3 pr-3 text-right">Valor fechado Fechado</th>
+                  <th className="py-3 pr-4 text-right">Receita Gerada</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/60 tabular-nums">
@@ -387,7 +387,7 @@ export default function AuditReconciliation({ reconciliacoes, corretores, totais
                 {corretores.length === 0 && (
                   <tr>
                     <td colSpan={8} className="py-6 text-center text-muted-foreground">
-                      Nenhum corretor com leads de tráfego pago no período.
+                      Nenhum consultor com leads de tráfego pago no período.
                     </td>
                   </tr>
                 )}

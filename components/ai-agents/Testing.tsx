@@ -12,7 +12,7 @@ export function Testing({ id }: { id: string }){
   const update = useAIAgentsStore(s=> s.updateAgent)
   const [convId, setConvId] = useState<string|null>(null)
   const [historico, setHistorico] = useState<Turn[]>([])
-  const [msg, setMsg] = useState("Olá, ainda tem aquele apê de 2 quartos?")
+  const [msg, setMsg] = useState("Olá, vocês fazem gestão de tráfego para e-commerce?")
   const [loading, setLoading] = useState(false)
   const [validado, setValidado] = useState<null|"aprovado"|"reprovado">(null)
   const [diversao, setDiversao] = useState(30) // 0 sério, 100 divertido
@@ -48,7 +48,7 @@ export function Testing({ id }: { id: string }){
       if(isFirstTurn){
         const tom = diversao>60 ? "😄 super descontraída e divertida" : diversao>30 ? "acolhedora e leve" : "profissional e objetiva"
         const extra = infoExtra ? `\n[Info extra considerada: ${infoExtra}]` : ""
-        setHistorico(h=> [...h, { role:"ia", content:`[Mock IA ${agent.name} - ${tom}] Olá! Entendi: "${textoEnviado}". Posso te ajudar com visita?${extra} (erro real: ${e.message})`, meta:{tokens:42, model:"mock"}}])
+        setHistorico(h=> [...h, { role:"ia", content:`[Mock IA ${agent.name} - ${tom}] Olá! Entendi: "${textoEnviado}". Posso te ajudar com reunião?${extra} (erro real: ${e.message})`, meta:{tokens:42, model:"mock"}}])
       } else {
         setHistorico(h=> [...h, { role:"ia", content:`[Erro IA] ${e.message} — tente novamente ou troque o modelo em Bot Settings.`, meta:{tokens:0, model:"erro"}}])
       }
@@ -115,7 +115,7 @@ export function Testing({ id }: { id: string }){
             <CardContent className="grid gap-1.5">
               {[
                 "Olá, qual o valor?",
-                "Ainda tem o apê da Vila Mariana?",
+                "Qual o valor do plano de gestão de tráfego?",
                 "Quero falar com humano",
                 "QUERO FALAR COM ALGUEM!!!",
                 "Não tenho interesse",

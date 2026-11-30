@@ -33,7 +33,7 @@ export async function executarAutoCura(): Promise<void> {
       })
     }
 
-    // Conexão zerada fora do app? Restaura para a instância da IA (Patricia).
+    // Conexão zerada fora do app? Restaura para a instância da IA (Assistente IA).
     const { data: autosCfg } = await wsupabase
       .from("automations")
       .select("id,name,whatsapp_connection_id,trigger_type,trigger_config")

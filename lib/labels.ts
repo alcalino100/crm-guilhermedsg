@@ -9,7 +9,7 @@ export const AUDIT_TIPO_LABEL: Record<AuditTipo, string> = {
   criacao: "Criação",
   edicao: "Edição",
   etapa: "Mudança de etapa",
-  visita: "Visita agendada",
+  visita: "Reunião agendada",
   proposta: "Proposta",
   fechamento: "Fechamento",
   exclusao: "Exclusão",
@@ -21,7 +21,7 @@ export const AUDIT_TIPO_LABEL: Record<AuditTipo, string> = {
   arquivamento: "Arquivamento",
   locacao_criacao: "Criação (Locação)",
   locacao_exclusao: "Exclusão (Locação)",
-  locacao_visita: "Visita agendada (Locação)",
+  locacao_visita: "Reunião agendada (Locação)",
 }
 export const AUDIT_TIPO_VARIANT: Record<AuditTipo, string> = {
   criacao: "green",
@@ -94,11 +94,11 @@ export const STATUS_LABEL: Record<LeadStatus, string> = {
   "atendimento_ia": "Atendimento IA",
   "atendimento_humano": "Aguardando Atendimento",
   "em_followup": "Em Follow-up",
-  "escolhendo opcoes": "Separando Opções",
-  "imovel necessidade": "Imóvel - Necessidade",
-  permuta: "Permuta",
-  "visita agendada": "Visita Agendada",
-  negociando: "Negociando",
+  "escolhendo opcoes": "Briefing",
+  "imovel necessidade": "(não usado)",
+  permuta: "(não usado)",
+  "visita agendada": "Reunião Agendada",
+  negociando: "Proposta / Negociando",
   fechado: "Fechado",
   perdido: "Perdido",
 }
@@ -129,7 +129,7 @@ export const STATUS_ACCENT: Record<LeadStatus, string> = {
   "imovel necessidade": "#0d9488",
   permuta: "#9333ea",
   "visita agendada": "#f59e0b",
-  negociando: "#b22222",
+  negociando: "#e5e5e5",
   fechado: "#16a34a",
   perdido: "#a1a1aa",
 }

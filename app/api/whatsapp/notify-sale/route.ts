@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     "",
     `👤 Cliente: ${nome}`,
     `💰 Valor: ${brl(valor)}`,
-    `🧑‍💼 Corretor: ${corretorNome ?? "—"}`,
+    `🧑‍💼 Consultor: ${corretorNome ?? "—"}`,
     `🏷️ Ref: ${refFechamento ?? "—"}`,
   ].join("\n")
 

@@ -243,14 +243,14 @@ RESUMO EXECUTIVO & AUDITORIA FINANCEIRA REAL (CRM COLUCCI):
 - Taxa de discrepância (perda de leads): ${discrepancia}%
 - CPL Meta (reportado): R$ ${cplMeta}
 - CPL Real (base CRM): R$ ${cplReal}
-- Visitas agendadas/realizadas no CRM: ${totalVisitas}
-- CPV Real (Custo por Visita): R$ ${cpvReal}
+- Reuniões agendadas/realizadas no CRM: ${totalVisitas}
+- CPV Real (Custo por Reunião): R$ ${cpvReal}
 - Negócios/Vendas Fechadas: ${totalFechamentos}
 - CAC Real (Custo de Aquisição por Venda): R$ ${cacReal}
-- VGV Total Fechado: R$ ${totalVgv.toFixed(2)}
-- Comissão Real Gerada para Imobiliária: R$ ${totalComissao.toFixed(2)}
-- ROAS Real em Comissão: ${roasComissao}x (retorno direto em dinheiro sobre o valor investido)
-- ROAS em VGV: ${roasVgv}x
+- Valor fechado Total Fechado: R$ ${totalVgv.toFixed(2)}
+- Receita Real Gerada para Agência: R$ ${totalComissao.toFixed(2)}
+- ROAS Real em Receita: ${roasComissao}x (retorno direto em dinheiro sobre o valor investido)
+- ROAS em Valor fechado: ${roasVgv}x
 - Campanhas com gasto: ${campanhasContext.length}
 - Anúncios individuais com gasto: ${adsContext.length}
 
@@ -266,9 +266,9 @@ ${adsStr || "(nenhum com dados)"}`
         logger.error("GEMINI_API_KEY parece inválida (muito curta)")
       } else {
         try {
-          const sistema = `Você é o consultor executivo de tráfego e inteligência de vendas da Imobiliária Colucci.
+          const sistema = `Você é o consultor executivo de tráfego e inteligência de vendas da GA Gestão de Tráfego.
 Responda EM PORTUGUÊS BRASILEIRO. Seja direto, cirúrgico e profissional — NÃO cumprimente, NÃO se apresente.
-Vá direto aos dados reais de ROAS, VGV, comissões, visitas e gargalos.
+Vá direto aos dados reais de ROAS, Valor fechado, receitas, reuniões e gargalos.
 Mencione números e valores exatos em R$, destacando retorno sobre investimento e eficácia do funil.`
 
           const gemBody = {

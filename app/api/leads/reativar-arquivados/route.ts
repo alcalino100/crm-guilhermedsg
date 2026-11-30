@@ -203,7 +203,7 @@ async function processarReativacao(request: Request) {
       reatribuido = true
     }
 
-    const corretorNome = usuariosMap.get(corretorDestinoId || "")?.nome || "Corretor"
+    const corretorNome = usuariosMap.get(corretorDestinoId || "")?.nome || "Consultor"
     const novoCount = (Number(lead.reativacoes_count) || 0) + 1
     const agoraIso = new Date().toISOString()
 
@@ -249,7 +249,7 @@ async function processarReativacao(request: Request) {
           lead_nome: lead.nome,
           usuario_nome: "Sistema (Reativação Automática)",
           tipo: "reativacao",
-          descricao: `Lead reativado automaticamente pelo cronograma de hibernação na data prevista (${hojeBrasilia}).${reatribuido ? " Corretor original inativo; redistribuído." : ""}`,
+          descricao: `Lead reativado automaticamente pelo cronograma de hibernação na data prevista (${hojeBrasilia}).${reatribuido ? " Consultor original inativo; redistribuído." : ""}`,
           referencias: lead.referencias ? JSON.stringify(lead.referencias) : null,
           motivo: lead.motivo_arquivamento || "Hibernação programada concluída",
           criado_em: agoraIso,

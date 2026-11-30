@@ -114,7 +114,7 @@ export async function transicaoRespostaAutomacao(leadId: string, texto: string):
     const nome = String((lead as { nome?: unknown }).nome ?? "Lead")
     const motivo = recusa
       ? `respondeu "NÃO" à reativação — vai para nova tentativa (follow-up)`
-      : `respondeu à automação — Patricia assume em "Atendimento IA"`
+      : `respondeu à automação — Assistente IA assume em "Atendimento IA"`
 
     try {
       const obs = `${String((lead as { observacoes?: unknown }).observacoes ?? "").trim()}\n[Automação] ${nome} ${motivo}.`.trim().slice(-6000)
@@ -245,7 +245,7 @@ export async function reengajarOuCriarLeadTráfego(params: {
     )
 
     const agoraBr = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })
-    const reengajamentoMsg = `\n\n[${agoraBr}] Lead reengajado através do anúncio vinculado ao Tráfego Pago no WhatsApp de ${corretorNome}.${referenciaExtraida ? ` Imóvel ref. ${referenciaExtraida}.` : ""}${nomeCampanha ? ` Campanha: ${nomeCampanha}.` : ""}${clique?.utm_campaign ? ` UTM: ${clique.utm_campaign}.` : ""}`
+    const reengajamentoMsg = `\n\n[${agoraBr}] Lead reengajado através do anúncio vinculado ao Tráfego Pago no WhatsApp de ${corretorNome}.${referenciaExtraida ? ` Serviço ref. ${referenciaExtraida}.` : ""}${nomeCampanha ? ` Campanha: ${nomeCampanha}.` : ""}${clique?.utm_campaign ? ` UTM: ${clique.utm_campaign}.` : ""}`
     const obsAtualizada = `${existenteDoCorretor.observacoes || ""}${reengajamentoMsg}`.trim()
 
     const statusReativar = ["perdido", "frio", "em_followup", "em_automacao", "arquivado"].includes(existenteDoCorretor.status)
@@ -326,7 +326,7 @@ export async function reengajarOuCriarLeadTráfego(params: {
     const partesObs: string[] = [
       `Lead criado automaticamente através do anúncio vinculado ao Tráfego Pago no WhatsApp de ${corretorNome}.`,
     ]
-    if (referenciaExtraida) partesObs.push(`Imóvel de interesse: ref. ${referenciaExtraida}`)
+    if (referenciaExtraida) partesObs.push(`Serviço de interesse: ref. ${referenciaExtraida}`)
     if (nomeAnuncio || anuncioTitulo) partesObs.push(`Anúncio: ${nomeAnuncio || anuncioTitulo}`)
     if (nomeCampanha) partesObs.push(`Campanha: ${nomeCampanha}`)
     if (nomeConjunto) partesObs.push(`Conjunto: ${nomeConjunto}`)

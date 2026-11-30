@@ -11,8 +11,8 @@ const COMISSAO_PCT = 0.05
 const FUNIL_STAGES: { status: LeadStatus; label: string; icon: any; color: string; gradient: string }[] = [
   { status: "novo", label: "Leads Cadastrados", icon: Users, color: "#0ea5e9", gradient: "from-sky-400 to-sky-500" },
   { status: "em_atendimento", label: "Em Atendimento", icon: MessageCircle, color: "#4f46e5", gradient: "from-indigo-400 to-indigo-500" },
-  { status: "escolhendo opcoes", label: "Separando Opções", icon: Search, color: "#6366f1", gradient: "from-violet-400 to-violet-500" },
-  { status: "visita agendada", label: "Visita Agendada", icon: MapPin, color: "#f59e0b", gradient: "from-amber-400 to-amber-500" },
+  { status: "escolhendo opcoes", label: "Briefing", icon: Search, color: "#6366f1", gradient: "from-violet-400 to-violet-500" },
+  { status: "visita agendada", label: "Reunião Agendada", icon: MapPin, color: "#f59e0b", gradient: "from-amber-400 to-amber-500" },
   { status: "negociando", label: "Negociando", icon: Handshake, color: "#b22222", gradient: "from-red-400 to-red-600" },
   { status: "fechado", label: "Fechados", icon: Trophy, color: "#16a34a", gradient: "from-emerald-400 to-emerald-600" },
 ]
@@ -165,7 +165,7 @@ export function FunilROI({ leads, investimento, loadingMeta }: FunilROIProps) {
         {/* Receita + Comissão */}
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm">Receita & Comissão</CardTitle>
+            <CardTitle className="text-sm">Receita & Receita</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-3 pt-0">
             <div className="flex items-center gap-3 rounded-lg bg-emerald-50 p-3 ring-1 ring-emerald-200/60">
@@ -182,7 +182,7 @@ export function FunilROI({ leads, investimento, loadingMeta }: FunilROIProps) {
                 <Percent className="size-4.5" />
               </div>
               <div>
-                <p className="text-[10px] text-amber-700/70">Comissão (5%)</p>
+                <p className="text-[10px] text-amber-700/70">Receita (5%)</p>
                 <p className="font-display text-lg font-bold tabular-nums text-amber-700">{brl(data.comissao)}</p>
               </div>
             </div>
@@ -221,7 +221,7 @@ export function FunilROI({ leads, investimento, loadingMeta }: FunilROIProps) {
                 )}>
                   {data.roi != null ? data.roi.toFixed(1) + "%" : "—"}
                 </p>
-                <p className="text-xs text-muted-foreground">ROI = Comissão ÷ Investimento</p>
+                <p className="text-xs text-muted-foreground">ROI = Receita ÷ Investimento</p>
               </div>
             </div>
           </CardContent>

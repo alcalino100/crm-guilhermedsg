@@ -138,7 +138,7 @@ export function InboxList() {
               <option value="antigo">Mais antigo</option>
               <option value="status">Por status (funil)</option>
               <option value="origem">Por origem</option>
-              <option value="corretor">Por corretor</option>
+              <option value="corretor">Por consultor</option>
             </select>
             <select value={filtroStatus} onChange={e=>setFiltroStatus(e.target.value)} aria-label="Filtrar status" className="h-8 rounded-lg border border-slate-300 bg-white px-2 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
               <option value="todos">Status: todos</option>
@@ -150,8 +150,8 @@ export function InboxList() {
               <option value="todas">Origem: todas</option>
               {origensUnicas.map(o=> <option key={o} value={o}>{o}</option>)}
             </select>
-            <select value={filtroCorretor} onChange={e=>setFiltroCorretor(e.target.value)} aria-label="Filtrar corretor" className="h-8 rounded-lg border border-slate-300 bg-white px-2 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-              <option value="todos">Corretor: todos</option>
+            <select value={filtroCorretor} onChange={e=>setFiltroCorretor(e.target.value)} aria-label="Filtrar consultor" className="h-8 rounded-lg border border-slate-300 bg-white px-2 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+              <option value="todos">Consultor: todos</option>
               {corretoresUnicos.map(c=> <option key={c} value={c}>{c}</option>)}
             </select>
           </div>

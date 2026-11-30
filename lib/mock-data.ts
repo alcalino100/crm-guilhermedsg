@@ -238,8 +238,7 @@ export interface AccessLog {
 }
 
 export const USERS: User[] = [
-  { id: "u1", nome: "Patricia", email: "patricia@colucci.com", senha: "123456", role: "gestor", ativo: true, criadoEm: "2024-01-10" },
-  { id: "u2", nome: "Guilherme Garcia", email: "guilherme@colucci.com", senha: "123456", role: "corretor", ativo: true, criadoEm: "2024-02-01" },
+  { id: "u1", nome: "Guilherme Garcia", email: "guilherme@garciasgestao.com", senha: "", role: "gestor_master", ativo: true, criadoEm: "2026-01-01" },
 ]
 
 export const CORRETORES = USERS.filter((u) => u.role === "corretor")

@@ -32,7 +32,7 @@ export function WhatsAppStatusIndicator() {
     myInstanceDisconnected,
     disconnectedInstances,
     connectedInstances,
-    patriciaDisconnected,
+    iaDisconnected,
     isGestor,
     soundEnabled,
     toggleSound,
@@ -54,8 +54,8 @@ export function WhatsAppStatusIndicator() {
 
   // Copia mensagem padronizada para enviar ao corretor cujo WhatsApp caiu
   const copiarAviso = (inst: WhatsAppInstance) => {
-    const nome = inst.corretorNome || "Corretor"
-    const texto = `🚨 Olá, ${nome}! Seu WhatsApp conectado ao CRM Colucci acabou de desconectar (${inst.instance_name}).\n\nPor favor, acesse o CRM em Meu Perfil → Meu WhatsApp para ler o QR Code e restabelecer sua conexão para não perder novos leads!`
+    const nome = inst.corretorNome || "Consultor"
+    const texto = `🚨 Olá, ${nome}! Seu WhatsApp conectado ao CRM acabou de desconectar (${inst.instance_name}).\n\nPor favor, acesse o CRM em Meu Perfil → Meu WhatsApp para ler o QR Code e restabelecer sua conexão para não perder novos leads!`
     navigator.clipboard
       .writeText(texto)
       .then(() => toast(`Mensagem de aviso para ${nome} copiada!`))
@@ -90,8 +90,8 @@ export function WhatsAppStatusIndicator() {
     return [...list].sort((a, b) => {
       if (a.status !== "conectado" && b.status === "conectado") return -1
       if (a.status === "conectado" && b.status !== "conectado") return 1
-      if (a.isPatricia && !b.isPatricia) return -1
-      if (!a.isPatricia && b.isPatricia) return 1
+      if (a.isIA && !b.isIA) return -1
+      if (!a.isIA && b.isIA) return 1
       return (a.corretorNome || "").localeCompare(b.corretorNome || "")
     })
   }, [instances, filtro, busca])
@@ -198,14 +198,14 @@ export function WhatsAppStatusIndicator() {
             <div
               className={cn(
                 "rounded-xl border p-3 text-center shadow-2xs",
-                patriciaDisconnected
+                iaDisconnected
                   ? "border-destructive/30 bg-destructive/10 text-destructive"
                   : "border-emerald-500/20 bg-emerald-500/5 text-emerald-700 dark:text-emerald-400",
               )}
             >
-              <span className="text-[11px] font-medium uppercase">IA Patricia</span>
+              <span className="text-[11px] font-medium uppercase">Assistente IA</span>
               <p className="font-display text-xs font-bold mt-1">
-                {patriciaDisconnected ? "🔴 Offline" : "🟢 Conectada"}
+                {iaDisconnected ? "🔴 Offline" : "🟢 Conectada"}
               </p>
             </div>
           </div>
@@ -290,7 +290,7 @@ export function WhatsAppStatusIndicator() {
             <Input
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
-              placeholder="Buscar por corretor, linha ou telefone..."
+              placeholder="Buscar por consultor, linha ou telefone..."
               className="pl-9 h-9 text-sm"
             />
           </div>
@@ -305,7 +305,7 @@ export function WhatsAppStatusIndicator() {
               filteredInstances.map((inst) => {
                 const isOnline = inst.status === "conectado"
                 const nomeExibicao = inst.corretorNome || inst.instance_name
-                const isPatricia = inst.isPatricia
+                const isIA = inst.isIA
 
                 return (
                   <div
@@ -337,7 +337,7 @@ export function WhatsAppStatusIndicator() {
                           <p className="text-sm font-semibold text-foreground leading-none">
                             {nomeExibicao}
                           </p>
-                          {isPatricia && (
+                          {isIA && (
                             <span className="rounded bg-sky-100 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-sky-700 dark:bg-sky-950 dark:text-sky-300">
                               IA Principal
                             </span>
@@ -372,7 +372,7 @@ export function WhatsAppStatusIndicator() {
                                 corretorId: inst.corretor_id ?? undefined,
                                 corretorNome: inst.corretorNome,
                                 instanceName: inst.instance_name,
-                                titulo: isPatricia ? `IA Patricia · ${inst.instance_name}` : inst.corretorNome,
+                                titulo: isIA ? `Assistente IA · ${inst.instance_name}` : inst.corretorNome,
                               })
                             }}
                             className="gap-1 h-7 text-xs"
@@ -380,13 +380,13 @@ export function WhatsAppStatusIndicator() {
                             <QrCode className="size-3.5" />
                             Reconectar QR
                           </Button>
-                          {!isPatricia && (
+                          {!isIA && (
                             <Button
                               size="sm"
                               variant="outline"
                               onClick={() => copiarAviso(inst)}
                               className="gap-1 h-7 text-xs"
-                              title="Copiar mensagem para avisar o corretor pelo WhatsApp pessoal"
+                              title="Copiar mensagem para avisar o consultor pelo WhatsApp pessoal"
                             >
                               <Copy className="size-3" />
                               <span className="hidden sm:inline">Avisar</span>

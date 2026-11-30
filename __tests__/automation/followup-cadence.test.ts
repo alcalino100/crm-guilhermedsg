@@ -20,20 +20,20 @@ describe("Régua de Follow-up (D+1, D+2, D+3) e Anti-Ban", () => {
 
   it("deve simular rotação de linha caso a principal atinja 30 envios no dia", () => {
     const conexoes = [
-      { id: "patricia-1", enviosHoje: 30 },
-      { id: "patricia-2", enviosHoje: 12 },
+      { id: "assistente-1", enviosHoje: 30 },
+      { id: "assistente-2", enviosHoje: 12 },
     ]
 
     // Escolhe a primeira com cota menor que o limite estrito (30)
     const disponivel = conexoes.find((c) => c.enviosHoje < MAX_ENVIOS_LINHA_DIA)
-    expect(disponivel?.id).toBe("patricia-2")
+    expect(disponivel?.id).toBe("assistente-2")
     expect(disponivel?.enviosHoje).toBeLessThan(30)
   })
 
   it("deve bloquear envios caso todas as linhas disponíveis atinjam 30 envios", () => {
     const conexoes = [
-      { id: "patricia-1", enviosHoje: 30 },
-      { id: "patricia-2", enviosHoje: 30 },
+      { id: "assistente-1", enviosHoje: 30 },
+      { id: "assistente-2", enviosHoje: 30 },
     ]
 
     const disponivel = conexoes.find((c) => c.enviosHoje < MAX_ENVIOS_LINHA_DIA)

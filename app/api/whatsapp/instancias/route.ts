@@ -52,7 +52,7 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: "Dados inválidos." }, { status: 400 })
   }
-  if (!body.corretorId) return NextResponse.json({ error: "Corretor não informado." }, { status: 400 })
+  if (!body.corretorId) return NextResponse.json({ error: "Consultor não informado." }, { status: 400 })
 
   const { data: existente } = await wsupabase
     .from("whatsapp_instancias")

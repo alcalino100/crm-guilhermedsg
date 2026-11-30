@@ -5,8 +5,10 @@ import { Card, CardContent, CardHeader, CardTitle, Input, Label, Select, Textare
 import { Button } from "@/components/ui/button"
 import { Bot, Zap, MessageCircle, Clock, Save, Eye, EyeOff, CheckCircle, AlertCircle, Pause, Play } from "lucide-react"
 import { useToast } from "@/components/ui/primitives"
+import { useWhatsAppStatus } from "@/lib/whatsapp-status-context"
 
 export function BotSettings({ id }: { id: string }){
+  const { instances: instanciasWA } = useWhatsAppStatus()
   const agent = useAIAgentsStore(s=> s.agents.find(a=>a.id===id))
   const updateLocal = useAIAgentsStore(s=> s.updateAgent)
   const toast = useToast()
@@ -83,7 +85,7 @@ export function BotSettings({ id }: { id: string }){
       <Card className="border-cyan-500/20">
         <CardHeader><CardTitle className="flex items-center gap-2 text-sm"><Bot className="size-4" /> Perfil</CardTitle></CardHeader>
         <CardContent className="grid gap-4">
-          <div className="grid gap-1.5"><Label>Nome da IA *</Label><Input value={local.name} onChange={e=>setLocal({...local, name:e.target.value})} placeholder="Ex: Patrícia - Reativação" className="font-medium" /></div>
+          <div className="grid gap-1.5"><Label>Nome da IA *</Label><Input value={local.name} onChange={e=>setLocal({...local, name:e.target.value})} placeholder="Ex: Assistente IA - Reativação" className="font-medium" /></div>
           <div className="grid gap-1.5"><Label>Descrição curta</Label><Textarea rows={2} value={local.description||""} onChange={e=>setLocal({...local, description:e.target.value})} placeholder="Ex: IA para reativar base fria de Tráfego Pago via WhatsApp" /></div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div className="grid gap-1.5"><Label>Template</Label><Select value={local.botTemplate} onChange={e=>setLocal({...local, botTemplate:e.target.value as any})}><option value="vendas">Vendas</option><option value="locacao">Locação</option><option value="suporte">Suporte</option></Select></div>
@@ -100,17 +102,10 @@ export function BotSettings({ id }: { id: string }){
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div className="grid gap-1.5"><Label className="flex items-center gap-1.5"><Clock className="size-3" /> Espera antes de responder (ms)</Label><Input type="number" value={local.waitTimeMs} onChange={e=>setLocal({...local, waitTimeMs: parseInt(e.target.value)||0})} /></div>
             <div className="grid gap-1.5"><Label>Limite de mensagens por conversa</Label><Input type="number" value={local.messageCap} onChange={e=>setLocal({...local, messageCap: parseInt(e.target.value)||0})} /></div>
-            <div className="grid gap-1.5"><Label>Instância WhatsApp vinculada *</Label><Select value={(local as any).testInstance || "patricia-6c2875b4"} onChange={e=>setLocal({...local, testInstance:e.target.value, apiEndpoint: e.target.value} as any)}>
-                <option value="patricia-6c2875b4">Patrícia — patricia-6c2875b4 (5518991976332)</option>
-                <option value="guilherme-garcia-c044c57d">Guilherme — guilherme-garcia-c044c57d</option>
-                <option value="brayon-22b51e92">Brayon — brayon-22b51e92</option>
-                <option value="gabriel-a8b53f96">Gabriel — gabriel-a8b53f96</option>
-                <option value="joao-5e48be89">João — joao-5e48be89</option>
-                <option value="aline-2f15d86a">Aline — aline-2f15d86a</option>
-                <option value="daline-fba44ec9">Daline — daline-fba44ec9</option>
-                <option value="abraao-d2c80ddf">Abraão — abraao-d2c80ddf</option>
-                <option value="levi-284b8246">Levi — levi-284b8246</option>
-              </Select><p className="text-xs text-muted-foreground">IA só responde nesta instância. Para testar com sua namorada (+5518981729340) selecione `Guilherme` e salve.</p></div>
+            <div className="grid gap-1.5"><Label>Instância WhatsApp vinculada *</Label><Select value={(local as any).testInstance || ""} onChange={e=>setLocal({...local, testInstance:e.target.value, apiEndpoint: e.target.value} as any)}>
+                <option value="">Selecione a instância</option>
+                {instanciasWA.map(i=>(<option key={i.instance_name} value={i.instance_name}>{i.corretorNome ? `${i.corretorNome} — ` : ""}{i.instance_name}</option>))}
+              </Select><p className="text-xs text-muted-foreground">A IA só responde nesta instância.</p></div>
           </div>
           <div className="flex flex-wrap gap-2">
             {(["whatsapp","instagram","site"] as const).map(ch=>(

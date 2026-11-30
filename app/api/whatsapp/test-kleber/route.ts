@@ -43,7 +43,7 @@ export async function GET(req: Request) {
     "",
     `👤 Cliente: ${nome}`,
     `💰 Valor: ${brl(valor)}`,
-    `🧑‍💼 Corretor: ${corretorNome ?? "—"}`,
+    `🧑‍💼 Consultor: ${corretorNome ?? "—"}`,
   ]
   if (refProposta?.trim()) linhas.push(`🏷️ Ref: ${refProposta.trim()}`)
 

@@ -12,8 +12,8 @@ export function WhatsAppEmergencyBanner() {
   const {
     myInstanceDisconnected,
     disconnectedInstances,
-    patriciaDisconnected,
-    patriciaInstances,
+    iaDisconnected,
+    iaInstances,
     isGestor,
     openReconnectModal,
     openMonitorModal,
@@ -78,20 +78,20 @@ export function WhatsAppEmergencyBanner() {
     )
   }
 
-  // Se for gestor: monitora Patricia e todos os corretores
+  // Se for gestor: monitora Assistente IA e todos os corretores
   if (isGestor) {
     const offlineCount = disconnectedInstances.length
     if (offlineCount === 0) return null
 
     // Nomes dos corretores desconectados (até 4 nomes com fallback +X)
     const nomesOffline = disconnectedInstances
-      .map((i) => (i.isPatricia ? "IA Patricia" : (i.corretorNome || i.instance_name)))
+      .map((i) => (i.isIA ? "Assistente IA" : (i.corretorNome || i.instance_name)))
       .slice(0, 4)
     const rest = offlineCount - nomesOffline.length
     const resumoNomes = rest > 0 ? `${nomesOffline.join(", ")} e mais ${rest}` : nomesOffline.join(", ")
 
-    // Encontra qual linha da Patricia está offline caso exista
-    const patriciaOffline = patriciaInstances.find((i) => i.status !== "conectado")
+    // Encontra qual linha do Assistente IA está offline caso exista
+    const iaOffline = iaInstances.find((i) => i.status !== "conectado")
 
     // Barra minimizada
     if (minimized) {
@@ -126,8 +126,8 @@ export function WhatsAppEmergencyBanner() {
       )
     }
 
-    // 1. Alerta crítico se a IA da Patricia estiver desconectada
-    if (patriciaDisconnected && patriciaOffline) {
+    // 1. Alerta crítico se o Assistente IA estiver desconectada
+    if (iaDisconnected && iaOffline) {
       return (
         <div className="relative z-20 border-b border-red-500/40 bg-gradient-to-r from-red-600/20 via-red-500/15 to-red-600/20 px-4 py-3 text-foreground shadow-sm transition-all animate-in fade-in slide-in-from-top-2">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
@@ -142,12 +142,12 @@ export function WhatsAppEmergencyBanner() {
                     Crítico
                   </span>
                   <p className="text-sm font-bold text-red-600 dark:text-red-400">
-                    WhatsApp da IA Patricia Desconectado!
+                    WhatsApp da Assistente IA Desconectado!
                   </p>
                 </div>
                 <p className="text-xs text-muted-foreground">
                   A automação está paralisada. Novos leads de campanhas não estão recebendo resposta imediata.
-                  {offlineCount > 1 && ` (+${offlineCount - 1} corretor${offlineCount - 1 > 1 ? "es" : ""} offline)`}
+                  {offlineCount > 1 && ` (+${offlineCount - 1} consultor${offlineCount - 1 > 1 ? "es" : ""} offline)`}
                 </p>
               </div>
             </div>
@@ -157,16 +157,16 @@ export function WhatsAppEmergencyBanner() {
                 variant="destructive"
                 onClick={() =>
                   openReconnectModal({
-                    instanceName: patriciaOffline.instance_name,
-                    titulo: patriciaOffline.instance_name.includes("patricia2")
-                      ? "Patricia · Linha 2"
-                      : "Patricia · Linha 1",
+                    instanceName: iaOffline.instance_name,
+                    titulo: iaOffline.instance_name.includes("assistente2")
+                      ? "Assistente IA · Linha 2"
+                      : "Assistente IA · Linha 1",
                   })
                 }
                 className="gap-1.5 shadow-sm"
               >
                 <QrCode className="size-4" />
-                Reconectar Patricia
+                Reconectar Assistente IA
               </Button>
               <Button size="sm" variant="outline" onClick={openMonitorModal}>
                 Ver Todos ({offlineCount})

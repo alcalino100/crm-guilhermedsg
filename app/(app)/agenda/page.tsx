@@ -83,13 +83,13 @@ export default function AgendaPage() {
       return
     }
     if (!refs.trim()) {
-      toast("Informe a(s) referência(s) do imóvel da visita.", "error")
+      toast("Informe a(s) referência(s) do serviço da reunião.", "error")
       return
     }
     addVisit({ leadId: lead.id, data, hora, corretorId: lead.corretorId, imovelRef: refs.trim(), referencias: refs.trim(), observacoes: obs })
     updateLead(lead.id, { status: "visita agendada" })
-    addInteraction(lead.id, { corretor: userName(lead.corretorId), texto: `Visita agendada via agenda para ${data.split("-").reverse().join("/")} às ${hora}.` })
-    toast("Visita agendada. Status do lead atualizado.")
+    addInteraction(lead.id, { corretor: userName(lead.corretorId), texto: `Reunião agendada via agenda para ${data.split("-").reverse().join("/")} às ${hora}.` })
+    toast("Reunião agendada. Status do lead atualizado.")
     setSelected(data)
     setNovo(false)
   }
@@ -106,12 +106,12 @@ export default function AgendaPage() {
     e.preventDefault()
     if (!editing) return
     if (!refs.trim()) {
-      toast("Informe a(s) referência(s) do imóvel da visita.", "error")
+      toast("Informe a(s) referência(s) do serviço da reunião.", "error")
       return
     }
     updateVisit(editing.id, { data, hora, referencias: refs.trim(), observacoes: obs })
-    addInteraction(editing.leadId, { corretor: userName(editing.corretorId), texto: `Visita reagendada para ${data.split("-").reverse().join("/")} às ${hora}.` })
-    toast("Visita atualizada.")
+    addInteraction(editing.leadId, { corretor: userName(editing.corretorId), texto: `Reunião reagendada para ${data.split("-").reverse().join("/")} às ${hora}.` })
+    toast("Reunião atualizada.")
     setSelected(data)
     setEditing(null)
   }
@@ -119,23 +119,23 @@ export default function AgendaPage() {
   function confirmDelete() {
     if (!delVisit) return
     removeVisit(delVisit.id)
-    addInteraction(delVisit.leadId, { corretor: userName(delVisit.corretorId), texto: `Visita de ${delVisit.data.split("-").reverse().join("/")} às ${delVisit.hora} cancelada.` })
-    toast("Visita excluída.")
+    addInteraction(delVisit.leadId, { corretor: userName(delVisit.corretorId), texto: `Reunião de ${delVisit.data.split("-").reverse().join("/")} às ${delVisit.hora} cancelada.` })
+    toast("Reunião excluída.")
     setDelVisit(null)
   }
 
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <PageHeading title="Agenda de Visitas" subtitle="Visualize e agende visitas vinculadas aos leads." badge="Visitas" />
+        <PageHeading title="Agenda de Reuniões" subtitle="Visualize e agende reuniões vinculadas aos leads." badge="Reuniões" />
         <div className="flex items-center gap-2">
           {isGestor && (
-            <Select value={filterCorretor} onChange={(e) => setFilterCorretor(e.target.value)} aria-label="Filtrar por corretor" className="w-44">
-              <option value="todos">Todos os corretores</option>
+            <Select value={filterCorretor} onChange={(e) => setFilterCorretor(e.target.value)} aria-label="Filtrar por consultor" className="w-44">
+              <option value="todos">Todos os consultores</option>
               {corretores.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
             </Select>
           )}
-          <Button onClick={openNovo}><Plus className="size-4" /> Nova Visita</Button>
+          <Button onClick={openNovo}><Plus className="size-4" /> Nova Reunião</Button>
         </div>
       </div>
 
@@ -200,7 +200,7 @@ export default function AgendaPage() {
                       </div>
                       <p className="mt-1.5 text-sm font-medium">{lead?.nome ?? "Lead removido"}</p>
                       <div className="mt-1 flex flex-col gap-1 text-xs text-muted-foreground">
-                        <span className="flex items-center gap-1.5"><Building className="size-3.5" />{v.imovelRef || "Sem imóvel"}</span>
+                        <span className="flex items-center gap-1.5"><Building className="size-3.5" />{v.imovelRef || "Sem serviço"}</span>
                         <span className="flex items-center gap-1.5"><User className="size-3.5" />{userName(v.corretorId)}</span>
                       </div>
                       {v.observacoes && <p className="mt-1.5 text-xs text-muted-foreground">{v.observacoes}</p>}
@@ -217,7 +217,7 @@ export default function AgendaPage() {
         </Card>
       </div>
 
-      <Dialog open={novo} onClose={() => setNovo(false)} title="Nova Visita">
+      <Dialog open={novo} onClose={() => setNovo(false)} title="Nova Reunião">
         <form onSubmit={confirmNovo} className="flex flex-col gap-3">
           <div className="flex flex-col gap-1">
             <Label htmlFor="nl">Lead vinculado *</Label>
@@ -235,7 +235,7 @@ export default function AgendaPage() {
             </Select>
           </div>
           <div className="flex flex-col gap-1">
-            <Label htmlFor="nr">Referência(s) do imóvel *</Label>
+            <Label htmlFor="nr">Referência(s) do serviço *</Label>
             <Input id="nr" value={refs} onChange={(e) => setRefs(e.target.value)} placeholder="Ex: AP-1006, CA-2005" required />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -259,13 +259,13 @@ export default function AgendaPage() {
         </form>
       </Dialog>
 
-      <Dialog open={!!editing} onClose={() => setEditing(null)} title="Reagendar Visita">
+      <Dialog open={!!editing} onClose={() => setEditing(null)} title="Reagendar Reunião">
         <form onSubmit={confirmEditar} className="flex flex-col gap-3">
           <p className="text-sm text-muted-foreground">
             {leads.find((l) => l.id === editing?.leadId)?.nome ?? "Lead"} · {editing ? refsTexto(leads.find((l) => l.id === editing.leadId)!) : ""}
           </p>
           <div className="flex flex-col gap-1">
-            <Label htmlFor="er">Referência(s) do imóvel *</Label>
+            <Label htmlFor="er">Referência(s) do serviço *</Label>
             <Input id="er" value={refs} onChange={(e) => setRefs(e.target.value)} placeholder="Ex: AP-1006, CA-2005" required />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -289,10 +289,10 @@ export default function AgendaPage() {
         </form>
       </Dialog>
 
-      <Dialog open={!!delVisit} onClose={() => setDelVisit(null)} title="Excluir Visita">
+      <Dialog open={!!delVisit} onClose={() => setDelVisit(null)} title="Excluir Reunião">
         <div className="flex flex-col gap-4">
           <p className="text-sm text-muted-foreground">
-            Deseja realmente excluir a visita de{" "}
+            Deseja realmente excluir a reunião de{" "}
             <span className="font-medium text-foreground">{leads.find((l) => l.id === delVisit?.leadId)?.nome ?? "Lead"}</span>{" "}
             em {delVisit ? `${delVisit.data.split("-").reverse().join("/")} às ${delVisit.hora}` : ""}?
           </p>

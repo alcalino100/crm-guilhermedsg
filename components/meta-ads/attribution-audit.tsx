@@ -138,7 +138,7 @@ export default function AttributionAudit({ leadsOrfaos, campanhas }: Props) {
                   <th className="py-3 pr-3">Telefone</th>
                   <th className="py-3 pr-3">Entrada no CRM</th>
                   <th className="py-3 pr-3">Status Atual</th>
-                  <th className="py-3 pr-3">Corretor</th>
+                  <th className="py-3 pr-3">Consultor</th>
                   <th className="py-3 pr-4 min-w-64">Atribuir a uma Campanha</th>
                 </tr>
               </thead>

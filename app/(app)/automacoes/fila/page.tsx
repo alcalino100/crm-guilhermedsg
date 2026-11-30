@@ -86,9 +86,9 @@ export default function FilaPage() {
   function getJobConnectionName(job: AutomationJob): string {
     const meta = (job.metadata ?? {}) as Record<string, unknown>
     const cId = String(meta.connection_id ?? "")
-    if (cId === "cf0b4d97-b783-4c1e-9507-a18214071cd5") return "Patrícia 1"
-    if (cId === "c21e7e83-b378-4055-8f21-e2a6363a712d") return "Patrícia 2"
-    return "Patrícia (Auto)"
+    if (cId === "cf0b4d97-b783-4c1e-9507-a18214071cd5") return "Assistente IA 1"
+    if (cId === "c21e7e83-b378-4055-8f21-e2a6363a712d") return "Assistente IA 2"
+    return "Assistente IA (Auto)"
   }
 
   const filtered = useMemo(() => {
@@ -217,7 +217,7 @@ export default function FilaPage() {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-muted-foreground">Ação do Corretor</span>
+              <span className="text-xs font-semibold text-muted-foreground">Ação do Consultor</span>
               <XCircle className="size-4 text-purple-600 dark:text-purple-400" />
             </div>
             <p className="mt-2 text-2xl font-bold tabular-nums text-purple-600 dark:text-purple-400">{cancelledHumano}</p>
@@ -250,7 +250,7 @@ export default function FilaPage() {
                 <option value="sent">Enviados</option>
                 <option value="responded">Responderam</option>
                 <option value="cancelled_lead_replied">Cancelados (Lead Respondeu)</option>
-                <option value="cancelled_human">Cancelados (Corretor)</option>
+                <option value="cancelled_human">Cancelados (Consultor)</option>
                 <option value="failed">Falhas</option>
               </Select>
             </div>
@@ -287,7 +287,7 @@ export default function FilaPage() {
               <TH>Lead / Contato</TH>
               <TH>Etapa / Régua</TH>
               <TH>Linha WhatsApp</TH>
-              <TH>Corretor Resp.</TH>
+              <TH>Consultor Resp.</TH>
               <TH>Agendado para</TH>
               <TH>Status</TH>
               <TH className="text-center">Ações</TH>

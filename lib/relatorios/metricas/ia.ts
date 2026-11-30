@@ -112,7 +112,7 @@ export async function coletarMetricasIA(
     }
 
     for (const [cid, stats] of mapaCorretorTotais.entries()) {
-      const nome = mapaNomes.get(cid) || (cid === "sem_corretor" ? "Sem corretor atribuído" : "Corretor")
+      const nome = mapaNomes.get(cid) || (cid === "sem_corretor" ? "Sem consultor atribuído" : "Consultor")
       porCorretor.push({
         corretorId: cid,
         corretorNome: nome,

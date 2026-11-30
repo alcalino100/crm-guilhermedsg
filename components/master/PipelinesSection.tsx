@@ -250,7 +250,7 @@ export function PipelinesSection() {
                           onChange={(e) => set(r.key, { visivel_corretor: e.target.checked })}
                           className="size-4"
                         />{" "}
-                        Corretor vê
+                        Consultor vê
                       </label>
                       <label className="flex items-center gap-1.5 text-xs">
                         <input

@@ -200,7 +200,7 @@ export function useKanbanActions({
       acao: "exclusao",
       entidade: "lead",
       campo: "lead",
-      valorAnterior: `${alvo.nome} — ${alvo.imovelRef || "sem imóvel"} (motivo: ${delMotivo})`,
+      valorAnterior: `${alvo.nome} — ${alvo.imovelRef || "sem serviço"} (motivo: ${delMotivo})`,
       valorNovo: "-",
     })
     closeDelete()
@@ -289,7 +289,7 @@ export function useKanbanActions({
     e.preventDefault()
     if (!visitLead || !vData) return
     if (!vRefs.trim()) {
-      toast("Informe a(s) referência(s) do imóvel da visita.", "error")
+      toast("Informe a(s) referência(s) do serviço da reunião.", "error")
       return
     }
     addVisit({
@@ -303,9 +303,9 @@ export function useKanbanActions({
     })
     addInteraction(visitLead.id, {
       corretor: userName(vCorretor),
-      texto: `Visita agendada para ${vData.split("-").reverse().join("/")} às ${vHora} — Ref: ${vRefs.trim()}.`,
+      texto: `Reunião agendada para ${vData.split("-").reverse().join("/")} às ${vHora} — Ref: ${vRefs.trim()}.`,
     })
-    toast("Visita agendada e enviada para a agenda.")
+    toast("Reunião agendada e enviada para a agenda.")
     setVisitLead(null)
   }
 
@@ -376,7 +376,7 @@ export function useKanbanActions({
       return
     }
     if (!fTipo) {
-      toast("Selecione o tipo do imóvel vendido.", "error")
+      toast("Selecione o tipo do serviço vendido.", "error")
       return
     }
     updateLead(closeLead.id, { status: "fechado", refFechamento: fRefs.trim(), tipoImovelVendido: fTipo })

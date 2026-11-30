@@ -99,7 +99,7 @@ export async function POST(request: Request) {
   }
 
   // RESUME: reativa SOMENTE o que a última pausa desligou (não ressuscita agentes
-  // que já estavam desligados antes — ex.: Patrícia em teste do Guilherme).
+  // que já estavam desligados antes — ex.: Assistente IA em teste do Guilherme).
   let idsAgentes: string[] = []
   let idsAutos: string[] = []
   try {

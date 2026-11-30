@@ -36,11 +36,11 @@ export async function executarAddVisit({
     leadNome: lead?.nome,
     usuarioNome: userNome || corretorNome,
     tipo: "visita",
-    descricao: `Visita agendada para ${dataFmt} às ${v.hora} (corretor: ${corretorNome})`,
+    descricao: `Reunião agendada para ${dataFmt} às ${v.hora} (consultor: ${corretorNome})`,
     referencias: refs,
   })
   notify(
-    `Visita agendada: ${corretorNome} · ${lead?.nome ?? "lead"} · Ref: ${refs} · ${dataFmt} às ${v.hora}`,
+    `Reunião agendada: ${corretorNome} · ${lead?.nome ?? "lead"} · Ref: ${refs} · ${dataFmt} às ${v.hora}`,
     {
       tipo: "visita",
       paraRole: "gestor",
@@ -85,7 +85,7 @@ export async function executarUpdateVisit({
       leadNome: lead?.nome,
       usuarioNome: userNome || userName(visita.corretorId),
       tipo: "visita",
-      descricao: `Visita reagendada para ${dataFmt} às ${patch.hora ?? visita.hora}`,
+      descricao: `Reunião reagendada para ${dataFmt} às ${patch.hora ?? visita.hora}`,
       referencias: patch.referencias ?? visita.referencias,
     })
   }
@@ -123,7 +123,7 @@ export async function executarRemoveVisit({
       leadNome: lead?.nome,
       usuarioNome: userNome || userName(visita.corretorId),
       tipo: "visita",
-      descricao: `Visita de ${dataFmt} às ${visita.hora} cancelada; lead retornou para em atendimento`,
+      descricao: `Reunião de ${dataFmt} às ${visita.hora} cancelada; lead retornou para em atendimento`,
       referencias: visita.referencias,
     })
     await updateLead(visita.leadId, { status: "em_atendimento" })

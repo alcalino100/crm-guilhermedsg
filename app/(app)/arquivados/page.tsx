@@ -179,7 +179,7 @@ export default function ArquivadosPage() {
       setModalCorretorOpen(false)
       setSelectedIds(new Set())
     } else {
-      toast(res.error || "Erro ao atualizar corretor.", "error")
+      toast(res.error || "Erro ao atualizar consultor.", "error")
     }
   }
 

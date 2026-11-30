@@ -24,7 +24,7 @@ type Aba = "fechamentos" | "negociacoes"
 
 // Gestores autorizados a registrar/editar comissão por lead
 const COMISSAO_EDITORES = new Set([
-  "6c2875b4-0d11-4370-b9fd-3c13b5257bd4", // Patricia
+  "6c2875b4-0d11-4370-b9fd-3c13b5257bd4", // Assistente IA
   "d6c9e533-a530-4559-bf07-60938e02b874", // Kleber
   "c044c57d-8186-4d15-acd8-4d86169e3c1a", // Guilherme
 ])

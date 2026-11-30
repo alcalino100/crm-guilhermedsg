@@ -86,7 +86,7 @@ export default function RastreioPage() {
       if (cancelado) return
 
       const texto = msgOverride ||
-        `Olá! Vi o anúncio do imóvel${ref ? ` ${ref}` : ""}.${codigo ? ` Código: ${codigo}` : ""}`
+        `Olá! Vi o anúncio do serviço${ref ? ` ${ref}` : ""}.${codigo ? ` Código: ${codigo}` : ""}`
       const destino = wa
         ? `https://wa.me/${String(wa).replace(/\D/g, "")}?text=${encodeURIComponent(texto)}`
         : "/"

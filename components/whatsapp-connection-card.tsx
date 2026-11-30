@@ -128,7 +128,7 @@ export function WhatsappConnectionCard({
       }
       if (!name) {
         setEstado("erro")
-        setErro("Não foi possível preparar a instância do corretor.")
+        setErro("Não foi possível preparar a instância do consultor.")
         return
       }
       setInstanceName(name)
@@ -277,7 +277,7 @@ export function WhatsappConnectionCard({
         ) : (
           <div className="flex flex-col items-center gap-2 py-6 text-center text-muted-foreground">
             <QrCode className="size-8" />
-            <p className="text-sm">Conecte o WhatsApp deste corretor para capturar leads automaticamente.</p>
+            <p className="text-sm">Conecte o WhatsApp deste consultor para capturar leads automaticamente.</p>
           </div>
         )}
 

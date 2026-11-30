@@ -219,6 +219,7 @@ export function LocacaoProvider({ children }: { children: React.ReactNode }) {
   }, [userId, userRole])
 
   useEffect(() => {
+    if (!MODULO_LOCACAO_ATIVO) { setReady(true); return }
     void loadLeads().finally(() => setReady(true))
     loadVisits(); loadUsers(); loadNotifications()
 
@@ -493,6 +494,9 @@ export function LocacaoProvider({ children }: { children: React.ReactNode }) {
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
+
+/** Módulo de Locação desligado nesta agência: sem consultas ao banco e sem realtime. */
+export const MODULO_LOCACAO_ATIVO = false
 
 export function useLocacao() {
   const ctx = useContext(Ctx)

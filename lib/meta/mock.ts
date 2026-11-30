@@ -10,7 +10,7 @@ function seed(str: string) {
 export const MOCK_ACCOUNTS = {
   data: [
     { id: "act_1000000001", name: "Conta Principal", currency: "BRL", timezone_name: "America/Sao_Paulo", account_status: 1 },
-    { id: "act_1000000002", name: "Conta Lançamentos", currency: "BRL", timezone_name: "America/Sao_Paulo", account_status: 1 },
+    { id: "act_1000000002", name: "Conta Clientes", currency: "BRL", timezone_name: "America/Sao_Paulo", account_status: 1 },
   ],
 }
 
@@ -18,7 +18,7 @@ const CAMP_DEFS = [
   { id: "120210001", name: "LEADS | Apartamentos Centro | Jul/26", objective: "OUTCOME_LEADS", effective_status: "ACTIVE", daily_budget: "15000", start_time: "2026-06-01T00:00:00-0300" },
   { id: "120210002", name: "MSG | Casas Cond. Fechado | WhatsApp", objective: "OUTCOME_ENGAGEMENT", effective_status: "ACTIVE", daily_budget: "10000", start_time: "2026-06-15T00:00:00-0300" },
   { id: "120210003", name: "LEADS | Lançamento Vista Park", objective: "OUTCOME_LEADS", effective_status: "PAUSED", daily_budget: "20000", start_time: "2026-05-10T00:00:00-0300", stop_time: "2026-07-10T00:00:00-0300" },
-  { id: "120210004", name: "TRÁFEGO | Portal de Imóveis | Remarketing", objective: "OUTCOME_TRAFFIC", effective_status: "ARCHIVED", daily_budget: "5000", start_time: "2026-04-01T00:00:00-0300" },
+  { id: "120210004", name: "TRÁFEGO | Portal de Serviços | Remarketing", objective: "OUTCOME_TRAFFIC", effective_status: "ARCHIVED", daily_budget: "5000", start_time: "2026-04-01T00:00:00-0300" },
 ]
 
 export function mockCampaigns(_account: string) {
@@ -28,7 +28,7 @@ export function mockCampaigns(_account: string) {
 export function mockAdsets(campaignId: string) {
   const defs = [
     { suf: "01", name: "Adv+ | 25-55 | Região Central", opt: "LEAD_GENERATION" },
-    { suf: "02", name: "Interesses | Imóveis + Financiamento", opt: "LEAD_GENERATION" },
+    { suf: "02", name: "Interesses | Serviços + Financiamento", opt: "LEAD_GENERATION" },
     { suf: "03", name: "Lookalike 1% compradores", opt: "OFFSITE_CONVERSIONS" },
   ]
   const r = seed(campaignId)
@@ -67,12 +67,12 @@ export function mockCreative(creativeId: string) {
   const f = formatos[Math.floor(r() * 3)]
   return {
     id: creativeId,
-    title: "Seu novo apartamento no Centro",
-    body: "Unidades de 2 e 3 dormitórios com varanda gourmet. Agende sua visita e conheça o decorado!",
+    title: "Seu negócio vendendo todos os dias",
+    body: "Gestão de tráfego pago, design e vídeo para escalar suas vendas. Agende uma reunião!",
     object_type: f,
     call_to_action_type: r() > 0.5 ? "LEARN_MORE" : "WHATSAPP_MESSAGE",
-    image_url: `/generic-property-ad.png`,
-    link_description: "Imobiliária — CRECI 12345",
+    image_url: `/logo-ga-completo.png`,
+    link_description: "GA Gestão de Tráfego",
   }
 }
 

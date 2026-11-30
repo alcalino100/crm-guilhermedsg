@@ -97,7 +97,7 @@ export async function coletarMetricasTrafego(
 
   for (const [cid, leadsList] of leadsPorCorretor.entries()) {
     idsCorretoresComLead.add(cid)
-    const nome = mapaNomesCorretores.get(cid) || (cid === "sem_corretor" ? "Sem corretor atribuído" : "Outro Corretor")
+    const nome = mapaNomesCorretores.get(cid) || (cid === "sem_corretor" ? "Sem consultor atribuído" : "Outro Consultor")
     const telsUnicos = new Set(leadsList.map((l) => normalizePhone(l.telefone)).filter(Boolean)).size
 
     porCorretor.push({

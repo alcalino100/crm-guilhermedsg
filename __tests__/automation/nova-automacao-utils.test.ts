@@ -18,7 +18,7 @@ describe("nova-automacao-utils", () => {
 
   describe("formatCancelRule", () => {
     it("formats known cancel rules to human-readable strings", () => {
-      expect(formatCancelRule("cancel_on_manual_message")).toBe("Corretor enviou mensagem manual")
+      expect(formatCancelRule("cancel_on_manual_message")).toBe("Consultor enviou mensagem manual")
       expect(formatCancelRule("cancel_on_lost")).toBe("Lead marcado como perdido")
       expect(formatCancelRule("cancel_on_converted")).toBe("Lead foi convertido")
     })
@@ -32,7 +32,7 @@ describe("nova-automacao-utils", () => {
     it("replaces known variables with realistic placeholders", () => {
       const template = "Olá {{primeiro_nome}}, sou {{nome_corretor}} da {{nome_imobiliaria}} sobre {{empreendimento_interesse}}."
       const rendered = renderPreviewMessage(template)
-      expect(rendered).toContain("Olá Maria, sou João Santos da Sua Imobiliária sobre Residencial Parque.")
+      expect(rendered).toContain("Olá Maria, sou João Santos da Sua Agência sobre Residencial Parque.")
     })
 
     it("returns empty string if empty content passed", () => {

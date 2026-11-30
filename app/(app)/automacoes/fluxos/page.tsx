@@ -62,7 +62,7 @@ export default async function FluxosPage({
         <div className="flex items-center gap-2 rounded-xl border border-border/80 bg-muted/20 p-3 text-xs text-muted-foreground">
           <Sparkles className="size-3.5 text-primary shrink-0" />
           <span>
-            Os fluxos visuais representam os mapas de jornada da imobiliária (Captação, Reativação Fria e Régua D+1/D+2/D+3), sincronizados com o motor de envio em tempo real.
+            Os fluxos visuais representam os mapas de jornada da agência (Captação, Reativação Fria e Régua D+1/D+2/D+3), sincronizados com o motor de envio em tempo real.
           </span>
         </div>
       </div>

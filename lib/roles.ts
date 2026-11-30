@@ -2,34 +2,24 @@ import type { Modulo, Role } from "./mock-data"
 
 export type Nivel = "corretor" | "gestor" | "master"
 
-export const ROLE_LIST: Role[] = [
-  "corretor",
-  "gestor",
-  "gestor_master",
-  "corretor_vendas",
-  "gestor_vendas",
-  "corretor_locacao",
-  "gestor_locacao",
-  "visitante",
-]
+// Agência: sem módulo de Locação. Os perfis "*_vendas" e "*_locacao" existem só por compatibilidade com dados antigos.
+export const ROLE_LIST: Role[] = ["gestor_master", "gestor", "corretor", "visitante"]
 
 export const ROLE_LABEL: Record<Role, string> = {
-  corretor: "Corretor (Vendas + Locação)",
-  gestor: "Gestor (Vendas + Locação)",
+  corretor: "Consultor",
+  gestor: "Gestor",
   gestor_master: "Gestor Master",
-  corretor_vendas: "Corretor de Vendas",
-  gestor_vendas: "Gestor de Vendas",
-  corretor_locacao: "Corretor de Locação",
-  gestor_locacao: "Gestor de Locação",
+  corretor_vendas: "Consultor",
+  gestor_vendas: "Gestor",
+  corretor_locacao: "Consultor",
+  gestor_locacao: "Gestor",
   visitante: "Visitante (somente leitura)",
 }
 
 // Agrupamento para os selects de perfil (Gestão de Acessos / Admin)
 export const ROLE_GROUPS: { label: string; roles: Role[] }[] = [
   { label: "Acesso completo", roles: ["gestor_master"] },
-  { label: "Vendas + Locação", roles: ["corretor", "gestor"] },
-  { label: "Somente Vendas", roles: ["corretor_vendas", "gestor_vendas"] },
-  { label: "Somente Locação", roles: ["corretor_locacao", "gestor_locacao"] },
+  { label: "Equipe", roles: ["gestor", "corretor"] },
   { label: "Apresentação", roles: ["visitante"] },
 ]
 
@@ -62,16 +52,9 @@ export function podeGerenciarEquipe(role: Role): boolean {
 }
 
 export function modulosRole(role: Role): Modulo[] {
-  switch (role) {
-    case "corretor_vendas":
-    case "gestor_vendas":
-      return ["vendas"]
-    case "corretor_locacao":
-    case "gestor_locacao":
-      return ["locacao"]
-    default:
-      return ["vendas", "locacao"]
-  }
+  // O módulo de Locação está desligado nesta agência: todo perfil acessa só o módulo comercial ("vendas").
+  void role
+  return ["vendas"]
 }
 
 export function podeModulo(role: Role, modulo: Modulo): boolean {

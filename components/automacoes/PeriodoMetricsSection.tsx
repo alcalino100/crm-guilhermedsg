@@ -239,7 +239,7 @@ export function PeriodoMetricsSection({
               <p className="text-2xl font-bold tracking-tight text-foreground tabular-nums">
                 {periodoStats?.canceladosHumano ?? metrics?.cancelled_by_human ?? 0}
               </p>
-              <p className="text-xs text-muted-foreground">Cancelados por intervenção do corretor</p>
+              <p className="text-xs text-muted-foreground">Cancelados por intervenção do consultor</p>
             </div>
 
             <div className="mt-4 flex items-center justify-between border-t border-border/60 pt-3 text-xs">

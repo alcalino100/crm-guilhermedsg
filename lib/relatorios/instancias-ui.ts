@@ -34,7 +34,7 @@ export function instanciaConectada(status: string): boolean {
   return ["conectado", "open", "connected"].includes(status)
 }
 
-/** Ex.: "Patrícia · patricia-6c2875b4 · 5518991976332 (conectado)". */
+/** Ex.: "Assistente IA · patricia-6c2875b4 · 5518991976332 (conectado)". */
 export function rotuloInstancia(i: InstanciaOpcao): string {
   return [i.corretorNome, i.instance_name, i.numero].filter(Boolean).join(" · ") + ` (${i.status})`
 }

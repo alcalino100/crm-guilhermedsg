@@ -20,7 +20,7 @@ describe("configUpdateSchema (hora)", () => {
   })
 
   it("salva a instância escolhida e aceita limpar (automático)", () => {
-    expect(configUpdateSchema.parse({ instance_name: "patricia-6c2875b4" }).instance_name).toBe("patricia-6c2875b4")
+    expect(configUpdateSchema.parse({ instance_name: "assistente-6c2875b4" }).instance_name).toBe("assistente-6c2875b4")
     expect(configUpdateSchema.parse({ instance_name: null }).instance_name).toBeNull()
   })
 })
@@ -28,7 +28,7 @@ describe("configUpdateSchema (hora)", () => {
 describe("instâncias na tela de relatórios", () => {
   const resposta = {
     data: [
-      { instance_name: "patricia-6c2875b4", status: "conectado", numero: "5518991976332", corretorNome: "Patrícia" },
+      { instance_name: "assistente-6c2875b4", status: "conectado", numero: "5518991976332", corretorNome: "Assistente IA" },
       { instance_name: "diego-7735934c", status: "desconectado", numero: null, corretorNome: "—" },
       { status: "conectado" },
     ],
@@ -36,7 +36,7 @@ describe("instâncias na tela de relatórios", () => {
 
   it("lê o formato real da API ({ data }) e ignora itens sem nome", () => {
     const lista = extrairInstancias(resposta)
-    expect(lista.map((i) => i.instance_name)).toEqual(["patricia-6c2875b4", "diego-7735934c"])
+    expect(lista.map((i) => i.instance_name)).toEqual(["assistente-6c2875b4", "diego-7735934c"])
     expect(lista[1].corretorNome).toBeNull()
   })
 
@@ -51,7 +51,7 @@ describe("instâncias na tela de relatórios", () => {
 
   it("rótulo mostra corretor, nome, número e status; só conectadas são selecionáveis", () => {
     const [pat, diego] = extrairInstancias(resposta)
-    expect(rotuloInstancia(pat)).toBe("Patrícia · patricia-6c2875b4 · 5518991976332 (conectado)")
+    expect(rotuloInstancia(pat)).toBe("Assistente IA · assistente-6c2875b4 · 5518991976332 (conectado)")
     expect(rotuloInstancia(diego)).toBe("diego-7735934c (desconectado)")
     expect(instanciaConectada("conectado")).toBe(true)
     expect(instanciaConectada("desconectado")).toBe(false)

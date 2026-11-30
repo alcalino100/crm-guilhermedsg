@@ -125,7 +125,7 @@ export function Numeros({ dados, recarregar }: { dados: DadosOficial; recarregar
         <CardHeader><CardTitle className="text-base">Cadastrar novo número</CardTitle></CardHeader>
         <CardContent>
           <form onSubmit={cadastrar} className="grid gap-3 md:grid-cols-4">
-            <div className="flex flex-col gap-1"><Label htmlFor="n-nome">Nome interno *</Label><Input id="n-nome" value={novo.nome} onChange={(e) => setNovo({ ...novo, nome: e.target.value })} placeholder="Ex.: Disparos Colucci" /></div>
+            <div className="flex flex-col gap-1"><Label htmlFor="n-nome">Nome interno *</Label><Input id="n-nome" value={novo.nome} onChange={(e) => setNovo({ ...novo, nome: e.target.value })} placeholder="Ex.: Disparos GA Gestão de Tráfego" /></div>
             <div className="flex flex-col gap-1"><Label htmlFor="n-pid">Phone Number ID *</Label><Input id="n-pid" value={novo.phoneId} onChange={(e) => setNovo({ ...novo, phoneId: e.target.value })} inputMode="numeric" /></div>
             <div className="flex flex-col gap-1"><Label htmlFor="n-waba">WABA ID</Label><Input id="n-waba" value={novo.wabaId} onChange={(e) => setNovo({ ...novo, wabaId: e.target.value })} inputMode="numeric" /></div>
             <div className="flex items-end"><Button type="submit" disabled={salvando || !novo.nome.trim() || !novo.phoneId.trim()}>{salvando ? "Validando…" : "Cadastrar e validar"}</Button></div>

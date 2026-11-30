@@ -82,7 +82,7 @@ describe("identificação do canal", () => {
   it("prefixa e reconhece instâncias oficiais", () => {
     expect(instanceDoCanal("PN1")).toBe("oficial:PN1")
     expect(ehCanalOficial("oficial:PN1")).toBe(true)
-    expect(ehCanalOficial("patricia-6c2875b4")).toBe(false)
+    expect(ehCanalOficial("assistente-6c2875b4")).toBe(false)
     expect(phoneNumberIdDoCanal("oficial:PN1")).toBe("PN1")
   })
 })

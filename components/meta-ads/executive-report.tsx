@@ -32,39 +32,39 @@ export default function ExecutiveReport({ reconciliacoes, corretores, totais, pe
 
   function gerarTextoWhatsApp() {
     const texto = `📊 *RELATÓRIO EXECUTIVO META ADS & CRM*
-🏢 *Imobiliária Colucci* · Período: ${periodoStr}
+🏢 *GA Gestão de Tráfego* · Período: ${periodoStr}
 
 💰 *FINANCEIRO REAL*
 • Investimento Meta Ads: *${brl2(totais.gastoTotalMeta)}*
-• VGV Fechado (Vendas/Locação): *${brl2(totais.vgvTotalFechado)}*
-• Comissão Real Gerada: *${brl2(totais.comissaoTotalFechada)}*
-• ROAS Real (Comissão/Gasto): *${totais.roasComissaoGeral.toFixed(2)}x* (${(totais.roasComissaoGeral * 100).toFixed(0)}%)
+• Valor fechado Fechado (Vendas/Locação): *${brl2(totais.vgvTotalFechado)}*
+• Receita Real Gerada: *${brl2(totais.comissaoTotalFechada)}*
+• ROAS Real (Receita/Gasto): *${totais.roasComissaoGeral.toFixed(2)}x* (${(totais.roasComissaoGeral * 100).toFixed(0)}%)
 
 🎯 *FUNIL DE CONVERSÃO*
 • Cliques nos Anúncios: ${fmt(totais.cliquesTotal)}
 • Leads reportados pelo Meta: ${fmt(totais.resultadosTotalMeta)}
 • Leads efetivos no CRM: ${fmt(totais.leadsTotalCrm)}
-• Visitas Agendadas/Feitas: ${fmt(totais.visitasTotal)}
+• Reuniões Agendadas/Feitas: ${fmt(totais.visitasTotal)}
 • Negócios Concluídos: ${fmt(totais.fechamentosTotal)}
 • CPL Real: ${brl2(totais.cplRealMedio)}
-• CPV Real (Custo por Visita): ${brl2(totais.cpvRealMedio)}
+• CPV Real (Custo por Reunião): ${brl2(totais.cpvRealMedio)}
 • CAC Real (Custo por Venda): ${totais.cacRealMedio > 0 ? brl2(totais.cacRealMedio) : "—"}
 
 🏆 *DESTAQUE POSITIVO*
 ${
   topCampanha && topCampanha.comissaoFechada > 0
-    ? `• "${topCampanha.campaignName}" gerou ${brl2(topCampanha.comissaoFechada)} em comissão (ROAS ${topCampanha.roasComissao.toFixed(1)}x)`
+    ? `• "${topCampanha.campaignName}" gerou ${brl2(topCampanha.comissaoFechada)} em receita (ROAS ${topCampanha.roasComissao.toFixed(1)}x)`
     : `• "${topCampanha?.campaignName || "Geral"}" teve o melhor custo por lead.`
 }
 
 ${
   piorCampanha
     ? `⚠️ *PONTO DE ATENÇÃO (GARGALO)*
-• "${piorCampanha.campaignName}" consumiu ${brl2(piorCampanha.spend)} sem nenhuma visita agendada. Recomendada revisão de criativo ou público.`
-    : `✅ Todas as campanhas ativas converteram em visitas ou negócios.`
+• "${piorCampanha.campaignName}" consumiu ${brl2(piorCampanha.spend)} sem nenhuma reunião agendada. Recomendada revisão de criativo ou público.`
+    : `✅ Todas as campanhas ativas converteram em reuniões ou negócios.`
 }
 
-Gerado automaticamente via Colucci CRM Analytics.`
+Gerado automaticamente via GA Gestão de Tráfego CRM Analytics.`
 
     navigator.clipboard.writeText(texto)
     setCopiado(true)
@@ -106,7 +106,7 @@ Gerado automaticamente via Colucci CRM Analytics.`
         <div className="flex items-start justify-between border-b border-border/80 pb-5">
           <div>
             <div className="inline-flex items-center gap-2 text-primary font-bold text-lg tracking-tight">
-              <span>Colucci Imobiliária</span>
+              <span>GA Gestão de Tráfego Agência</span>
               <span className="text-xs font-medium text-muted-foreground">· CRM & Tráfego Pago</span>
             </div>
             <h1 className="mt-1 text-2xl font-black text-foreground">Prestação de Contas & Auditoria Meta Ads</h1>
@@ -128,17 +128,17 @@ Gerado automaticamente via Colucci CRM Analytics.`
           <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed text-foreground">
             <div>
               <p>
-                <strong>Retorno Financeiro:</strong> A cada R$ 1,00 investido em anúncios no Meta, a imobiliária
-                faturou <strong>R$ {totais.roasComissaoGeral.toFixed(2)} em comissão líquida</strong>, totalizando{" "}
-                <strong>{brl2(totais.comissaoTotalFechada)}</strong> de comissões e{" "}
-                <strong>{brl2(totais.vgvTotalFechado)}</strong> em volume geral de vendas (VGV).
+                <strong>Retorno Financeiro:</strong> A cada R$ 1,00 investido em anúncios no Meta, a agência
+                faturou <strong>R$ {totais.roasComissaoGeral.toFixed(2)} em receita líquida</strong>, totalizando{" "}
+                <strong>{brl2(totais.comissaoTotalFechada)}</strong> de receitas e{" "}
+                <strong>{brl2(totais.vgvTotalFechado)}</strong> em volume geral de vendas (Valor fechado).
               </p>
             </div>
             <div>
               <p>
                 <strong>Eficiência de Atendimento:</strong> Foram gerados{" "}
                 <strong>{totais.leadsTotalCrm} leads reais</strong> no CRM, convertendo em{" "}
-                <strong>{totais.visitasTotal} visitas presenciais</strong> e{" "}
+                <strong>{totais.visitasTotal} reuniões presenciais</strong> e{" "}
                 <strong>{totais.fechamentosTotal} contratos fechados</strong>. O custo real de aquisição por cliente (CAC)
                 ficou em <strong>{totais.cacRealMedio > 0 ? brl2(totais.cacRealMedio) : "—"}</strong>.
               </p>
@@ -159,12 +159,12 @@ Gerado automaticamente via Colucci CRM Analytics.`
             <span className="text-[11px] text-muted-foreground">CPL Real: {brl2(totais.cplRealMedio)}</span>
           </div>
           <div className="rounded-xl border border-border bg-muted/20 p-3">
-            <span className="text-[11px] uppercase tracking-wide text-muted-foreground font-semibold">Visitas & CPV</span>
-            <p className="mt-1 font-display text-xl font-bold text-amber-600">{fmt(totais.visitasTotal)} visitas</p>
+            <span className="text-[11px] uppercase tracking-wide text-muted-foreground font-semibold">Reuniões & CPV</span>
+            <p className="mt-1 font-display text-xl font-bold text-amber-600">{fmt(totais.visitasTotal)} reuniões</p>
             <span className="text-[11px] text-muted-foreground">CPV Real: {brl2(totais.cpvRealMedio)}</span>
           </div>
           <div className="rounded-xl border border-border bg-muted/20 p-3">
-            <span className="text-[11px] uppercase tracking-wide text-muted-foreground font-semibold">Vendas & Comissão</span>
+            <span className="text-[11px] uppercase tracking-wide text-muted-foreground font-semibold">Vendas & Receita</span>
             <p className="mt-1 font-display text-xl font-bold text-emerald-600">{fmt(totais.fechamentosTotal)} vendas</p>
             <span className="text-[11px] font-bold text-emerald-700">{brl2(totais.comissaoTotalFechada)}</span>
           </div>
@@ -182,10 +182,10 @@ Gerado automaticamente via Colucci CRM Analytics.`
                   <th className="py-2.5 pl-3 pr-2">Campanha</th>
                   <th className="py-2.5 pr-2 text-right">Gasto</th>
                   <th className="py-2.5 pr-2 text-right">Leads CRM</th>
-                  <th className="py-2.5 pr-2 text-right">Visitas</th>
+                  <th className="py-2.5 pr-2 text-right">Reuniões</th>
                   <th className="py-2.5 pr-2 text-right">Fechamentos</th>
-                  <th className="py-2.5 pr-2 text-right">VGV</th>
-                  <th className="py-2.5 pr-2 text-right">Comissão</th>
+                  <th className="py-2.5 pr-2 text-right">Valor fechado</th>
+                  <th className="py-2.5 pr-2 text-right">Receita</th>
                   <th className="py-2.5 pr-3 text-right">ROAS</th>
                 </tr>
               </thead>
@@ -216,7 +216,7 @@ Gerado automaticamente via Colucci CRM Analytics.`
         {/* Rodapé de Assinatura / Validação */}
         <div className="mt-4 flex flex-col sm:flex-row items-center justify-between border-t border-border pt-4 text-[11px] text-muted-foreground">
           <span>Relatório gerado em {new Date().toLocaleDateString("pt-BR")} às {new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</span>
-          <span>Colucci CRM · Imobiliária & Inteligência de Tráfego</span>
+          <span>GA Gestão de Tráfego CRM · Agência & Inteligência de Tráfego</span>
         </div>
       </div>
     </div>

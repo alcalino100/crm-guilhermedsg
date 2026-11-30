@@ -229,7 +229,7 @@ export default function RegrasPage() {
                       <div className="flex flex-wrap gap-2 text-xs">
                         <div className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-muted/30 px-2 py-1 text-muted-foreground">
                           <Smartphone className="size-3 text-emerald-600 dark:text-emerald-400" />
-                          <span>Linhas: <strong>Patrícia 1 & 2</strong></span>
+                          <span>Linhas: <strong>Assistente IA 1 & 2</strong></span>
                         </div>
 
                         <div className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-muted/30 px-2 py-1 text-muted-foreground">

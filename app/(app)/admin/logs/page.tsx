@@ -95,7 +95,7 @@ export default function LogsPage() {
           </Select>
           <Select value={fEntidade} onChange={(e) => setFEntidade(e.target.value)} aria-label="Filtrar entidade" className="sm:w-40">
             <option value="todos">Todas entidades</option>
-            <option value="lead">Lead</option><option value="imovel">Imóvel</option><option value="usuario">Usuário</option>
+            <option value="lead">Lead</option><option value="imovel">Serviço</option><option value="usuario">Usuário</option>
           </Select>
           <Select value={dias} onChange={(e) => setDias(e.target.value)} aria-label="Filtrar período" className="sm:w-40">
             <option value="todos">Todo período</option>

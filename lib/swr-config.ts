@@ -1,7 +1,7 @@
 import type { SWRConfiguration } from "swr"
 
 /**
- * Configuração canônica de SWR para o CRM Colucci.
+ * Configuração canônica de SWR para o CRM.
  * Evita rajadas de requests para a Meta API e Supabase quando corretores
  * trocam frequentemente de abas no navegador.
  */

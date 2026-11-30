@@ -29,18 +29,18 @@ export function ResultadoCampanhas({ d }: { d: DadosCampanhas }) {
         <Kpi rotulo="Custo por lead real" valor={brl(t.cplReal)} variacao={c?.cplReal} menorMelhor />
         <Kpi rotulo="Fechamentos" valor={inteiro(t.fechamentos)} variacao={c?.fechamentos} />
         <Kpi rotulo="Resultados reportados pela Meta" valor={inteiro(t.leadsReportadosMeta)} />
-        <Kpi rotulo="Visitas" valor={inteiro(t.visitas)} />
-        <Kpi rotulo="VGV fechado" valor={brl(t.vgv)} variacao={c?.vgv} />
-        <Kpi rotulo="Comissão gerada" valor={brl(t.comissao)} />
+        <Kpi rotulo="Reuniões" valor={inteiro(t.visitas)} />
+        <Kpi rotulo="Valor fechado fechado" valor={brl(t.vgv)} variacao={c?.vgv} />
+        <Kpi rotulo="Receita gerada" valor={brl(t.comissao)} />
       </div>
       <Tabela
-        colunas={["Campanha", "Investimento", "Leads CRM", "CPL real", "Visitas", "Fech.", "Retorno", "Ação sugerida"]}
+        colunas={["Campanha", "Investimento", "Leads CRM", "CPL real", "Reuniões", "Fech.", "Retorno", "Ação sugerida"]}
         linhas={d.campanhas.map((x) => [
           <span key="n" className="font-medium">{x.campaignName}</span>, brl(x.spend), inteiro(x.crmLeads), brl(x.cplReal), inteiro(x.visitas), inteiro(x.fechamentos), `${x.roas.toFixed(1)}x`,
           <div key="a" className="flex flex-col gap-1"><Badge variant={COR[x.acao]}>{ROTULO[x.acao]}</Badge><span className="max-w-xs text-xs text-muted-foreground">{x.motivo}</span></div>,
         ])}
       />
-      <p className="text-xs text-muted-foreground">Retorno = comissão gerada ÷ investimento. “Ação sugerida” vem de regras objetivas sobre os números do período; a análise da IA aprofunda e questiona essas conclusões.</p>
+      <p className="text-xs text-muted-foreground">Retorno = receita gerada ÷ investimento. “Ação sugerida” vem de regras objetivas sobre os números do período; a análise da IA aprofunda e questiona essas conclusões.</p>
     </div>
   )
 }
@@ -85,7 +85,7 @@ export function CampanhasTab() {
         <Button onClick={() => analisar(true)} disabled={carregando}><Sparkles className="size-4" />Analisar com IA</Button>
       </div>
       {erro && <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">{erro}</p>}
-      {!dados && !erro && <p className="text-sm text-muted-foreground">Escolha o período e clique em “Ver números” ou “Analisar com IA”. Os valores cruzam o que a Meta cobrou com os leads, visitas e vendas reais do CRM.</p>}
+      {!dados && !erro && <p className="text-sm text-muted-foreground">Escolha o período e clique em “Ver números” ou “Analisar com IA”. Os valores cruzam o que a Meta cobrou com os leads, reuniões e vendas reais do CRM.</p>}
       {dados && (
         <>
           <p className="text-sm text-muted-foreground">Período: {dataBR(dados.periodo.since)} a {dataBR(dados.periodo.until)}</p>

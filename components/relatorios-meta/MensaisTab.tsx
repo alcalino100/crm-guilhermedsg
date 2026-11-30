@@ -23,7 +23,7 @@ function RelatorioInstagram({ d }: { d: any }) {
         <Kpi rotulo="Engajamento médio" valor={pct(r.taxaEngajamentoMedia)} variacao={c?.engajamento} />
         <Kpi rotulo="Novos seguidores" valor={d.insights?.novosSeguidores == null ? "—" : inteiro(d.insights.novosSeguidores)} />
         <Kpi rotulo="Alcance da conta" valor={inteiro(d.insights?.alcance)} />
-        <Kpi rotulo="Visitas ao perfil" valor={inteiro(d.insights?.visitasPerfil)} />
+        <Kpi rotulo="Reuniões ao perfil" valor={inteiro(d.insights?.visitasPerfil)} />
         <Kpi rotulo="Salvamentos + compartilh." valor={inteiro((r.salvamentos ?? 0) + (r.compartilhamentos ?? 0))} />
       </div>
       <div className="grid gap-4 lg:grid-cols-2">

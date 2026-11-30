@@ -93,7 +93,7 @@ export default function AcessosPage() {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <PageHeading title="Gestão de Acessos" subtitle="Gerencie corretores e gestores da equipe." badge="Equipe" />
+        <PageHeading title="Gestão de Acessos" subtitle="Gerencie consultores e gestores da equipe." badge="Equipe" />
         <Button onClick={openNovo}><Plus className="size-4" /> Novo Usuário</Button>
       </div>
 

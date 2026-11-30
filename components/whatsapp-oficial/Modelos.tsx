@@ -52,7 +52,7 @@ export function Modelos({ dados }: { dados: DadosOficial }) {
   /** Preenche o formulário com um modelo que a Meta costuma aprovar (utilidade, com variável e exemplo). */
   function usarExemplo() {
     const sufixo = Math.random().toString(36).slice(2, 6)
-    setF({ nome: `confirmacao_atendimento_${sufixo}`, idioma: "pt_BR", categoria: "UTILITY", corpo: "Olá {{1}}, recebemos a sua solicitação e a equipe da Colucci Imóveis entrará em contato em breve para dar andamento ao seu atendimento.", exemplos: ["Maria"] })
+    setF({ nome: `confirmacao_atendimento_${sufixo}`, idioma: "pt_BR", categoria: "UTILITY", corpo: "Olá {{1}}, recebemos a sua solicitação e a equipe da GA Gestão de Tráfego entrará em contato em breve para dar andamento ao seu atendimento.", exemplos: ["Maria"] })
     document.getElementById("m-nome")?.scrollIntoView({ behavior: "smooth", block: "center" })
   }
   async function excluir(m: Modelo) {

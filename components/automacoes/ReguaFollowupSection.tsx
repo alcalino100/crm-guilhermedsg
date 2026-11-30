@@ -62,11 +62,11 @@ export function ReguaFollowupSection({ cadenciaStats }: ReguaFollowupSectionProp
                 Continuidade Suave & Acolhimento
               </h4>
               <p className="mt-1 text-xs text-muted-foreground">
-                Pergunta leve sobre as opções enviadas pelo corretor e se restou alguma dúvida de valores ou localização.
+                Pergunta leve sobre as opções enviadas pelo consultor e se restou alguma dúvida de valores ou localização.
               </p>
 
               <div className="mt-3 rounded-lg bg-muted/60 p-2.5 text-xs italic text-muted-foreground border border-border/40">
-                &ldquo;Oi [Nome], tudo bem? 😊 Passando rapidinho para saber se conseguiu dar uma olhada nas opções de imóveis...&rdquo;
+                &ldquo;Oi [Nome], tudo bem? 😊 Passando rapidinho para saber se conseguiu dar uma olhada nas opções de serviços...&rdquo;
               </div>
             </div>
 
@@ -108,11 +108,11 @@ export function ReguaFollowupSection({ cadenciaStats }: ReguaFollowupSectionProp
                 Novas Opções & Geração de Valor
               </h4>
               <p className="mt-1 text-xs text-muted-foreground">
-                Apresenta novidades no portfólio Colucci que se encaixam no perfil, convidando a ver fotos sem compromisso.
+                Apresenta novidades no portfólio GA Gestão de Tráfego que se encaixam no perfil, convidando a ver fotos sem compromisso.
               </p>
 
               <div className="mt-3 rounded-lg bg-muted/60 p-2.5 text-xs italic text-muted-foreground border border-border/40">
-                &ldquo;Olá [Nome]! Surgiram 2 novas opções aqui na Colucci que se encaixam bastante no perfil que você buscava...&rdquo;
+                &ldquo;Olá [Nome]! Surgiram 2 novas opções aqui na GA Gestão de Tráfego que se encaixam bastante no perfil que você buscava...&rdquo;
               </div>
             </div>
 
@@ -191,7 +191,7 @@ export function ReguaFollowupSection({ cadenciaStats }: ReguaFollowupSectionProp
         <div className="mt-4 flex items-center gap-3 rounded-lg border border-emerald-200/80 bg-emerald-50/50 p-3 text-xs text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/20 dark:text-emerald-200">
           <CheckCircle2 className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
           <span>
-            <strong>Desarme Imediato de Etapas:</strong> No momento em que o lead responde qualquer mensagem ou um corretor envia uma mensagem manual, todos os passos seguintes de follow-up são automaticamente cancelados no banco (<code className="bg-emerald-100/80 dark:bg-emerald-900/60 px-1 py-0.5 rounded text-[11px]">cancelled_lead_replied</code> / <code className="bg-emerald-100/80 dark:bg-emerald-900/60 px-1 py-0.5 rounded text-[11px]">cancelled_human</code>), garantindo zero mensagens duplicadas.
+            <strong>Desarme Imediato de Etapas:</strong> No momento em que o lead responde qualquer mensagem ou um consultor envia uma mensagem manual, todos os passos seguintes de follow-up são automaticamente cancelados no banco (<code className="bg-emerald-100/80 dark:bg-emerald-900/60 px-1 py-0.5 rounded text-[11px]">cancelled_lead_replied</code> / <code className="bg-emerald-100/80 dark:bg-emerald-900/60 px-1 py-0.5 rounded text-[11px]">cancelled_human</code>), garantindo zero mensagens duplicadas.
           </span>
         </div>
       </CardContent>

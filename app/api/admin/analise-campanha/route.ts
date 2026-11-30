@@ -45,7 +45,7 @@ export async function GET(req: Request) {
     }
     if (!usuario) {
       const { data: sugs } = await wsupabase.from("usuarios").select("id, nome, role").limit(50)
-      return NextResponse.json({ ok: false, erro: `Corretor "${corretorParam}" não encontrado`, sugestoes: (sugs ?? []).map((s) => ({ id: s.id, nome: s.nome, role: s.role })) }, { status: 404 })
+      return NextResponse.json({ ok: false, erro: `Consultor "${corretorParam}" não encontrado`, sugestoes: (sugs ?? []).map((s) => ({ id: s.id, nome: s.nome, role: s.role })) }, { status: 404 })
     }
     const uid = usuario.id
 

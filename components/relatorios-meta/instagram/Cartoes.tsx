@@ -34,7 +34,7 @@ export function Indicadores({ d }: { d: DadosInstagram }) {
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
       <Cartao icone={Users} cor="bg-rose-600" rotulo="Alcance (contas únicas)" valor={inteiro(i.alcance)} delta={c?.alcance} dica="Quantas contas diferentes viram seu conteúdo" />
       <Cartao icone={Eye} cor="bg-violet-600" rotulo="Visualizações" valor={inteiro(i.visualizacoes)} delta={c?.visualizacoes} dica="Total de vezes que o conteúdo foi exibido" />
-      <Cartao icone={MousePointerClick} cor="bg-sky-600" rotulo="Visitas ao perfil" valor={inteiro(i.visitasPerfil)} delta={c?.visitasPerfil} />
+      <Cartao icone={MousePointerClick} cor="bg-sky-600" rotulo="Reuniões ao perfil" valor={inteiro(i.visitasPerfil)} delta={c?.visitasPerfil} />
       <Cartao icone={UserPlus} cor="bg-emerald-600" rotulo="Novos seguidores" valor={novos == null ? "—" : `${novos > 0 ? "+" : ""}${inteiro(novos)}`} delta={c?.novosSeguidores} />
       <Cartao icone={TrendingUp} cor="bg-amber-600" rotulo="Engajamento médio por post" valor={pct(r.taxaEngajamentoMedia)} delta={c?.engajamento} dica="(curtidas + comentários + salvamentos + compartilhamentos) ÷ alcance" />
       <Cartao icone={Heart} cor="bg-pink-600" rotulo="Curtidas" valor={inteiro(r.curtidas)} />

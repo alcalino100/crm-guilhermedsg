@@ -21,9 +21,9 @@ function template(tipo: GoalType, stamp: number): Goal {
   if (tipo === "booking") {
     return {
       ...base,
-      name: "Agendamento de visita",
+      name: "Agendamento de reunião",
       type: "booking",
-      description: "Agendar demo ou visita",
+      description: "Agendar demo ou reunião",
       questions: ["Você tem disponibilidade esta semana?", "Prefere manhã ou tarde?"],
       success_criteria: { questionsAnswered: 2 },
       fallback: "send_email",
@@ -33,10 +33,10 @@ function template(tipo: GoalType, stamp: number): Goal {
   if (tipo === "info") {
     return {
       ...base,
-      name: "Informações do imóvel",
+      name: "Informações do serviço",
       type: "info",
-      description: "Responder dúvidas sobre o imóvel",
-      questions: ["Qual sua principal dúvida sobre o imóvel?"],
+      description: "Responder dúvidas sobre o serviço",
+      questions: ["Qual sua principal dúvida sobre o serviço?"],
       success_criteria: { questionsAnswered: 1 },
       fallback: "escalate",
       prompt: "Responda com dados da base de conhecimento; se não souber, escale",

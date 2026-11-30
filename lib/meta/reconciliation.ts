@@ -281,13 +281,13 @@ export function calcularReconciliacao(
 
     if (roasComissao >= 2 || comissaoFechada > spend) {
       statusSaude = "excelente"
-      diagnostico = `Altamente lucrativa: ${crmFechados} venda(s) gerando ROAS de ${roasComissao.toFixed(1)}x em comissão.`
+      diagnostico = `Altamente lucrativa: ${crmFechados} venda(s) gerando ROAS de ${roasComissao.toFixed(1)}x em receita.`
     } else if (totalVisitas >= 2) {
       statusSaude = "lucrativo"
-      diagnostico = `Boa conversão: gerou ${totalVisitas} visita(s) presenciais no CRM.`
+      diagnostico = `Boa conversão: gerou ${totalVisitas} reunião(s) presenciais no CRM.`
     } else if (spend > 300 && totalVisitas === 0 && crmFechados === 0) {
       statusSaude = "critico"
-      diagnostico = `Ponto de atenção: R$ ${spend.toFixed(0)} investidos sem visitas agendadas no CRM.`
+      diagnostico = `Ponto de atenção: R$ ${spend.toFixed(0)} investidos sem reuniões agendadas no CRM.`
     } else {
       statusSaude = "atencao"
       diagnostico = `Em monitoramento: gerou ${crmLeads} lead(s) com CPL real de R$ ${cplReal.toFixed(2)}.`

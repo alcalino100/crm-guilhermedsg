@@ -124,22 +124,22 @@ export function ModalTrocarCorretor({
     <Dialog
       open={open}
       onClose={onClose}
-      title="Trocar Corretor Responsável"
+      title="Trocar Consultor Responsável"
     >
       <div className="flex flex-col gap-4">
         <p className="text-sm text-muted-foreground">
-          Selecione o novo corretor responsável para os{" "}
+          Selecione o novo consultor responsável para os{" "}
           <strong>{selectedCount}</strong> lead(s) arquivado(s).
         </p>
 
         <div className="grid gap-1.5">
-          <Label htmlFor="novo-corretor">Novo corretor</Label>
+          <Label htmlFor="novo-corretor">Novo consultor</Label>
           <Select
             id="novo-corretor"
             value={novoCorretorId}
             onChange={(e) => setNovoCorretorId(e.target.value)}
           >
-            <option value="">Selecione um corretor...</option>
+            <option value="">Selecione um consultor...</option>
             {corretores.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.nome} ({c.email})

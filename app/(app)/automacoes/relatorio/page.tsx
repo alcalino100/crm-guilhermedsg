@@ -280,7 +280,7 @@ export default function RelatorioAutomacoesPage() {
               <TH>Respondidas</TH>
               <TH>Taxa de Resposta</TH>
               <TH>Viraram IA</TH>
-              <TH>Handoffs Corretores</TH>
+              <TH>Handoffs Consultores</TH>
               <TH>Tokens IA</TH>
               <TH className="text-right">Custo USD</TH>
             </TR>

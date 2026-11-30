@@ -14,7 +14,8 @@ export function rolesAtribuiveis(ator: Role): Role[] {
   const tem = (m: Modulo) => mods.includes(m)
   return ROLE_LIST.filter((r) => {
     if (r === "gestor_master") return isMaster(ator)
-    if (r === "corretor" || r === "gestor") return tem("vendas") && tem("locacao")
+    // Agência: sem Locação, "corretor" (Consultor) e "gestor" cobrem o módulo comercial.
+    if (r === "corretor" || r === "gestor") return tem("vendas")
     if (r === "corretor_vendas" || r === "gestor_vendas") return tem("vendas")
     if (r === "corretor_locacao" || r === "gestor_locacao") return tem("locacao")
     return false // "visitante" não é atribuído por esta tela

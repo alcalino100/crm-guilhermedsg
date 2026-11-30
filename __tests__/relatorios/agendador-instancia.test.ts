@@ -25,7 +25,7 @@ describe("resolverInstanciaEnvio", () => {
   it("usa a instância escolhida na configuração, sem consultar o banco", async () => {
     const { supabase } = clienteFalso([])
     const from = vi.spyOn(supabase, "from")
-    expect(await resolverInstanciaEnvio(supabase, "patricia-6c2875b4")).toBe("patricia-6c2875b4")
+    expect(await resolverInstanciaEnvio(supabase, "assistente-6c2875b4")).toBe("assistente-6c2875b4")
     expect(from).not.toHaveBeenCalled()
   })
 

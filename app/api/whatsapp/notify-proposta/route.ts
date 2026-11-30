@@ -60,7 +60,7 @@ export async function POST(request: Request) {
     "",
     `👤 Cliente: ${nome}`,
     `💰 Valor: ${brl(valor)}`,
-    `🧑‍💼 Corretor: ${corretor}`,
+    `🧑‍💼 Consultor: ${corretor}`,
   ]
   if (refProposta?.trim()) linhas.push(`🏷️ Ref: ${refProposta.trim()}`)
   const texto = linhas.join("\n")

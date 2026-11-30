@@ -28,12 +28,12 @@ export interface InfoSecao {
 
 /** Catálogo único usado pela tela (configuração e modal) e pelas mensagens. */
 export const CATALOGO_SECOES: readonly InfoSecao[] = [
-  { key: "trafego", label: "1. Tráfego Pago por Corretor", desc: "Leads do tráfego pago, contatos únicos e corretores sem leads." },
+  { key: "trafego", label: "1. Tráfego Pago por Consultor", desc: "Leads do tráfego pago, contatos únicos e consultores sem leads." },
   { key: "automacao", label: "2. Automação e Follow-up", desc: "Disparos, respostas recebidas, taxa e fila atual." },
-  { key: "ia", label: "3. Respostas e Atendimento IA", desc: "IA assumiu, handoffs para humanos e visitas agendadas." },
+  { key: "ia", label: "3. Respostas e Atendimento IA", desc: "IA assumiu, handoffs para humanos e reuniões agendadas." },
   { key: "arquivados", label: "4. Arquivados e Reaparecidos", desc: "Eventos de auditoria, motivos e retorno de hibernação." },
-  { key: "tempo", label: "5. Tempo da Equipe no CRM", desc: "União de intervalos recortados e sessões por corretor." },
-  { key: "locacao", label: "6. Locação", desc: "Novos leads, negociações, locados, comissão, visitas de hoje, funil e temperatura." },
+  { key: "tempo", label: "5. Tempo da Equipe no CRM", desc: "União de intervalos recortados e sessões por consultor." },
+  { key: "locacao", label: "6. Locação", desc: "Novos leads, negociações, locados, receita, reuniões de hoje, funil e temperatura." },
 ]
 
 /** Validação (todas as chaves opcionais, para aceitar configurações antigas sem "locacao"). */

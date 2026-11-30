@@ -129,7 +129,7 @@ export async function aplicarSupervisaoGestor(
         new Date().toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" })
       )
       .replaceAll("{{hora_atual}}", new Date().toLocaleTimeString("pt-BR"))
-      .replaceAll("{{nome_gestor}}", "Patricia")
+      .replaceAll("{{nome_gestor}}", "Assistente IA")
 
     await wsupabase.from("auditoria").insert({
       lead_id: job.lead_id,

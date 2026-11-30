@@ -60,8 +60,8 @@ async function acionarAtendimentoAutomatico(canal: CanalInfo, ev: EventoMensagem
       const { handleAssistenteInbound } = await import("@/lib/assistente/whatsapp")
       await handleAssistenteInbound({ telefone: ev.telefone, texto: corpo, instanceName, mensagemId: ev.wamid })
     } else {
-      const { handlePatriciaInbound } = await import("@/lib/ai/inboxHandler")
-      await handlePatriciaInbound({ telefone: ev.telefone, texto: corpo, leadId: leadId ?? undefined, instanceName, mensagemId: ev.wamid })
+      const { handleIAInbound } = await import("@/lib/ai/inboxHandler")
+      await handleIAInbound({ telefone: ev.telefone, texto: corpo, leadId: leadId ?? undefined, instanceName, mensagemId: ev.wamid })
     }
   } catch (e) {
     logger.error("[whatsapp-oficial] falha no atendimento automático", { modo: canal.modo, error: e instanceof Error ? e.message : String(e) })

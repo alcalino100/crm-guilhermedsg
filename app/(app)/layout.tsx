@@ -223,7 +223,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         {items.length > 0 && (
           <div>
             <button onClick={()=>setSecVendas(v=>!v)} className="flex w-full items-center justify-between px-3 pt-2 text-xs font-medium text-sidebar-foreground/60 transition-colors hover:text-sidebar-foreground">
-              <span>Vendas</span><ChevronDown className={`size-3.5 transition ${secVendas ? "rotate-0" : "-rotate-90"}`} />
+              <span>Comercial</span><ChevronDown className={`size-3.5 transition ${secVendas ? "rotate-0" : "-rotate-90"}`} />
             </button>
             {secVendas && <div className="mt-2 flex flex-col gap-0.5">{renderItems(items)}</div>}
           </div>
@@ -268,7 +268,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
         )}
         <span className="px-3 text-xs text-sidebar-foreground/70">
-          {ROLE_LABEL[user.role] ?? "Corretor"}
+          {ROLE_LABEL[user.role] ?? "Consultor"}
         </span>
       </div>
     </>

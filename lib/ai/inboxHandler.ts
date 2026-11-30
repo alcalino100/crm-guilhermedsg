@@ -48,7 +48,7 @@ export {
 // orçamento da função (Vercel maxDuration) — 5s estourava junto com mídia+Claude.
 const DEBOUNCE_MS = 2500
 
-export async function handlePatriciaInbound({
+export async function handleIAInbound({
   telefone,
   texto,
   leadId,

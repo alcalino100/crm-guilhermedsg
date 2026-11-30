@@ -2,7 +2,7 @@ import { logger } from "@/lib/logger"
 import { detectarMidia, wsupabase } from "@/lib/whatsapp/server"
 import { RASTREIO_CLIQUES_COLUMNS } from "@/lib/supabase/projections"
 import { registrarRespostaDeLead } from "@/lib/automation-services"
-import { agenteParaInstancia, handlePatriciaInbound, isNumeroTesteIA, pausarIaMensagemManual, saudarLeadCTWA } from "@/lib/ai/inboxHandler"
+import { agenteParaInstancia, handleIAInbound, isNumeroTesteIA, pausarIaMensagemManual, saudarLeadCTWA } from "@/lib/ai/inboxHandler"
 
 // Assistente Virtual carregado sob demanda: não pesa no webhook e qualquer falha dele nunca afeta o fluxo de leads.
 async function handleAssistenteInbound(p: { telefone: string; texto: string; instanceName?: string; mensagemId?: string }, opcoes: { exigirTeste?: boolean } = {}): Promise<boolean> {
@@ -194,7 +194,7 @@ export async function handleMessageUpsert(payload: Record<string, unknown> | nul
       // Assistente Virtual (clientes): só assume se estiver ligado e o número/instância estiver liberado.
       // Desligado por padrão: nesse caso devolve false e o fluxo de leads segue exatamente como antes.
       if (await handleAssistenteInbound({ telefone, texto: corpo, instanceName, mensagemId: mensagemId || undefined }).catch(() => false)) return
-      await handlePatriciaInbound({
+      await handleIAInbound({
         telefone,
         texto: corpo,
         leadId: leadIdExistente || undefined,
@@ -247,7 +247,7 @@ export async function handleMessageUpsert(payload: Record<string, unknown> | nul
     if (!corpo.trim()) {
       await saudarLeadCTWA({ telefone, leadId: leadId || leadIdExistente || undefined, instanceName }).catch(() => {})
     } else {
-      await handlePatriciaInbound({
+      await handleIAInbound({
         telefone,
         texto: corpo,
         leadId: leadId || leadIdExistente || undefined,

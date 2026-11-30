@@ -44,7 +44,7 @@ export function LeadBulkEditForm({
       options: TEMPERATURAS.map((t) => ({ value: t, label: TEMP_LABEL[t] })),
     },
     {
-      label: "Corretor",
+      label: "Consultor",
       value: corretorId,
       setValue: setCorretorId,
       options: corretores.map((c) => ({ value: c.id, label: c.nome })),

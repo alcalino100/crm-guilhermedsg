@@ -72,7 +72,7 @@ export async function runWorker() {
     const rejectionDetails: { lead_id: string; lead_nome: string; reason: string }[] = []
 
     // Marca do workspace para {{nome_imobiliaria}} (white-label: nunca fixa no código).
-    let nomeImobiliaria = "nossa imobiliária"
+    let nomeImobiliaria = "nossa agência"
     try {
       const { data: ws } = await wsupabase
         .from("workspace_settings")

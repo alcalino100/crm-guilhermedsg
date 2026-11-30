@@ -146,7 +146,7 @@ export function gerarConteudoCsvArquivados(
     "Nome",
     "Telefone",
     "E-mail",
-    "Corretor",
+    "Consultor",
     "Origem",
     "Motivo Arquivamento",
     "Data Arquivamento",

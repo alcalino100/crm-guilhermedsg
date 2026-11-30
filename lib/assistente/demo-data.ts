@@ -11,7 +11,7 @@ export function atendimentosDemo(agora = new Date()): AtendimentoResumo[] {
     { id: "d2", protocolo: "COL-20261119-0411", cliente: "Roberto Almeida", perfil: "proprietario", telefoneMascarado: "+55 11 9****-0002", intencao: "informe_rendimentos", status: "resolvida_ia", duracaoSeg: 35, quando: h(18), mensagens: 5 },
     { id: "d3", protocolo: "COL-20261119-0410", cliente: "Fernanda Lima", perfil: "inquilino", telefoneMascarado: "+55 11 9****-0003", intencao: "manutencao", departamento: "manutencao", status: "transferida", duracaoSeg: 88, quando: h(25), mensagens: 4 },
     { id: "d4", cliente: "Não identificado", telefoneMascarado: "+55 11 9****-4410", intencao: "locacao", departamento: "locacao", status: "transferida", duracaoSeg: 64, quando: h(60), mensagens: 3 },
-    { id: "d5", protocolo: "COL-20261119-0407", cliente: "Patrícia Ramos", perfil: "proprietario", telefoneMascarado: "+55 11 9****-7788", intencao: "falar_com_humano", departamento: "administrativo", status: "humano", duracaoSeg: 12, quando: h(65), mensagens: 3 },
+    { id: "d5", protocolo: "COL-20261119-0407", cliente: "Assistente IA Ramos", perfil: "proprietario", telefoneMascarado: "+55 11 9****-7788", intencao: "falar_com_humano", departamento: "administrativo", status: "humano", duracaoSeg: 12, quando: h(65), mensagens: 3 },
     { id: "d6", cliente: "João Pereira", perfil: "inquilino", telefoneMascarado: "+55 11 9****-1212", intencao: "contrato", status: "ativa", duracaoSeg: 20, quando: h(120), mensagens: 2 },
   ]
 }

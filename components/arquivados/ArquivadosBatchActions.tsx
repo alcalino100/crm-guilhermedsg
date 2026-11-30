@@ -65,7 +65,7 @@ export function ArquivadosBatchActions({
             disabled={submittingAction}
           >
             <UserCheck className="size-3.5" />
-            Trocar corretor
+            Trocar consultor
           </Button>
         )}
 

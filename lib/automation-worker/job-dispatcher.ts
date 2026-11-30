@@ -121,7 +121,7 @@ export async function despacharJobsAgendados(
         if (interactionTime > scheduledTime) {
           await cancelJob(
             job.id,
-            `Interação humana detectada (${lastInteraction.event ?? "ação do corretor"})`,
+            `Interação humana detectada (${lastInteraction.event ?? "ação do consultor"})`,
             "system"
           )
           results.cancelled++

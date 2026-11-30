@@ -10,9 +10,9 @@ interface Mensagem {
 }
 
 const SUGESTOES = [
-  "Qual o ROAS real em comissão e VGV gerado pelas campanhas?",
-  "Quantas visitas reais vieram dos anúncios e qual o CPV?",
-  "Qual campanha gastou mais sem gerar visitas ou negócios?",
+  "Qual o ROAS real em receita e Valor fechado gerado pelas campanhas?",
+  "Quantas reuniões reais vieram dos anúncios e qual o CPV?",
+  "Qual campanha gastou mais sem gerar reuniões ou negócios?",
   "Qual a discrepância entre leads do Meta e leads no CRM?",
 ]
 

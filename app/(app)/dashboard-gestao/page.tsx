@@ -293,7 +293,7 @@ export default function DashboardGestaoPage() {
       <h2 className="text-sm font-medium text-muted-foreground">Hoje</h2>
       <div className="-mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Kpi i={0} label="Leads ativos" valor={kpis.ativos} />
-        <Kpi i={1} label="Visitas esta semana" valor={kpis.visitasSemana} />
+        <Kpi i={1} label="Reuniões esta semana" valor={kpis.visitasSemana} />
         <Kpi i={2} label="Valor em propostas" valor={kpis.valorPropostas} formato={brl} />
         <Kpi i={3} label="Valor total fechado" valor={kpis.valorFechado} formato={brl} accent />
       </div>
@@ -372,16 +372,16 @@ export default function DashboardGestaoPage() {
         <DashboardTendenciaChart tendencia={tendencia} periodoLabel={periodoLabel} />
 
         <Card>
-          <CardHeader className="pb-3"><CardTitle>Performance por corretor</CardTitle><p className="text-xs text-muted-foreground">{periodoLabel}</p></CardHeader>
+          <CardHeader className="pb-3"><CardTitle>Performance por consultor</CardTitle><p className="text-xs text-muted-foreground">{periodoLabel}</p></CardHeader>
           <CardContent className="pt-3">
             {performance.length === 0 ? (
-              <p className="py-6 text-center text-sm text-muted-foreground">Sem dados de corretores</p>
+              <p className="py-6 text-center text-sm text-muted-foreground">Sem dados de consultores</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead className="border-b border-border text-left text-xs text-muted-foreground">
                     <tr>
-                      <th className="px-2 py-2 font-medium">Corretor</th>
+                      <th className="px-2 py-2 font-medium">Consultor</th>
                       <th className="px-2 py-2 font-medium">Status</th>
                       <th className="px-2 py-2 text-right font-medium">Uso hoje</th>
                       <th className="px-2 py-2 text-right font-medium">Leads</th>
@@ -445,7 +445,7 @@ export default function DashboardGestaoPage() {
                 <div key={l.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3">
                   <div>
                     <p className="font-medium">{l.nome}</p>
-                    <p className="text-xs text-muted-foreground">{l.imovelRef || "Sem imóvel"} · {userName(l.corretorId)} · {fmtDate(l.atualizadoEm)}</p>
+                    <p className="text-xs text-muted-foreground">{l.imovelRef || "Sem serviço"} · {userName(l.corretorId)} · {fmtDate(l.atualizadoEm)}</p>
                   </div>
                   <div className="flex items-center gap-3">
                     <Badge variant={l.status === "fechado" ? "green" : "accent"}>{l.status === "fechado" ? "Fechado" : "Negociando"}</Badge>

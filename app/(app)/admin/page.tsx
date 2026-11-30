@@ -54,14 +54,14 @@ export default function AdminPage() {
   function addProperty(p: Omit<Property, "id">) {
     setProps((prev) => [{ ...p, id: `p${Date.now()}` }, ...prev])
     setPropModal(false)
-    toast("Imóvel cadastrado.")
+    toast("Serviço cadastrado.")
   }
 
   if (user && !isAdminRole(user.role)) return null
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHeading title="Administração" subtitle="Gestão de usuários, conferência de dados e imóveis." badge="Admin" />
+      <PageHeading title="Administração" subtitle="Gestão de usuários, conferência de dados e serviços." badge="Admin" />
 
       {/* Usuários */}
       <Card>
@@ -127,7 +127,7 @@ export default function AdminPage() {
                   <TD>
                     <span className="flex items-center gap-1.5 text-sm text-amber-700">
                       <AlertTriangle className="size-4" />
-                      {[!l.telefone && "sem telefone", !l.imovelRef && "sem imóvel"].filter(Boolean).join(", ")}
+                      {[!l.telefone && "sem telefone", !l.imovelRef && "sem serviço"].filter(Boolean).join(", ")}
                     </span>
                   </TD>
                   <TD><Badge variant={STATUS_VARIANT[l.status]}>{STATUS_LABEL[l.status]}</Badge></TD>
@@ -142,8 +142,8 @@ export default function AdminPage() {
       {/* Imóveis */}
       <Card>
         <CardHeader className="flex-row items-center justify-between">
-          <CardTitle>Cadastro de imóveis</CardTitle>
-          <Button onClick={() => setPropModal(true)}><Plus className="size-4" /> Novo Imóvel</Button>
+          <CardTitle>Cadastro de serviços</CardTitle>
+          <Button onClick={() => setPropModal(true)}><Plus className="size-4" /> Novo Serviço</Button>
         </CardHeader>
         <Table>
           <THead><TR><TH>Referência</TH><TH>Endereço</TH><TH>Tipo</TH><TH>Valor tabela</TH><TH>Status</TH></TR></THead>
@@ -165,7 +165,7 @@ export default function AdminPage() {
         {editingLead && <LeadForm initial={editingLead} defaultCorretorId={editingLead.corretorId} showCorretor onSubmit={corrigirLead} onCancel={() => setEditingLead(null)} />}
       </Dialog>
 
-      <Dialog open={propModal} onClose={() => setPropModal(false)} title="Novo Imóvel">
+      <Dialog open={propModal} onClose={() => setPropModal(false)} title="Novo Serviço">
         <PropertyForm onSubmit={addProperty} onCancel={() => setPropModal(false)} />
       </Dialog>
     </div>

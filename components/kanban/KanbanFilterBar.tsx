@@ -51,7 +51,7 @@ export function KanbanFilterBar({
   const badges: { label: string; limpar: () => void }[] = []
   if (filtros.corretor !== "todos") {
     const n = corretores.find((c) => c.id === filtros.corretor)?.nome ?? filtros.corretor
-    badges.push({ label: `Corretor: ${n}`, limpar: () => updateFiltros({ corretor: null }) })
+    badges.push({ label: `Consultor: ${n}`, limpar: () => updateFiltros({ corretor: null }) })
   }
   if (filtros.origem !== "todas") {
     badges.push({ label: `Origem: ${filtros.origem}`, limpar: () => updateFiltros({ origem: null }) })
@@ -162,10 +162,10 @@ export function KanbanFilterBar({
             <Select
               value={filtros.corretor}
               onChange={(e) => updateFiltros({ corretor: e.target.value === "todos" ? null : e.target.value })}
-              aria-label="Filtrar por corretor"
+              aria-label="Filtrar por consultor"
               className="w-40 text-xs"
             >
-              <option value="todos">Corretor: todos</option>
+              <option value="todos">Consultor: todos</option>
               {corretores.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.nome}

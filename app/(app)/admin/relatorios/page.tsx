@@ -764,7 +764,7 @@ export default function RelatoriosWhatsappAdminPage() {
                   />
                   <div>
                     <span className="text-xs font-bold text-foreground">Incluir gestores no Bloco 5 (Tempo no CRM)</span>
-                    <p className="text-[11px] text-muted-foreground">Por padrão desligado (mede apenas corretores ativos).</p>
+                    <p className="text-[11px] text-muted-foreground">Por padrão desligado (mede apenas consultores ativos).</p>
                   </div>
                 </label>
 
@@ -1120,13 +1120,13 @@ export default function RelatoriosWhatsappAdminPage() {
             </div>
 
             <div className="flex flex-col gap-2 rounded-xl border border-border p-3" data-testid="dest-equipe">
-              <span className="text-xs font-bold text-foreground">Corretores que aparecem no relatório</span>
+              <span className="text-xs font-bold text-foreground">Consultores que aparecem no relatório</span>
               <div className="flex flex-wrap gap-2">
                 {([
                   { id: "todos", label: "Todos" },
                   { id: "vendas", label: "Só Vendas" },
                   { id: "locacao", label: "Só Locação" },
-                  { id: "selecionados", label: "Escolher corretores" },
+                  { id: "selecionados", label: "Escolher consultores" },
                 ] as const).map((op) => (
                   <button
                     key={op.id}
@@ -1145,10 +1145,10 @@ export default function RelatoriosWhatsappAdminPage() {
               </div>
               <p className="text-[11px] text-muted-foreground leading-snug">
                 {destEquipeModo === "todos" && "Mostra toda a equipe (comportamento atual)."}
-                {destEquipeModo === "vendas" && "Tráfego e tempo só da equipe de Vendas (corretores e gestores de Vendas, incluindo corretor genérico)."}
+                {destEquipeModo === "vendas" && "Tráfego e tempo só da equipe de Vendas (consultores e gestores de Vendas, incluindo consultor genérico)."}
                 {destEquipeModo === "locacao" && "Tráfego e tempo só da equipe de Locação."}
                 {destEquipeModo === "selecionados" && "Marque quem deve aparecer."}
-                {destEquipeModo !== "todos" && " Blocos de totais gerais (automação, IA, arquivados) continuam da imobiliária toda; use com Tráfego e Tempo."}
+                {destEquipeModo !== "todos" && " Blocos de totais gerais (automação, IA, arquivados) continuam da agência toda; use com Tráfego e Tempo."}
               </p>
               {destEquipeModo === "selecionados" && (
                 <div className="grid max-h-48 grid-cols-1 gap-1 overflow-y-auto sm:grid-cols-2">
@@ -1228,7 +1228,7 @@ export default function RelatoriosWhatsappAdminPage() {
           </p>
           <p>
             O tempo de permanência contabilizado mede exclusivamente os intervalos de aba visível e ativa no navegador, transmitidos por batimentos periódicos (heartbeat) da aplicação.
-            Por se tratar de uma união de intervalos recortados na janela do dia [00:00, 24:00 BRT), abas simultâneas do mesmo corretor não duplicam o tempo.
+            Por se tratar de uma união de intervalos recortados na janela do dia [00:00, 24:00 BRT), abas simultâneas do mesmo consultor não duplicam o tempo.
             Esta métrica é estritamente informativa de produtividade operacional e <strong>não constitui controle formal de jornada de trabalho</strong>.
           </p>
         </div>

@@ -70,7 +70,7 @@ export function ContencaoIaSection({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="blue">Instâncias da Patrícia</Badge>
+            <Badge variant="blue">Instâncias da Assistente IA</Badge>
             <Badge variant="green">Anti-Ban 30 msgs/linha</Badge>
             {!visitante && (
               <button
@@ -138,10 +138,10 @@ export function ContencaoIaSection({
                 <span className="rounded-md bg-amber-200/80 px-2 py-0.5 text-[11px] font-bold text-amber-900 dark:bg-amber-900/60 dark:text-amber-200">
                   MENSAGEM DE RESGATE HUMANIZADA
                 </span>
-                <span className="text-xs text-muted-foreground">Disparo via WhatsApp Patrícia</span>
+                <span className="text-xs text-muted-foreground">Disparo via WhatsApp Assistente IA</span>
               </div>
               <div className="rounded-lg border border-amber-200/80 bg-background/80 p-3 text-xs italic text-foreground shadow-xs">
-                &ldquo;Oi [Nome], tudo bem? 😊 Notei que você não respondeu mais por aqui... Ainda tem interesse nas opções de imóveis ou surgiu alguma dúvida? Se precisar de algo ou quiser retomar depois, é só me avisar aqui!&rdquo;
+                &ldquo;Oi [Nome], tudo bem? 😊 Notei que você não respondeu mais por aqui... Ainda tem interesse nas opções de serviços ou surgiu alguma dúvida? Se precisar de algo ou quiser retomar depois, é só me avisar aqui!&rdquo;
               </div>
             </div>
 
@@ -203,7 +203,7 @@ export function ContencaoIaSection({
                 Proteção Anti-Desconexão:
               </div>
               <p className="mt-1 text-[11px] leading-relaxed">
-                Estes {resgateData?.metricas?.aguardando_resposta ?? 27} leads enviaram uma pergunta ou mensagem recente para a imobiliária. Por isso, o sistema <strong>bloqueia preventivamente</strong> o envio da mensagem &ldquo;Notei que você não respondeu&rdquo;, evitando ruído de comunicação. Eles devem ser respondidos pela equipe ou atendente da IA no chat.
+                Estes {resgateData?.metricas?.aguardando_resposta ?? 27} leads enviaram uma pergunta ou mensagem recente para a agência. Por isso, o sistema <strong>bloqueia preventivamente</strong> o envio da mensagem &ldquo;Notei que você não respondeu&rdquo;, evitando ruído de comunicação. Eles devem ser respondidos pela equipe ou atendente da IA no chat.
               </p>
             </div>
           )}

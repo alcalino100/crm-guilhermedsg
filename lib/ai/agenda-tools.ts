@@ -104,7 +104,7 @@ export async function agendarOuRemarcar(params: {
     try {
       const { data: lead } = await db().from("leads").select("observacoes").eq("id", leadId).maybeSingle()
       const obs = String((lead as { observacoes?: unknown } | null)?.observacoes ?? "")
-      const linha = `📅 [${new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}] Visita ${acao} pela IA: ${dataBR} às ${horario.slice(0, 5)}.`
+      const linha = `📅 [${new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}] Reunião ${acao} pela IA: ${dataBR} às ${horario.slice(0, 5)}.`
       await db().from("leads").update({
         status: "visita agendada",
         observacoes: `${obs.trim()}\n${linha}`.trim().slice(-6000),
@@ -113,7 +113,7 @@ export async function agendarOuRemarcar(params: {
       await db().from("automation_logs").insert({
         lead_id: leadId,
         event_type: "ia_visita_agendada",
-        event_title: `Visita ${acao} pela IA (${dataBR} ${horario.slice(0, 5)})`,
+        event_title: `Reunião ${acao} pela IA (${dataBR} ${horario.slice(0, 5)})`,
         event_description: linha,
         actor_type: "ia",
       })

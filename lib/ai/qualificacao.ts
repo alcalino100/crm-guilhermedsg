@@ -48,9 +48,10 @@ export async function extrairQualificacao(
       userMessage:
         "TAREFA INTERNA (não é mensagem para o cliente): analise o histórico e retorne SOMENTE um JSON válido, sem cercas de código, com as chaves: " +
         '{"imovel_interesse":"","faixa_valor":"","regiao":"","tipo_imovel":"","forma_pagamento":"","prazo":"","pontos_positivos":[],"pontos_negativos":[],"resumo":"","pronto_para_humano":true}. ' +
+        "Contexto: o lead é um possível cliente de uma agência de gestão de tráfego, design e vídeo. Significado dos campos: imovel_interesse = serviço de interesse; faixa_valor = investimento mensal ou orçamento; regiao = cidade/região de atuação do negócio; tipo_imovel = segmento do negócio do lead; forma_pagamento = forma de pagamento preferida. " +
         "Preencha com o que foi apurado (string vazia/[] quando não houver). " +
         "pontos_negativos = objeções, pendências e o que o lead NÃO quer. " +
-        "resumo = 1 linha para o corretor continuar. pronto_para_humano = true se já dá para atender.",
+        "resumo = 1 linha para o consultor continuar. pronto_para_humano = true se já dá para atender.",
       conversationHistory: ultimas,
       regrasSuplementares: "Responda SOMENTE com o JSON. Nada além disso.",
     })
@@ -86,8 +87,8 @@ export function blocoQualificacao(q: Qualificacao | null, motivo: string): strin
   const L = (rot: string, v: string) => (v ? `${rot}: ${v}` : "")
   const linhas = [
     cab,
-    L("Imóvel de interesse", q.imovel_interesse),
-    `Valor: ${q.faixa_valor || "—"} | Região: ${q.regiao || "—"} | Tipo: ${q.tipo_imovel || "—"}`,
+    L("Serviço de interesse", q.imovel_interesse),
+    `Investimento: ${q.faixa_valor || "—"} | Região: ${q.regiao || "—"} | Segmento: ${q.tipo_imovel || "—"}`,
     `Pagamento: ${q.forma_pagamento || "—"} | Prazo: ${q.prazo || "—"}`,
     q.pontos_positivos.length ? `Pontos positivos: ${q.pontos_positivos.join("; ")}` : "",
     q.pontos_negativos.length ? `Pontos negativos/pendências: ${q.pontos_negativos.join("; ")}` : "",

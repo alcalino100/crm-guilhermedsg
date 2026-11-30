@@ -84,7 +84,7 @@ export async function acharLeadVinculado(
     .or(variantes.map((v) => `telefone.ilike.%${v}%`).join(","))
     .limit(20)
 
-  // Família do agente: 1 operação pode ter N números (ex. Patricia + patricia2).
+  // Família do agente: 1 operação pode ter N números (ex. Assistente IA + patricia2).
   // Expande os donos aceitos para todas as instâncias vinculadas ao MESMO agente —
   // assim o lead é vinculado pelo telefone em qualquer número da família.
   // Com 1 instância por agente, comporta-se exatamente como antes (zero impacto).

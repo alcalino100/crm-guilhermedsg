@@ -93,7 +93,7 @@ function seedFlows(): Record<string, FlowDoc> {
   }
 
   const f1 = mk("Boas-vindas Novo Lead", "Captura", "ativo", 1284, 38, 3)
-  f1.nodes[1].data.config.mensagem = "Olá {{primeiro_nome}}! 👋 Sou {{nome_corretor}} da {{nome_imobiliaria}}. Recebi seu interesse e quero te apresentar as melhores opções. Podemos conversar?"
+  f1.nodes[1].data.config.mensagem = "Olá {{primeiro_nome}}! 👋 Sou {{nome_corretor}} da {{nome_imobiliaria}}. Recebi seu interesse e quero te apresentar como podemos ajudar o seu negócio. Podemos conversar?"
   f1.nodes[2].data.nome = "Fim do Fluxo"
 
   const f2 = mk("Follow-up Locação Barracão", "Nutricao", "ativo", 342, 22, 3)

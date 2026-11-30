@@ -119,7 +119,7 @@ export async function GET(request: Request) {
   return NextResponse.json({ conversas })
 }
 
-// Espelha as travas do handlePatriciaInbound para exibir no Inbox QUEM a IA
+// Espelha as travas do handleIAInbound para exibir no Inbox QUEM a IA
 // responde (e por que não responde) — sem executar nada.
 function elegibilidadeIA(
   telefone: string,

@@ -57,8 +57,8 @@ function isGestorVendasRole(role: string){
   return isGestor && podeVendas
 }
 
-const PATRICIA_ID = "6c2875b4-0d11-4370-b9fd-3c13b5257bd4"
-const PATRICIA_INSTANCE = "patricia-6c2875b4"
+// Sem instância padrão: o gestor escolhe a instância do WhatsApp no seletor.
+const INSTANCIA_PADRAO = ""
 
 function mapStatus(s: string): "aguardando_resposta" | "respondido" | "em_follow_up" | "escalated" {
   if(s==="escalated" || s==="escalado") return "escalated" as any
@@ -90,7 +90,7 @@ export function InboxClient(){
   useEffect(()=>{ const t=setTimeout(()=>setLoading(false),800); return()=>clearTimeout(t)},[])
 
   if(user && !isGestorVendas){
-    return <div className="rounded-xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-600 dark:border-slate-700 dark:text-slate-400">Acesso restrito a gestores de Vendas (Patrícia, Guilherme, Kleber). Ricardo e equipe de Locação não têm acesso a esta base.</div>
+    return <div className="rounded-xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-600 dark:border-slate-700 dark:text-slate-400">Acesso restrito a gestores de Vendas (Assistente IA, Guilherme, Kleber). Ricardo e equipe de Locação não têm acesso a esta base.</div>
   }
 
   // Fase 2: fonte primária = conversas WhatsApp da instância selecionada, enriquece com leads, filtro Tráfego Pago como toggle
@@ -99,7 +99,8 @@ export function InboxClient(){
     let cancelled=false
     async function loadReal(){
       try{
-        const inst = instanciaSelecionada || PATRICIA_INSTANCE
+        const inst = instanciaSelecionada || INSTANCIA_PADRAO
+        if(!inst){ setOcultas(0); return }
         const r = await fetch(`/api/whatsapp/chat/conversas?instanceName=${inst}`)
         const j = await r.json()
         const raw: any[] = j.conversas || []
@@ -131,7 +132,7 @@ export function InboxClient(){
         }
         if(!cancelled) setOcultas(Math.max(0, raw.length - filtradas.length))
         // Nome do responsável vem da instância selecionada
-        const respNome = inst.split("-")[0] || "Patricia"
+        const respNome = inst.split("-")[0] || "Atendimento"
         const conversas: InboxConversation[] = filtradas.map((c:any)=>({
           id: `real-${c.leadId || c.telefone}`,
           leadId: c.leadId || "",
@@ -179,7 +180,7 @@ export function InboxClient(){
     window.addEventListener("focus", aoFocar)
     // Tempo real: nova mensagem da instância atualiza a lista na hora (com pequeno agrupamento).
     let agendado: ReturnType<typeof setTimeout> | null = null
-    const inst = instanciaSelecionada || PATRICIA_INSTANCE
+    const inst = instanciaSelecionada || INSTANCIA_PADRAO
     const canal = supabase
       .channel(`inbox-lista-${inst}`)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "whatsapp_mensagens" }, (payload) => {

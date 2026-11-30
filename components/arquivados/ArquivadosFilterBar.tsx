@@ -60,9 +60,9 @@ export function ArquivadosFilterBar({
             <Select
               value={filtroCorretor}
               onChange={(e) => setFiltroCorretor(e.target.value)}
-              aria-label="Filtrar por corretor"
+              aria-label="Filtrar por consultor"
             >
-              <option value="todos">Todos os corretores</option>
+              <option value="todos">Todos os consultores</option>
               {corretores.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.nome}

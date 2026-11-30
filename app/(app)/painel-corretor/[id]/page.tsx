@@ -270,7 +270,7 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
             <Info icon={Phone} label="Telefone" value={lead.telefone || "—"} />
             <Info icon={Mail} label="E-mail" value={lead.email || "—"} />
             <div className="flex flex-col gap-1.5">
-              <span className="text-xs text-muted-foreground">Referências do imóvel</span>
+              <span className="text-xs text-muted-foreground">Referências do serviço</span>
               {lead.referencias?.length || lead.imovelRef ? (
                 <div className="flex flex-wrap gap-1.5">
                   {(lead.referencias?.length ? lead.referencias : [{ ref: lead.imovelRef, principal: true }]).map((r) => (

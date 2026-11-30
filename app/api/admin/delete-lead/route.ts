@@ -36,7 +36,7 @@ export async function POST(req: Request) {
           usuario_nome: "Sistema (admin)",
           tipo: "exclusao",
           descricao: "Lead interno excluído via admin (não pode virar lead)",
-          motivo: motivos || "Contato interno (esposa/parente de corretor)",
+          motivo: motivos || "Contato interno (esposa/parente de consultor)",
         })),
       )
     }

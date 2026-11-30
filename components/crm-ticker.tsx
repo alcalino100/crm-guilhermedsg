@@ -12,7 +12,7 @@ export function CrmTicker() {
     itens = [
       { n: leads.filter((l) => (l.criadoEm ?? "").slice(0, 10) === hoje).length, rotulo: "novos hoje" },
       { n: leads.filter((l) => l.status === "em_atendimento").length, rotulo: "em atendimento" },
-      { n: leads.filter((l) => l.status === "atendimento_humano").length, rotulo: "aguardando corretor" },
+      { n: leads.filter((l) => l.status === "atendimento_humano").length, rotulo: "aguardando consultor" },
       { n: leads.filter((l) => l.status === "em_automacao").length, rotulo: "na automação" },
     ]
   } catch {

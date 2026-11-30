@@ -56,7 +56,7 @@ export const MCP_TOOLS_DEFINITIONS = [
   },
   {
     name: "crm_reconciliation_audit",
-    description: "Auditoria completa e cruzamento do Meta Ads com os dados REAIS do CRM (Leads no banco, Visitas, Vendas Fechadas, VGV, Comissão gerada, CPL Real, CAC Real e ROAS Real).",
+    description: "Auditoria completa e cruzamento do Meta Ads com os dados REAIS do CRM (Leads no banco, Reuniões, Vendas Fechadas, Valor fechado, Receita gerada, CPL Real, CAC Real e ROAS Real).",
     inputSchema: {
       type: "object",
       properties: {
@@ -68,7 +68,7 @@ export const MCP_TOOLS_DEFINITIONS = [
   },
   {
     name: "crm_get_corretor_performance",
-    description: "Analisa a performance de conversão dos corretores especificamente para leads originados de tráfego pago (leads recebidos, visitas realizadas, vendas e taxa de conversão).",
+    description: "Analisa a performance de conversão dos consultores especificamente para leads originados de tráfego pago (leads recebidos, reuniões realizadas, vendas e taxa de conversão).",
     inputSchema: {
       type: "object",
       properties: {
@@ -250,7 +250,7 @@ export async function executeMcpTool(name: string, args: Record<string, any> = {
 
       const { data: usuarios } = await supabase.from("usuarios").select("id, nome")
       const userMap = new Map((usuarios || []).map((u: any) => [u.id, u.nome]))
-      const getUserName = (id: string) => userMap.get(id) || `Corretor ${id.slice(0, 6)}`
+      const getUserName = (id: string) => userMap.get(id) || `Consultor ${id.slice(0, 6)}`
 
       const resultado = calcularReconciliacao(
         campanhasMeta,

@@ -23,7 +23,7 @@ describe("chaveConversa — isolamento entre contatos", () => {
   it("nunca usa instância/agente como chave", () => {
     const k = chaveConversa(undefined, "5518991502791")
     expect(k).not.toContain("guilherme")
-    expect(k).not.toContain("patricia")
+    expect(k).not.toContain("assistente")
     expect(k).toBe("5518991502791")
   })
 })

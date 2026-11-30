@@ -175,7 +175,7 @@ describe("Arquivados Utils - gerarConteudoCsvArquivados e fmtDataBr", () => {
   it("gera conteúdo CSV com delimitador ';' e BOM UTF-8", () => {
     const csv = gerarConteudoCsvArquivados(mockArquivados, (id) => `Nome ${id}`)
     expect(csv.startsWith("\uFEFF")).toBe(true)
-    expect(csv).toContain("Nome;Telefone;E-mail;Corretor;Origem")
+    expect(csv).toContain("Nome;Telefone;E-mail;Consultor;Origem")
     expect(csv).toContain('"Ana Paula"')
     expect(csv).toContain('"Nome corretor-1"')
   })

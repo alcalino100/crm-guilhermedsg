@@ -18,12 +18,12 @@ function base(): AgentRules {
 describe("nomeApresentacao", () => {
   it("remove sufixo operacional", () => {
     expect(nomeApresentacao("Guilherme - Teste")).toBe("Guilherme")
-    expect(nomeApresentacao("Patrícia - Reativação")).toBe("Patrícia")
+    expect(nomeApresentacao("Assistente IA - Reativação")).toBe("Assistente IA")
   })
   it("mantém nome simples e usa fallback", () => {
     expect(nomeApresentacao("Aurora")).toBe("Aurora")
-    expect(nomeApresentacao("")).toBe("assistente imobiliário")
-    expect(nomeApresentacao(null)).toBe("assistente imobiliário")
+    expect(nomeApresentacao("")).toBe("assistente comercial")
+    expect(nomeApresentacao(null)).toBe("assistente comercial")
   })
 })
 

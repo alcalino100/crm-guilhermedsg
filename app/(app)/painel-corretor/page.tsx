@@ -42,7 +42,7 @@ export default function PainelCorretorPage() {
     <div className="flex min-w-0 flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <PageHeading
-          title="Painel do Corretor"
+          title="Painel do Consultor"
           subtitle="Arraste os cards entre as etapas para atualizar o status do lead."
           badge={isGestor ? "Visão gerencial" : "Meus leads"}
         />

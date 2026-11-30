@@ -11,12 +11,14 @@ describe("rolesAtribuiveis (espelha a tela de Gestão de Acessos)", () => {
   it("master atribui tudo menos visitante", () => {
     const r = rolesAtribuiveis("gestor_master")
     expect(r).toContain("gestor_master")
-    expect(r).toContain("corretor_vendas")
+    expect(r).toEqual(expect.arrayContaining(["gestor_master", "gestor", "corretor"]))
     expect(r).not.toContain("visitante")
   })
   it("gestor comum não atribui gestor_master", () => expect(rolesAtribuiveis("gestor")).not.toContain("gestor_master"))
-  it("gestor de locação só atribui perfis de locação", () => {
-    expect(rolesAtribuiveis("gestor_locacao").sort()).toEqual(["corretor_locacao", "gestor_locacao"])
+  it("módulo de Locação desligado: nenhum perfil de locação é atribuível", () => {
+    expect(rolesAtribuiveis("gestor_master")).not.toContain("corretor_locacao")
+    // perfil legado "gestor_locacao" passa a agir como gestor do módulo comercial
+    expect(rolesAtribuiveis("gestor_locacao")).toEqual(["gestor", "corretor"])
   })
 })
 
@@ -28,7 +30,7 @@ describe("criar usuário", () => {
     expect(validarCriacao("corretor", "corretor")).toMatch(/restrito/)
     expect(validarCriacao("visitante", "corretor")).toMatch(/restrito/)
   })
-  it("gestor de locação não cria perfil de vendas", () => expect(validarCriacao("gestor_locacao", "corretor_vendas")).toMatch(/não pode atribuir/))
+  it("perfil legado de locação não cria perfil de locação (módulo desligado)", () => expect(validarCriacao("gestor_locacao", "corretor_locacao")).toMatch(/não pode atribuir/))
 })
 
 describe("alterar usuário: escalada de privilégio", () => {

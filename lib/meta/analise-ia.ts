@@ -3,7 +3,7 @@ import { resolverCredencialClaude } from "@/lib/assistente/ia-claude"
 
 export type TipoAnalise = "instagram" | "campanhas"
 
-const BASE = `Você é um analista sênior de marketing digital do mercado imobiliário (Colucci Imóveis, interior de SP).
+const BASE = `Você é um analista sênior de marketing digital da agência GA Gestão de Tráfego, especialista em gestão de tráfego pago, design e vídeo.
 Escreva em português do Brasil, direto e útil para o dono e a equipe comercial.
 REGRAS: use SOMENTE os números fornecidos; nunca invente métricas, causas ou resultados; quando a amostra for pequena, diga que a conclusão é preliminar;
 valores em reais no formato R$ 1.234,56. Não use tabelas nem emojis em excesso.
@@ -18,8 +18,8 @@ Lista numerada de 3 a 5 ações concretas e priorizadas (o que fazer, onde e por
 1-2 testes ou metas sugeridos.`
 
 const FOCO: Record<TipoAnalise, string> = {
-  instagram: "Foco: desempenho de conteúdo no Instagram (formatos, dias/horários, posts de destaque e fracos, engajamento relativo ao alcance, crescimento). Sugira temas e formatos de conteúdo para imóveis.",
-  campanhas: "Foco: tráfego pago (Meta Ads) cruzado com o CRM: custo por lead real, qualidade (visitas, fechamentos, VGV, comissão), discrepância entre leads da Meta e do CRM. Cada campanha traz uma ação sugerida pelas regras do sistema; confirme, questione ou refine com base nos números.",
+  instagram: "Foco: desempenho de conteúdo no Instagram (formatos, dias/horários, posts de destaque e fracos, engajamento relativo ao alcance, crescimento). Sugira temas e formatos de conteúdo para serviços.",
+  campanhas: "Foco: tráfego pago (Meta Ads) cruzado com o CRM: custo por lead real, qualidade (reuniões, fechamentos, Valor fechado, receita), discrepância entre leads da Meta e do CRM. Cada campanha traz uma ação sugerida pelas regras do sistema; confirme, questione ou refine com base nos números.",
 }
 
 /** Gera a análise em texto com o Claude (chave do agente/ambiente já configurada no CRM). */

@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic"
 export const maxDuration = 120
 
 // Resumo diário das automações para o gestor (Kleber), todo dia útil às 18h BRT.
-// Texto gerado pela IA (Claude) com os números do dia; enviado pela Patricia.
+// Texto gerado pela IA (Claude) com os números do dia; enviado pela Assistente IA.
 // Cron: "0 21 * * 1-5" (21h UTC = 18h BRT, sem horário de verão).
 const TELEFONE_GESTOR = "5518991975661"
 const INSTANCIA_ENVIO = "patricia-6c2875b4"

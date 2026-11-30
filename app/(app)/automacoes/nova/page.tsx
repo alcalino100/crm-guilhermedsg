@@ -111,7 +111,7 @@ export default function NovaAutomacaoPage() {
   // Set supervisor default
   useEffect(() => {
     if (!supervisorUserId) {
-      const pati = users.find((u) => u.nome === "Patricia")
+      const pati = users.find((u) => u.nome === "Assistente IA")
       if (pati) setSupervisorUserId(pati.id)
     }
   }, [users, supervisorUserId])

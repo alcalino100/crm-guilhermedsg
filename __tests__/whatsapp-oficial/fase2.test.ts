@@ -29,7 +29,7 @@ vi.mock("@/lib/whatsapp-oficial/client", () => ({
 vi.mock("@/lib/whatsapp-webhook/lead-attribution", () => ({ encontrarLeadPorTelefone: vi.fn(async () => "lead-1") }))
 vi.mock("@/lib/automation-services", () => ({ registrarStatusEntrega: vi.fn(async () => {}) }))
 vi.mock("@/lib/assistente/whatsapp", () => ({ handleAssistenteInbound: (...a: unknown[]) => assistente(...a) }))
-vi.mock("@/lib/ai/inboxHandler", () => ({ handlePatriciaInbound: (...a: unknown[]) => patricia(...a) }))
+vi.mock("@/lib/ai/inboxHandler", () => ({ handleIAInbound: (...a: unknown[]) => patricia(...a) }))
 vi.mock("@/lib/auth/sessao", () => ({ exigirSessao: () => ({ ok: true, sessao: { id: "u", role: "gestor", exp: 0 } }), negarAcesso: () => new Response("", { status: 401 }) }))
 
 import { modeloPuro } from "./modelo-helper"

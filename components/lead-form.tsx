@@ -173,12 +173,12 @@ export function LeadForm({
                 {isGestor ? (
                   <span className="flex flex-col gap-0.5 text-destructive/90">
                     <span>Lead: <span className="font-medium">{phoneDup.nome}</span></span>
-                    <span>Corretor responsável: <span className="font-medium">{userName(phoneDup.corretorId)}</span></span>
+                    <span>Consultor responsável: <span className="font-medium">{userName(phoneDup.corretorId)}</span></span>
                     <span>Status atual: <span className="font-medium">{STATUS_LABEL[phoneDup.status]}</span></span>
                   </span>
                 ) : (
                   <span className="text-destructive/90">
-                    Corretor responsável: <span className="font-medium">{userName(phoneDup.corretorId)}</span>
+                    Consultor responsável: <span className="font-medium">{userName(phoneDup.corretorId)}</span>
                   </span>
                 )}
               </div>
@@ -215,8 +215,8 @@ export function LeadForm({
         )}
         {showCorretor && (
           <div className="flex flex-col gap-1">
-            <Label htmlFor="corretor">Corretor responsável</Label>
-            <Select id="corretor" value={v.corretorId} onChange={(e) => set("corretorId", e.target.value)} aria-label="Corretor responsável">
+            <Label htmlFor="corretor">Consultor responsável</Label>
+            <Select id="corretor" value={v.corretorId} onChange={(e) => set("corretorId", e.target.value)} aria-label="Consultor responsável">
               {corretores.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
             </Select>
           </div>
@@ -239,7 +239,7 @@ export function LeadForm({
 
       {/* Referências múltiplas */}
       <div className="flex flex-col gap-1">
-        <Label htmlFor="refinput">Referências do imóvel <span className="font-normal text-muted-foreground">(opcional — clique na estrela para definir a principal)</span></Label>
+        <Label htmlFor="refinput">Referências do serviço <span className="font-normal text-muted-foreground">(opcional — clique na estrela para definir a principal)</span></Label>
         <div className="flex gap-2">
           <Input
             id="refinput"
@@ -253,7 +253,7 @@ export function LeadForm({
             }}
             placeholder="Ex: AP-1006"
             list="catalogo-tags"
-            aria-label="Adicionar referência do imóvel"
+            aria-label="Adicionar referência do serviço"
           />
           {catalogoTags.length > 0 && (
             <datalist id="catalogo-tags">

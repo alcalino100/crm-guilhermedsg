@@ -92,7 +92,7 @@ export function KnowledgeBase({ id }: { id: string }){
           {loading ? (
             <><Skeleton className="h-12 w-full" /><Skeleton className="h-12 w-full" /></>
           ) : docs.length === 0 ? (
-            <p className="py-4 text-center text-sm text-muted-foreground">Nenhum documento. Envie .txt/.md/.csv ou cole o conteúdo (tabela de imóveis, scripts de vendas, etc).</p>
+            <p className="py-4 text-center text-sm text-muted-foreground">Nenhum documento. Envie .txt/.md/.csv ou cole o conteúdo (tabela de serviços, scripts de vendas, etc).</p>
           ) : (
             <div className="grid gap-2">{docs.map((d) => (
               <div key={d.id} className="flex items-center justify-between rounded-lg border border-border bg-card px-3 py-2 text-sm">
@@ -110,7 +110,7 @@ export function KnowledgeBase({ id }: { id: string }){
           </div>
           {colando && (
             <div className="grid gap-2 rounded-xl border border-border p-3">
-              <div className="grid gap-1.5"><Label>Nome do documento</Label><Input value={nomeColado} onChange={(e) => setNomeColado(e.target.value)} placeholder="Ex.: Tabela de imóveis Centro" /></div>
+              <div className="grid gap-1.5"><Label>Nome do documento</Label><Input value={nomeColado} onChange={(e) => setNomeColado(e.target.value)} placeholder="Ex.: Tabela de serviços Centro" /></div>
               <div className="grid gap-1.5"><Label>Conteúdo</Label><Textarea rows={5} value={textoColado} onChange={(e) => setTextoColado(e.target.value)} placeholder="Cole aqui o conteúdo…" /></div>
               <div><Button type="button" size="sm" disabled={enviando || !nomeColado.trim() || !textoColado.trim()} onClick={() => { void salvarDoc(nomeColado.trim(), "text/plain", textoColado).then(() => { setNomeColado(""); setTextoColado(""); setColando(false) }) }}>Salvar e indexar</Button></div>
             </div>

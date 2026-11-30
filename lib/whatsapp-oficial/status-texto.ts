@@ -5,14 +5,14 @@ export function explicarNomeExibicao(status: string | null | undefined, novo?: s
   const s = (status ?? "").toUpperCase()
   const sn = (statusNovo ?? "").toUpperCase()
   if (novo && sn === "PENDING_REVIEW") return { gravidade: "atencao", titulo: `Novo nome "${novo}" em análise`, ajuda: "A Meta está analisando o nome enviado. Costuma levar de algumas horas a 2 dias úteis. Enquanto isso o envio pode ser recusado (erro 131037)." }
-  if (novo && sn === "DECLINED") return { gravidade: "erro", titulo: `Novo nome "${novo}" recusado`, ajuda: "Envie outro nome que corresponda à empresa (ex.: Colucci Imóveis), sem frases, telefone, só maiúsculas ou termos genéricos." }
+  if (novo && sn === "DECLINED") return { gravidade: "erro", titulo: `Novo nome "${novo}" recusado`, ajuda: "Envie outro nome que corresponda à empresa (ex.: GA Gestão de Tráfego), sem frases, telefone, só maiúsculas ou termos genéricos." }
   switch (s) {
     case "APPROVED": return { gravidade: "ok", titulo: "Nome de exibição aprovado", ajuda: "O número já pode enviar mensagens." }
     case "AVAILABLE_WITHOUT_REVIEW": return { gravidade: "ok", titulo: "Nome disponível (sem revisão)", ajuda: "O número já pode enviar mensagens." }
     case "PENDING_REVIEW": return { gravidade: "atencao", titulo: "Nome de exibição em análise", ajuda: "Aguarde a aprovação da Meta (horas a 2 dias úteis). Até lá o envio é recusado com o erro 131037." }
     case "DECLINED": return { gravidade: "erro", titulo: "Nome de exibição recusado", ajuda: "No WhatsApp Manager › Números de telefone, edite o nome para corresponder à empresa e envie de novo." }
     case "EXPIRED": return { gravidade: "erro", titulo: "Nome de exibição expirado", ajuda: "Reenvie o nome para análise no WhatsApp Manager." }
-    case "NONE": case "": return { gravidade: "erro", titulo: "Sem nome de exibição aprovado", ajuda: "No WhatsApp Manager › Números de telefone, cadastre o nome de exibição (ex.: Colucci Imóveis) e aguarde a aprovação. Pode exigir a verificação da empresa." }
+    case "NONE": case "": return { gravidade: "erro", titulo: "Sem nome de exibição aprovado", ajuda: "No WhatsApp Manager › Números de telefone, cadastre o nome de exibição (ex.: GA Gestão de Tráfego) e aguarde a aprovação. Pode exigir a verificação da empresa." }
     default: return { gravidade: "atencao", titulo: `Nome de exibição: ${status}`, ajuda: "Estado não mapeado; confira no WhatsApp Manager." }
   }
 }

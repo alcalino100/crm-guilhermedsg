@@ -71,7 +71,7 @@ export default function McpIntegrationPanel() {
 
   const snippetJson = `{
   "mcpServers": {
-    "colucci-meta-ads": {
+    "ga-meta-ads": {
       "url": "https://seu-dominio.vercel.app/api/mcp/meta-ads"
     }
   }

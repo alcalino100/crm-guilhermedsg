@@ -41,7 +41,7 @@ export interface ResponderConversaIaParams {
 
 // Gera + registra + ENVIA a resposta da IA numa conversa já existente (com limite de
 // mensagens, espera anti-robô, gravação no histórico, envio Evolution e auditoria).
-// Usado pelo fluxo automático (handlePatriciaInbound) e pelo disparo manual ("Iniciar IA").
+// Usado pelo fluxo automático (handleIAInbound) e pelo disparo manual ("Iniciar IA").
 // O envio também joga a mensagem direto no Inbox (de_mim) para o gestor ver na hora,
 // com deduplicação via key_id quando a Evolution ecoa o fromMe de volta.
 export async function responderConversaIa({
@@ -248,7 +248,7 @@ export async function responderConversaIa({
           horario: String(input.horario ?? ""),
         })
         return r.ok
-          ? `Visita ${r.acao} para ${String(input.data)} às ${String(input.horario)}. Etapa atualizada para visita agendada.`
+          ? `Reunião ${r.acao} para ${String(input.data)} às ${String(input.horario)}. Etapa atualizada para reunião agendada.`
           : `Falha ao agendar: ${r.erro}`
       }
       return `Ferramenta desconhecida: ${name}`

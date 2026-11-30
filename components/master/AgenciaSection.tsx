@@ -93,7 +93,7 @@ export function AgenciaSection() {
           </Table>
           <div className="mt-3 flex flex-wrap gap-2">
             <Input
-              placeholder="slug (ex.: imobiliaria-y)"
+              placeholder="slug (ex.: agencia-y)"
               value={slug}
               onChange={(e) => setSlug(e.target.value)}
               className="h-9 max-w-56 text-xs"

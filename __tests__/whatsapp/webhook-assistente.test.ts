@@ -6,7 +6,7 @@ const inserts: { table: string; row: any }[] = []
 function builder(table: string): any {
   const b: any = {
     select: () => b, ilike: () => b, eq: () => b, in: () => b, gt: () => b, update: () => b,
-    limit: async () => ({ data: table === "whatsapp_instancias" ? [{ corretor_id: "c1", instance_name: "patricia2" }] : [] }),
+    limit: async () => ({ data: table === "whatsapp_instancias" ? [{ corretor_id: "c1", instance_name: "assistente2" }] : [] }),
     maybeSingle: async () => ({ data: null }),
     insert: async (row: any) => { inserts.push({ table, row }); return { data: null, error: null } },
   }
@@ -20,7 +20,7 @@ vi.mock("@/lib/whatsapp/server", () => ({
 }))
 const patricia = vi.fn().mockResolvedValue(undefined)
 vi.mock("@/lib/ai/inboxHandler", () => ({
-  handlePatriciaInbound: (...a: unknown[]) => patricia(...a),
+  handleIAInbound: (...a: unknown[]) => patricia(...a),
   isNumeroTesteIA: async () => false,
   agenteParaInstancia: async () => null,
   pausarIaMensagemManual: vi.fn().mockResolvedValue(undefined),
@@ -52,7 +52,7 @@ import { handleMessageUpsert } from "@/lib/whatsapp-webhook/inbound-handler"
 const interno = [...BLOCKED_NUMBERS][0]
 const normal = "5511900001111"
 const payload = (tel: string, extra: Record<string, unknown> = {}) => ({
-  instance: "patricia2",
+  instance: "assistente2",
   data: { key: { remoteJid: `${tel}@s.whatsapp.net`, fromMe: false, id: `m-${Math.random()}` }, message: { conversation: "oi" }, pushName: "Contato", ...extra },
 })
 
@@ -63,7 +63,7 @@ describe("webhook × Assistente Virtual", () => {
     assistente.mockResolvedValue(true)
     await handleMessageUpsert(payload(interno))
     expect(inserts.filter((i) => i.table === "whatsapp_mensagens")).toHaveLength(1)
-    expect(assistente).toHaveBeenCalledWith(expect.objectContaining({ telefone: interno, texto: "oi", instanceName: "patricia2", mensagemId: expect.any(String) }), { exigirTeste: true })
+    expect(assistente).toHaveBeenCalledWith(expect.objectContaining({ telefone: interno, texto: "oi", instanceName: "assistente2", mensagemId: expect.any(String) }), { exigirTeste: true })
     expect(patricia).not.toHaveBeenCalled()
     expect(criarLead).not.toHaveBeenCalled()
   })
@@ -78,7 +78,7 @@ describe("webhook × Assistente Virtual", () => {
   it("contato normal: assistente assume e a IA de leads não responde", async () => {
     assistente.mockResolvedValue(true)
     await handleMessageUpsert(payload(normal))
-    expect(assistente).toHaveBeenCalledWith(expect.objectContaining({ telefone: normal, texto: "oi", instanceName: "patricia2", mensagemId: expect.any(String) }), {})
+    expect(assistente).toHaveBeenCalledWith(expect.objectContaining({ telefone: normal, texto: "oi", instanceName: "assistente2", mensagemId: expect.any(String) }), {})
     expect(patricia).not.toHaveBeenCalled()
   })
 

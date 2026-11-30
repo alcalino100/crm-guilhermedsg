@@ -109,7 +109,7 @@ export async function pausarIaMensagemManual({
           await registrarResumoConversa(
             convRecord.id,
             lead?.id,
-            "pausada — atendimento manual pelo corretor"
+            "pausada — atendimento manual pelo consultor"
           )
         }
         await db().from("conversations_ia").update({ ai_responding: false }).eq("id", convRecord.id)
@@ -125,7 +125,7 @@ export async function pausarIaMensagemManual({
           leadId: lead.id,
           convId: convHandoff,
           aiId: (agente as { id: string }).id,
-          motivo: "atendimento manual pelo corretor",
+          motivo: "atendimento manual pelo consultor",
           telefone,
           instanceName,
         })
@@ -140,7 +140,7 @@ export async function pausarIaMensagemManual({
         lead_id: lead?.id ?? null,
         event_type: "ia_pausada_mensagem_manual",
         event_title: "Atendimento manual iniciado — IA pausada",
-        event_description: `Corretor enviou mensagem manual para ${telefone} (${instanceName || "instância"}). Conversa IA pausada e lead movido para em_atendimento.`,
+        event_description: `Consultor enviou mensagem manual para ${telefone} (${instanceName || "instância"}). Conversa IA pausada e lead movido para em_atendimento.`,
         actor_type: "gestor",
       })
     } catch {

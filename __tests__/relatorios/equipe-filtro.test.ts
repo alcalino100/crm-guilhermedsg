@@ -67,7 +67,7 @@ describe("filtro de corretores por destinatário", () => {
   })
 
   it("resumo para a lista", () => {
-    expect(resumoEquipeFiltro(null)).toBe("Todos os corretores")
-    expect(resumoEquipeFiltro({ modo: "selecionados", ids: ["a", "b"] })).toBe("2 corretores escolhidos")
+    expect(resumoEquipeFiltro(null)).toBe("Todos os consultores")
+    expect(resumoEquipeFiltro({ modo: "selecionados", ids: ["a", "b"] })).toBe("2 consultores escolhidos")
   })
 })

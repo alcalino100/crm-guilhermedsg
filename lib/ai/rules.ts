@@ -117,7 +117,7 @@ export const sleep = (ms: number) => new Promise(res => setTimeout(res, ms))
 // Nome de apresentação do agente (remove sufixos operacionais como " - Teste").
 export function nomeApresentacao(nome: string | null | undefined): string {
   const base = String(nome || "").split(" - ")[0].trim()
-  return base || "assistente imobiliário"
+  return base || "assistente comercial"
 }
 
 export function getBoundInstances(config: unknown): string[] {

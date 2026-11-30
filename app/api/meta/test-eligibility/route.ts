@@ -106,7 +106,7 @@ export async function POST(req: Request) {
           // Tentamos usar direto no Graph - se falhar, avisamos que precisa re-subir
           foundId = m[1]
           foundPermalink = url
-          oError = { ...oError, scraped_media_id: foundId, note: "extraído via scraping, mas Graph API pode exigir IG Business do autor (corretor)" }
+          oError = { ...oError, scraped_media_id: foundId, note: "extraído via scraping, mas Graph API pode exigir IG Business do autor (consultor)" }
         }
       }
     } catch (e: any) { oError = e.message }
@@ -133,7 +133,7 @@ export async function POST(req: Request) {
     }
 
     if (!foundId) {
-      resultados.push({ url, code, elegivel: null, motivo: "media não encontrada (oEmbed falhou e não está nos 100 recentes da imobiliária) - pode ser necessário usar IG do corretor como Business", oEmbedError: oError, igUsers: igUsers.map((u) => u.username || u.id) })
+      resultados.push({ url, code, elegivel: null, motivo: "media não encontrada (oEmbed falhou e não está nos 100 recentes da agência) - pode ser necessário usar IG do consultor como Business", oEmbedError: oError, igUsers: igUsers.map((u) => u.username || u.id) })
       continue
     }
 

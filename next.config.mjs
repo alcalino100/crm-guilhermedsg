@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    // Módulo de Locação desligado: rotas antigas voltam ao painel.
+    return [{ source: "/locacao/:path*", destination: "/dashboard-gestao", permanent: false }]
+  },
   images: {
     qualities: [75, 80],
     remotePatterns: [

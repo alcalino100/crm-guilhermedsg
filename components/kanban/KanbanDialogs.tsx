@@ -8,13 +8,13 @@ import { MOTIVOS_EXCLUSAO, STATUS_LABEL, brl } from "@/lib/labels"
 import type { Lead } from "@/lib/mock-data"
 
 export const TIPO_IMOVEL_VENDIDO = [
-  "Casa",
-  "Casa em condomínio fechado",
-  "Apartamento",
-  "Terreno",
-  "Terreno em condomínio fechado",
-  "Comercial - Casa",
-  "Comercial - Barracão",
+  "Gestão de Tráfego",
+  "Design Gráfico",
+  "Edição de Vídeo",
+  "Landing Page / Site",
+  "Social Media",
+  "Consultoria",
+  "Outro",
 ]
 
 export function KanbanDialogs({
@@ -158,10 +158,10 @@ export function KanbanDialogs({
   return (
     <>
       {/* Diálogo Agendar Visita */}
-      <Dialog open={!!visitLead} onClose={() => setVisitLead(null)} title="Agendar Visita">
+      <Dialog open={!!visitLead} onClose={() => setVisitLead(null)} title="Agendar Reunião">
         <form onSubmit={confirmVisit} className="flex flex-col gap-3">
           <p className="text-sm text-muted-foreground">
-            Lead: <span className="font-medium text-foreground">{visitLead?.nome}</span> — {visitLead?.imovelRef || "sem imóvel"}
+            Lead: <span className="font-medium text-foreground">{visitLead?.nome}</span> — {visitLead?.imovelRef || "sem serviço"}
           </p>
           <div className="grid grid-cols-2 gap-3">
             <div className="flex flex-col gap-1">
@@ -174,11 +174,11 @@ export function KanbanDialogs({
             </div>
           </div>
           <div className="flex flex-col gap-1">
-            <Label htmlFor="vr">Referência(s) do imóvel *</Label>
+            <Label htmlFor="vr">Referência(s) do serviço *</Label>
             <Input id="vr" value={vRefs} onChange={(e) => setVRefs(e.target.value)} placeholder="Ex: AP-1006, CA-2005" required />
           </div>
           <div className="flex flex-col gap-1">
-            <Label htmlFor="vc">Corretor responsável</Label>
+            <Label htmlFor="vc">Consultor responsável</Label>
             <Select id="vc" value={vCorretor} onChange={(e) => setVCorretor(e.target.value)}>
               {corretores.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -195,7 +195,7 @@ export function KanbanDialogs({
             <Button type="button" variant="outline" onClick={() => setVisitLead(null)}>
               Cancelar
             </Button>
-            <Button type="submit">Agendar visita</Button>
+            <Button type="submit">Agendar reunião</Button>
           </div>
         </form>
       </Dialog>
@@ -204,7 +204,7 @@ export function KanbanDialogs({
       <Dialog open={!!propLead} onClose={() => setPropLead(null)} title="Valor da Proposta">
         <form onSubmit={confirmProposal} className="flex flex-col gap-3">
           <p className="text-sm text-muted-foreground">
-            Lead: <span className="font-medium text-foreground">{propLead?.nome}</span> — {propLead?.imovelRef || "sem imóvel"}
+            Lead: <span className="font-medium text-foreground">{propLead?.nome}</span> — {propLead?.imovelRef || "sem serviço"}
           </p>
           <div className="flex flex-col gap-1">
             <Label htmlFor="pv">Valor (R$) *</Label>
@@ -238,8 +238,8 @@ export function KanbanDialogs({
             <Input id="fr" value={fRefs} onChange={(e) => setFRefs(e.target.value)} placeholder="Ex: AP-1006" required />
           </div>
           <div className="flex flex-col gap-1">
-            <Label htmlFor="ftipo">Tipo do imóvel vendido *</Label>
-            <Select id="ftipo" value={fTipo} onChange={(e) => setFTipo(e.target.value)} aria-label="Tipo do imóvel vendido" required>
+            <Label htmlFor="ftipo">Tipo do serviço vendido *</Label>
+            <Select id="ftipo" value={fTipo} onChange={(e) => setFTipo(e.target.value)} aria-label="Tipo do serviço vendido" required>
               <option value="">Selecione...</option>
               {TIPO_IMOVEL_VENDIDO.map((t) => (
                 <option key={t} value={t}>
@@ -278,13 +278,13 @@ export function KanbanDialogs({
           <p className="text-sm text-muted-foreground">
             Lead: <span className="font-medium text-foreground">{assumirDialog?.nome}</span>
             {assumirDialog && assumirDialog.corretorId && (
-              <> — Corretor: <span className="font-medium text-foreground">{userName(assumirDialog.corretorId)}</span></>
+              <> — Consultor: <span className="font-medium text-foreground">{userName(assumirDialog.corretorId)}</span></>
             )}
           </p>
           <p className="text-sm text-muted-foreground">
             {assumirDialog?.gestorResponsavel
               ? `Este lead está atualmente sob responsabilidade de ${userName(assumirDialog.gestorResponsavel)}. Deseja remover a supervisão deste lead?`
-              : "Você está assumindo a supervisão deste lead. O corretor será notificado sobre sua supervisão."}
+              : "Você está assumindo a supervisão deste lead. O consultor será notificado sobre sua supervisão."}
           </p>
           <div className="mt-1 flex justify-end gap-2">
             <Button type="button" variant="outline" onClick={() => setAssumirDialog(null)}>
@@ -303,7 +303,7 @@ export function KanbanDialogs({
           <p className="text-sm text-muted-foreground">
             Lead: <span className="font-medium text-foreground">{uploadMeta?.nome}</span>
             {uploadMeta && uploadMeta.corretorId && (
-              <> — Corretor: <span className="font-medium text-foreground">{userName(uploadMeta.corretorId)}</span></>
+              <> — Consultor: <span className="font-medium text-foreground">{userName(uploadMeta.corretorId)}</span></>
             )}
           </p>
           {uploadMeta && (
@@ -340,7 +340,7 @@ export function KanbanDialogs({
           <p className="text-sm text-muted-foreground">
             Lead: <span className="font-medium text-foreground">{desarquivarLead?.nome}</span>
             {desarquivarLead && desarquivarLead.corretorId && (
-              <> — Corretor: <span className="font-medium text-foreground">{userName(desarquivarLead.corretorId)}</span></>
+              <> — Consultor: <span className="font-medium text-foreground">{userName(desarquivarLead.corretorId)}</span></>
             )}
           </p>
           <p className="text-sm text-muted-foreground">
@@ -364,7 +364,7 @@ export function KanbanDialogs({
         </p>
         {delLead && (
           <p className="mt-2 text-sm font-medium text-foreground">
-            {delLead.nome} — {delLead.imovelRef || "sem imóvel"}
+            {delLead.nome} — {delLead.imovelRef || "sem serviço"}
           </p>
         )}
         <div className="mt-4 grid gap-3">

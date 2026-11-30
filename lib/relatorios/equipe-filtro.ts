@@ -30,11 +30,11 @@ export function filtroAtivo(filtro: EquipeFiltro | null | undefined): filtro is 
 }
 
 export function resumoEquipeFiltro(filtro: EquipeFiltro | null | undefined): string {
-  if (!filtro || filtro.modo === "todos") return "Todos os corretores"
+  if (!filtro || filtro.modo === "todos") return "Todos os consultores"
   if (filtro.modo === "vendas") return "Só equipe de Vendas"
   if (filtro.modo === "locacao") return "Só equipe de Locação"
   const n = filtro.ids?.length ?? 0
-  return n === 1 ? "1 corretor escolhido" : `${n} corretores escolhidos`
+  return n === 1 ? "1 consultor escolhido" : `${n} consultores escolhidos`
 }
 
 /** IDs de usuários que o filtro deixa passar (null = sem filtro). */

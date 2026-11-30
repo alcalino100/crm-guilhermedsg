@@ -19,7 +19,7 @@ export const AGENDA_TOOLS = [
   {
     name: "agendar_reuniao",
     description:
-      "Marca a reunião (ou REMARCA se o lead já tiver visita futura — nunca duplica). Chame somente após o lead confirmar dia e horário. Data em AAAA-MM-DD, horário HH:MM.",
+      "Marca a reunião (ou REMARCA se o lead já tiver reunião futura — nunca duplica). Chame somente após o lead confirmar dia e horário. Data em AAAA-MM-DD, horário HH:MM.",
     input_schema: {
       type: "object",
       properties: {
@@ -37,7 +37,7 @@ export function suplementoAgendaHoje(): string {
     `[AGENDAMENTO — leia com atenção] Hoje é ${agora} (America/Sao_Paulo).`,
     "Você agenda reuniões de qualificação (30min, seg–sex 08–18h).",
     "REGRA DE OURO: NUNCA invente data/horário. SEMPRE chame consultar_disponibilidade antes de sugerir, ofereça 2-3 opções reais, e SÓ chame agendar_reuniao depois que o lead confirmar dia e horário.",
-    "Se o lead pedir outra data/horário, consulte de novo e, ao confirmar, chame agendar_reuniao (ela remarca sozinha se já houver visita — avise isso ao lead).",
+    "Se o lead pedir outra data/horário, consulte de novo e, ao confirmar, chame agendar_reuniao (ela remarca sozinha se já houver reunião — avise isso ao lead).",
     "Após agendar, confirme data/hora por extenso na resposta.",
     "NUNCA prometa link de reunião (não há integração de agenda externa): confirme dia e data por extenso e diga que os detalhes chegam por aqui.",
   ].join("\n")

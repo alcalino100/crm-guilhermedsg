@@ -53,7 +53,7 @@ export default function WhatsappConfigPage() {
         <PageHeading
           title="Conexões WhatsApp"
           badge="WhatsApp"
-          subtitle="Conecte o WhatsApp de cada corretor e as linhas da IA para capturar leads e gerenciar atendimento em tempo real."
+          subtitle="Conecte o WhatsApp de cada consultor e as linhas da IA para capturar leads e gerenciar atendimento em tempo real."
         />
         <Button
           variant="outline"
@@ -66,7 +66,7 @@ export default function WhatsappConfigPage() {
         </Button>
       </div>
 
-      {/* Seção 1: Linhas Principais da IA Patricia */}
+      {/* Seção 1: Linhas Principais da Assistente IA */}
       <Card className="border-sky-500/20 bg-sky-500/5">
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="flex items-center gap-2 text-base text-sky-900 dark:text-sky-200">
@@ -79,12 +79,12 @@ export default function WhatsappConfigPage() {
         </CardHeader>
         <CardContent className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <WhatsappConnectionCard
-            titulo="Patricia · Linha 1 (Principal)"
+            titulo="Assistente IA · Linha 1 (Principal)"
             instanceNameFixo="patricia-6c2875b4"
             compact
           />
           <WhatsappConnectionCard
-            titulo="Patricia · Linha 2 (Secundária)"
+            titulo="Assistente IA · Linha 2 (Secundária)"
             instanceNameFixo="patricia2"
             compact
           />
@@ -107,7 +107,7 @@ export default function WhatsappConfigPage() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
           <div className="flex items-center gap-2">
             <Users className="size-5 text-primary" />
-            <h2 className="font-display text-lg font-bold">WhatsApp dos Corretores</h2>
+            <h2 className="font-display text-lg font-bold">WhatsApp dos Consultores</h2>
             <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
               {corretores.length} cadastrados
             </span>
@@ -153,7 +153,7 @@ export default function WhatsappConfigPage() {
               <Input
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
-                placeholder="Buscar corretor..."
+                placeholder="Buscar consultor..."
                 className="h-8 pl-8 text-xs w-48"
               />
             </div>
@@ -162,11 +162,11 @@ export default function WhatsappConfigPage() {
 
         {corretores.length === 0 ? (
           <p className="rounded-xl border border-dashed border-border bg-card/60 py-12 text-center text-sm text-muted-foreground">
-            Nenhum corretor cadastrado.
+            Nenhum consultor cadastrado.
           </p>
         ) : corretoresFiltrados.length === 0 ? (
           <p className="rounded-xl border border-dashed border-border bg-card/60 py-12 text-center text-sm text-muted-foreground">
-            Nenhum corretor encontrado com o filtro atual.
+            Nenhum consultor encontrado com o filtro atual.
           </p>
         ) : (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

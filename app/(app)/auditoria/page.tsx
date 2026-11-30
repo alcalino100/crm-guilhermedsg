@@ -81,7 +81,7 @@ export default function AuditoriaPage() {
     const dias = Math.floor((Date.now() - +new Date(l.atualizadoEm)) / 86400000)
     if (!["fechado", "perdido"].includes(l.status) && dias >= DIAS_PARADO) out.push(`Parado há ${dias} dias`)
     const leadVisits = visits.filter((v) => v.leadId === l.id)
-    if (leadVisits.length > 0 && l.status === "visita agendada" && dias >= 3) out.push("Visita sem retorno")
+    if (leadVisits.length > 0 && l.status === "visita agendada" && dias >= 3) out.push("Reunião sem retorno")
     if (l.status === "negociando" && dias >= DIAS_PARADO) out.push("Proposta sem atualização")
     return out
   }
@@ -113,8 +113,8 @@ export default function AuditoriaPage() {
       {/* Filtros */}
       <Card>
         <CardContent className="grid grid-cols-2 gap-3 pt-5 sm:grid-cols-3 lg:grid-cols-7">
-          <Select value={fCorretor} onChange={(e) => setFCorretor(e.target.value)} aria-label="Filtrar por corretor">
-            <option value="todos">Todos corretores</option>
+          <Select value={fCorretor} onChange={(e) => setFCorretor(e.target.value)} aria-label="Filtrar por consultor">
+            <option value="todos">Todos consultores</option>
             {corretores.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
           </Select>
           <Select value={fStatus} onChange={(e) => setFStatus(e.target.value)} aria-label="Filtrar por status">

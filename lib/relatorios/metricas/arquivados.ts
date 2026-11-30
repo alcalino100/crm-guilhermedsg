@@ -88,7 +88,7 @@ export async function coletarMetricasArquivados(
 
     const leadCtx = ev.lead_id ? leadsInfoMap.get(ev.lead_id) : null
     const corretorId = leadCtx?.corretor_id || "sem_corretor"
-    const corretorNome = mapaUsuarios.get(corretorId) || (corretorId === "sem_corretor" ? "Sem corretor atribuído" : "Corretor")
+    const corretorNome = mapaUsuarios.get(corretorId) || (corretorId === "sem_corretor" ? "Sem consultor atribuído" : "Consultor")
 
     const statCorretor = porCorretorMap.get(corretorNome) || { arquivados: 0, reaparecidos: 0 }
 

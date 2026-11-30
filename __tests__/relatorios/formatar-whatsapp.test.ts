@@ -110,7 +110,7 @@ describe("Formatador de WhatsApp para Relatório Diário (formatar-whatsapp.ts)"
     expect(texto).toContain("📊 *Relatório Diário do CRM — 11/11/2026*")
 
     // Bloco 1: Tráfego
-    expect(texto).toContain("🎯 *1. TRÁFEGO PAGO POR CORRETOR*")
+    expect(texto).toContain("🎯 *1. TRÁFEGO PAGO POR CONSULTOR*")
     expect(texto).toContain("Novos leads: 8 (7 contatos únicos)")
     expect(texto).toContain("Sérgio Massaro: 5 leads (4 únicos)")
     expect(texto).toContain("Sem leads no dia: Lucas Corretor")
@@ -126,7 +126,7 @@ describe("Formatador de WhatsApp para Relatório Diário (formatar-whatsapp.ts)"
     expect(texto).toContain("🤖 *3. RESPOSTAS E ATENDIMENTO IA*")
     expect(texto).toContain("Responderam e foram para IA: 14")
     expect(texto).toContain("IA escalou para humano (handoff): 3")
-    expect(texto).toContain("Visitas agendadas pela IA: 2")
+    expect(texto).toContain("Reuniões agendadas pela IA: 2")
 
     // Bloco 4: Arquivados
     expect(texto).toContain("📦 *4. LEADS ARQUIVADOS E REAPARECIDOS*")
@@ -135,7 +135,7 @@ describe("Formatador de WhatsApp para Relatório Diário (formatar-whatsapp.ts)"
     expect(texto).toContain("Vão reaparecer hoje: 5")
 
     // Bloco 5: Tempo
-    expect(texto).toContain("⏱️ *5. TEMPO DOS CORRETORES NO CRM*")
+    expect(texto).toContain("⏱️ *5. TEMPO DOS CONSULTORES NO CRM*")
     expect(texto).toContain("Sérgio Massaro: 3h12 — 4 sessões (08:14 às 17:30)")
     expect(texto).toContain("Lucas Corretor: não acessou o CRM")
   })
@@ -153,7 +153,7 @@ describe("Formatador de WhatsApp para Relatório Diário (formatar-whatsapp.ts)"
     const texto = formatarRelatorioWhatsApp(dadosComSecaoOmitida)
 
     expect(texto).not.toContain("TRÁFEGO PAGO")
-    expect(texto).not.toContain("TEMPO DOS CORRETORES")
+    expect(texto).not.toContain("TEMPO DOS CONSULTORES")
     expect(texto).toContain("AUTOMAÇÃO E RÉGUA DE FOLLOW-UP")
     expect(texto).toContain("RESPOSTAS E ATENDIMENTO IA")
     expect(texto).toContain("LEADS ARQUIVADOS E REAPARECIDOS")

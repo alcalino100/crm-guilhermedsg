@@ -180,7 +180,7 @@ export default function LogsPage() {
               <Users className="size-4 text-purple-600 dark:text-purple-400" />
             </div>
             <p className="mt-2 text-2xl font-bold tabular-nums text-purple-600 dark:text-purple-400">{acoesHumanasCount}</p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">Corretores assumiram conversa</p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">Consultores assumiram conversa</p>
           </CardContent>
         </Card>
 

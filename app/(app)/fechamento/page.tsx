@@ -24,7 +24,7 @@ type Aba = "fechamentos" | "negociacoes"
 
 // Gestores autorizados a registrar/editar comissão por lead
 const COMISSAO_EDITORES = new Set([
-  "6c2875b4-0d11-4370-b9fd-3c13b5257bd4", // Patricia
+  "6c2875b4-0d11-4370-b9fd-3c13b5257bd4", // Assistente IA
   "d6c9e533-a530-4559-bf07-60938e02b874", // Kleber
   "c044c57d-8186-4d15-acd8-4d86169e3c1a", // Guilherme
 ])
@@ -196,8 +196,8 @@ export default function FechamentoPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <PageHeading
           title="Fechamentos"
-          subtitle="Fechamentos e negociações por período, corretor e referência."
-          badge="Comissões e vendas"
+          subtitle="Fechamentos e negociações por período, consultor e referência."
+          badge="Receitas e vendas"
         />
         <div className="flex gap-2">
           <button onClick={() => setAba("fechamentos")} className={tab(aba === "fechamentos")}>Fechamentos</button>
@@ -227,8 +227,8 @@ export default function FechamentoPage() {
             <input type="date" value={dataFim} onChange={(e) => setDataFim(e.target.value)}
               className="rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary" />
           </label>
-          <Select value={corretor} onChange={(e) => setCorretor(e.target.value)} aria-label="Filtrar por corretor" className="w-52">
-            <option value="todos">Todos os corretores</option>
+          <Select value={corretor} onChange={(e) => setCorretor(e.target.value)} aria-label="Filtrar por consultor" className="w-52">
+            <option value="todos">Todos os consultores</option>
             {corretores.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
           </Select>
           <input
@@ -245,8 +245,8 @@ export default function FechamentoPage() {
         <Kpi icon={Handshake} label={aba === "fechamentos" ? "Fechamentos" : "Negociações"} value={String(kpis.qtd)} />
         <Kpi icon={Banknote} label="Valor total" value={brl(kpis.total)} accent />
         <Kpi icon={BadgeCheck} label="Ticket médio" value={brl(kpis.ticket)} />
-        <Kpi icon={Coins} label="Total comissões" value={brl(kpis.totalComissao)} />
-        <Kpi icon={PieIcon} label="Corretor líder" value={kpis.top} />
+        <Kpi icon={Coins} label="Total receitas" value={brl(kpis.totalComissao)} />
+        <Kpi icon={PieIcon} label="Consultor líder" value={kpis.top} />
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -260,7 +260,7 @@ export default function FechamentoPage() {
 
         {/* Por corretor */}
         <Card>
-          <CardHeader><CardTitle>Por corretor</CardTitle></CardHeader>
+          <CardHeader><CardTitle>Por consultor</CardTitle></CardHeader>
           <CardContent className="flex flex-col gap-3">
             {porCorretor.length === 0 ? (
               <p className="py-10 text-center text-sm text-muted-foreground">Sem dados no período</p>
@@ -297,10 +297,10 @@ export default function FechamentoPage() {
                     <th className="py-2 pr-3">Cliente</th>
                     <th className="py-2 pr-3">Referência</th>
                     <th className="py-2 pr-3">Tipo</th>
-                    <th className="py-2 pr-3">Corretor</th>
+                    <th className="py-2 pr-3">Consultor</th>
                     <th className="py-2 pr-3 text-right">Valor</th>
                     <th className="py-2 pr-3">Status</th>
-                    <th className="py-2 pr-3 text-right">Comissão</th>
+                    <th className="py-2 pr-3 text-right">Receita</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -313,8 +313,8 @@ export default function FechamentoPage() {
                           {podeEditarComissao && (
                             <button
                               onClick={() => iniciarEdicaoComissao(l)}
-                              title={l.valorComissao != null ? "Editar comissão" : "Adicionar comissão"}
-                              aria-label={`Editar comissão de ${l.nome}`}
+                              title={l.valorComissao != null ? "Editar receita" : "Adicionar receita"}
+                              aria-label={`Editar receita de ${l.nome}`}
                               className="rounded p-0.5 text-muted-foreground transition hover:bg-muted hover:text-primary"
                             >
                               <Pencil className="size-3.5" />
@@ -339,7 +339,7 @@ export default function FechamentoPage() {
                               inputMode="decimal"
                               className="w-24 rounded-md border border-input bg-background px-2 py-1 text-right text-sm outline-none focus:border-ring"
                             />
-                            <button onClick={() => salvarComissao(l)} disabled={salvandoComissao} aria-label="Salvar comissão" className="rounded p-1 text-emerald-600 transition hover:bg-emerald-50 disabled:opacity-40">
+                            <button onClick={() => salvarComissao(l)} disabled={salvandoComissao} aria-label="Salvar receita" className="rounded p-1 text-emerald-600 transition hover:bg-emerald-50 disabled:opacity-40">
                               <Check className="size-4" />
                             </button>
                             <button onClick={() => setEditandoComissao(null)} aria-label="Cancelar" className="rounded p-1 text-muted-foreground transition hover:bg-muted">
@@ -355,7 +355,7 @@ export default function FechamentoPage() {
                     </tr>
                   ))}
                   <tr className="border-t-2 border-border bg-muted/40">
-                    <td colSpan={7} className="py-2.5 pr-3 text-right font-semibold">Total de comissões</td>
+                    <td colSpan={7} className="py-2.5 pr-3 text-right font-semibold">Total de receitas</td>
                     <td className="py-2.5 pr-3 text-right font-display text-base font-bold text-primary">{brl(kpis.totalComissao)}</td>
                   </tr>
                 </tbody>

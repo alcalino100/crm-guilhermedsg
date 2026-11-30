@@ -50,7 +50,7 @@ export function classificarCampanha(c: CampanhaAuditada, cplMedioConta: number, 
   if (c.fechamentos > 0 && roas >= 3) return { ...base, acao: "escalar", motivo: `${c.fechamentos} fechamento(s) e retorno de ${roas.toFixed(1)}x sobre o investimento: candidata a mais verba.` }
   if (c.crmLeads === 0) return { ...base, acao: "pausar", motivo: `Gastou ${brl(c.spend)} e não gerou nenhum lead no CRM${c.metaResults ? ` (a Meta reporta ${c.metaResults} resultado(s): verifique a integração/atribuição)` : ""}.` }
   if (cplMedioConta > 0 && cplReal !== null && cplReal > cplMedioConta * 1.5) return { ...base, acao: "otimizar", motivo: `Custo por lead real de ${brl(cplReal)} está ${Math.round((cplReal / cplMedioConta - 1) * 100)}% acima da média da conta (${brl(cplMedioConta)}).` }
-  if (c.crmLeads >= 10 && c.visitas === 0) return { ...base, acao: "otimizar", motivo: `${c.crmLeads} leads e nenhuma visita: revisar público/mensagem para atrair leads mais qualificados.` }
+  if (c.crmLeads >= 10 && c.visitas === 0) return { ...base, acao: "otimizar", motivo: `${c.crmLeads} leads e nenhuma reunião: revisar público/mensagem para atrair leads mais qualificados.` }
   return { ...base, acao: "manter", motivo: cplReal !== null ? `Custo por lead real de ${brl(cplReal)}, dentro do esperado.` : "Sem alertas." }
 }
 

@@ -1,5 +1,5 @@
 // app/api/mcp/meta-ads/route.ts
-// Endpoint oficial do servidor MCP (Model Context Protocol) para Meta Ads & CRM Colucci Imobiliária.
+// Endpoint oficial do servidor MCP (Model Context Protocol) para Meta Ads & CRM Imobiliária.
 // Compatível com JSON-RPC 2.0 (especificação MCP 2024-11-05).
 // Pode ser consumido por Antigravity, Claude Desktop, Cursor, scripts externos ou pela UI do CRM.
 
@@ -23,18 +23,18 @@ export async function GET(req: Request) {
   const origin = url.origin
 
   return NextResponse.json({
-    name: "colucci-crm-meta-ads-mcp",
-    title: "Colucci CRM - Meta Ads & Real Attribution MCP Server",
+    name: "ga-crm-meta-ads-mcp",
+    title: "GA Gestão de Tráfego CRM - Meta Ads & Real Attribution MCP Server",
     version: "1.0.0",
     protocolVersion: "2024-11-05",
-    description: "Servidor MCP para auditoria de tráfego imobiliário, reconciliação de anúncios Meta Ads e cálculo de ROAS/CAC com dados reais do Supabase.",
+    description: "Servidor MCP para auditoria de tráfego comercial, reconciliação de anúncios Meta Ads e cálculo de ROAS/CAC com dados reais do Supabase.",
     status: "active",
     endpoint: `${origin}/api/mcp/meta-ads`,
     toolsCount: MCP_TOOLS_DEFINITIONS.length,
     tools: MCP_TOOLS_DEFINITIONS,
     configSnippet: {
       mcpServers: {
-        "colucci-meta-ads": {
+        "ga-meta-ads": {
           url: `${origin}/api/mcp/meta-ads`,
         },
       },
@@ -62,7 +62,7 @@ export async function POST(req: Request) {
         result: {
           protocolVersion: "2024-11-05",
           serverInfo: {
-            name: "colucci-crm-meta-ads-mcp",
+            name: "ga-crm-meta-ads-mcp",
             version: "1.0.0",
           },
           capabilities: {

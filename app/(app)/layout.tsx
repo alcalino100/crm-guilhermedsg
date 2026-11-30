@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { BellRing, Building2, CalendarDays, KanbanSquare, LayoutDashboard, LogOut, Menu, KeyRound, Shield, ScrollText, BarChart3, ClipboardCheck, FileSignature, MessageCircle, MessagesSquare, UserCircle, UsersRound, X, Handshake, UserPlus, Zap, Workflow, Inbox, ChevronDown, Bot, Crown, Archive } from "lucide-react"
+import { BellRing, Building2, CalendarDays, KanbanSquare, LayoutDashboard, LogOut, Menu, KeyRound, Shield, ScrollText, BarChart3, ClipboardCheck, FileSignature, MessageCircle, MessagesSquare, UserCircle, UsersRound, X, Handshake, UserPlus, Zap, Workflow, Inbox, ChevronDown, Bot, Crown, Archive, Mail } from "lucide-react"
 import { useAuth } from "@/lib/auth-context"
 import type { Role } from "@/lib/mock-data"
 import { ROLE_LABEL, isAdminRole, isGestorNivel, isSomenteLeitura, nivelRole, podeLocacao, podeVendas } from "@/lib/roles"
@@ -44,6 +44,7 @@ function TopbarAvatar({ userId, initials }: { userId: string; initials: string }
 
 const NAV: { href: string; label: string; icon: any; roles: Role[] }[] = [
   { href: "/inbox", label: "Inbox", icon: Inbox, roles: ["gestor"] },
+  { href: "/email", label: "E-mail", icon: Mail, roles: ["corretor", "gestor"] },
   { href: "/contacts", label: "Contatos", icon: UsersRound, roles: ["gestor"] },
   { href: "/follow-ups", label: "Follow-ups", icon: Zap, roles: ["gestor"] },
   { href: "/painel-corretor", label: "Kanban", icon: KanbanSquare, roles: ["corretor", "gestor"] },

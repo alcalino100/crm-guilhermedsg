@@ -16,7 +16,7 @@ export async function encontrarLeadPorTelefone(telefone: string, corretorId?: st
   const { data: candidatos } = await wsupabase
     .from("leads")
     .select("id, telefone, corretor_id, criado_em")
-    .or(variantes.map((v) => `telefone.ilike.%${v}%`).join(","))
+    .or([`telefone_normalizado.eq.55${semDdi}`, `telefone_normalizado.eq.${semDdi}`, ...variantes.map((v) => `telefone.ilike.%${v}%`)].join(","))
     .order("criado_em", { ascending: false })
     .limit(30)
 
@@ -211,7 +211,7 @@ export async function reengajarOuCriarLeadTráfego(params: {
   const { data: candidatos } = await wsupabase
     .from("leads")
     .select("id, telefone, corretor_id, status, observacoes, referencias, referencia_imovel")
-    .or(variantesTel.map((v) => `telefone.ilike.%${v}%`).join(","))
+    .or([`telefone_normalizado.eq.55${semDdiTel}`, `telefone_normalizado.eq.${semDdiTel}`, ...variantesTel.map((v) => `telefone.ilike.%${v}%`)].join(","))
     .limit(30)
 
   const compTel = normalizePhone(telefone)

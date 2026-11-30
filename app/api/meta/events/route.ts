@@ -1,7 +1,7 @@
 // Envia eventos de conversão para a Meta (Conversions API / CAPI).
 // - Token resolvido no servidor (nunca vai ao client).
 // - Evento: Purchase com valor da negociação em BRL, quando um lead fecha no CRM.
-// - Pixel padrão: "Colucci Imóveis - DashboardCRM" (2053723892017546). Override via env META_PIXEL_ID.
+// - Pixel: variável META_PIXEL_ID (sem valor padrão).
 import { NextResponse } from "next/server"
 import { resolveMetaToken, metaPixelId, buildPurchaseEvent, sendMetaEvents, persistMetaEventLog } from "@/lib/meta/capi"
 import { exigirSessao, negarAcesso } from "@/lib/auth/sessao"
@@ -39,6 +39,7 @@ export async function POST(req: Request) {
     fbp: fbp ?? fbpReq ?? null,
   })
   const pixelId = metaPixelId()
+  if (!pixelId) return NextResponse.json({ ok: false, erro: "META_PIXEL_ID não configurado" }, { status: 500 })
 
   try {
     const { status, json: j } = await sendMetaEvents(token, pixelId, [event])

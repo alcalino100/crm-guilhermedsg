@@ -44,6 +44,12 @@ export function criarFakeDb(tabelas: Tabelas) {
       in: (c: string, v: unknown[]) => { filtros.push((r) => v.includes(r[c])); return q },
       gte: (c: string, v: string) => { filtros.push((r) => String(r[c]) >= v); return q },
       ilike: (c: string, p: string) => { filtros.push((r) => String(r[c] ?? "").toLowerCase() === desescapar(p).toLowerCase()); return q },
+      or: (expr: string) => {
+        const valor = (r: Linha, col: string) => (col === "telefone_normalizado" ? String(r.telefone ?? "").replace(/\D/g, "") : String(r[col] ?? ""))
+        const partes = expr.split(",").map((x) => x.match(/^(\w+)\.(ilike|eq)\.(.*)$/)).filter(Boolean) as RegExpMatchArray[]
+        filtros.push((r) => partes.some(([, col, op2, v]) => (op2 === "eq" ? valor(r, col) === v : valor(r, col).toLowerCase().includes(v.replace(/^%|%$/g, "").toLowerCase()))))
+        return q
+      },
       not: (c: string) => { filtros.push((r) => r[c] != null); return q },
       order: (c: string, o?: { ascending?: boolean }) => { ordem = { col: c, asc: o?.ascending !== false }; return q },
       limit: (n: number) => { limite = n; return q },

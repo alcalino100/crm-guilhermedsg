@@ -7,15 +7,15 @@ import { SUPABASE_SERVER_KEY } from "@/lib/supabase/server-key"
 
 const VERSAO = process.env.META_API_VERSION || "v21.0"
 export const BASE = `https://graph.facebook.com/${VERSAO}`
-export const PIXEL_PADRAO = "2053723892017546"
 
 export function resolveMetaToken(): string | null {
   const raw = process.env.META_CAPI_TOKEN || process.env.FACEBOOK_PAGE_ACCESS_TOKEN || process.env.META_ACCESS_TOKEN
   return raw?.trim().replace(/^['"]+|['"]+$/g, "") ?? null
 }
 
+/** Pixel da conta (META_PIXEL_ID). Sem valor padrão de propósito: nunca enviar eventos para o pixel de outra empresa. */
 export function metaPixelId(): string {
-  return process.env.META_PIXEL_ID || PIXEL_PADRAO
+  return (process.env.META_PIXEL_ID || "").trim()
 }
 
 export function hashMetaValue(v: unknown): string {
@@ -37,6 +37,9 @@ export interface PurchaseEventInput {
   utm_adset?: string | null
   utm_ad?: string | null
   event_time?: number
+  // Deduplicação com o Pixel do navegador: mesmo event_id do fbq(...,{eventID}) e a página onde o evento aconteceu
+  event_id?: string | null
+  event_source_url?: string | null
   // Campos de correspondência de eventos (Melhorias do Meta Ads):
   external_id?: string | null // não vai em hash (consistente entre envios)
   fbc?: string | null // _fbc (identificação de clique)
@@ -66,14 +69,10 @@ function buildEventCore(eventName: "Purchase" | "Lead", input: PurchaseEventInpu
     fn: nomePartes[0] ? [hashMetaValue(nomePartes[0])] : undefined,
     ln: nomePartes.length > 1 ? [hashMetaValue(nomePartes.slice(1).join(" "))] : undefined,
   }
-  // Cidade/UF/CEP fixos (Araçatuba-SP) — usados como identificadores de correspondência
-  // enquanto o CRM não captura o endereço real do comprador.
+  // Cidade/UF/CEP só entram quando o CRM tem o dado real; nunca inventar localização (piora a correspondência).
   if ((input.city ?? "").trim()) userData.ct = [hashMetaValue(input.city)]
-  else userData.ct = [hashMetaValue("Araçatuba")]
   if ((input.state ?? "").trim()) userData.st = [hashMetaValue(input.state)]
-  else userData.st = [hashMetaValue("SP")]
   if ((input.zip ?? "").trim()) userData.zp = [hashMetaValue(input.zip)]
-  else userData.zp = [hashMetaValue("16010-000")]
   if (input.birthdate?.trim()) userData.db = [hashMetaValue(input.birthdate)]
   userData.external_id = input.external_id || input.lead_id
 
@@ -95,9 +94,9 @@ function buildEventCore(eventName: "Purchase" | "Lead", input: PurchaseEventInpu
   const event: Record<string, any> = {
     event_name: eventName,
     event_time: eventTime,
-    event_id: eventName === "Lead" ? `lead-${input.lead_id}-${eventTime}` : `${input.lead_id}-${eventTime}`,
+    event_id: input.event_id?.trim() || (eventName === "Lead" ? `lead-${input.lead_id}-${eventTime}` : `${input.lead_id}-${eventTime}`),
     action_source: "website",
-    event_source_url: process.env.NEXT_PUBLIC_APP_URL || "https://crm.guilhermegarciadsg.com.br",
+    event_source_url: input.event_source_url?.trim() || process.env.NEXT_PUBLIC_APP_URL || "",
     user_data: userData,
     custom_data: customData,
   }
@@ -114,6 +113,7 @@ export async function enviarLeadCapi(input: PurchaseEventInput): Promise<{ ok: b
   const token = resolveMetaToken()
   if (!token) return { ok: false, erro: "sem token Meta" }
   const pixel = metaPixelId()
+  if (!pixel) return { ok: false, erro: "sem META_PIXEL_ID" }
   try {
     const event = buildLeadEvent({ ...input, event_time: input.event_time ?? Math.floor(Date.now() / 1000) })
     const { status, json } = await sendMetaEvents(token, pixel, [event])

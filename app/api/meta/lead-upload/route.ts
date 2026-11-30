@@ -54,6 +54,7 @@ export async function POST(req: Request) {
   const token = resolveMetaToken()
   if (!token) return NextResponse.json({ ok: false, erro: "Token Meta não configurado" }, { status: 500 })
   const pixel = metaPixelId()
+  if (!pixel) return NextResponse.json({ ok: false, erro: "META_PIXEL_ID não configurado" }, { status: 500 })
 
   const event = buildPurchaseEvent({
     lead_id: lead.id,

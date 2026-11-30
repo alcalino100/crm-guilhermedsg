@@ -28,6 +28,7 @@ export async function GET(req: Request) {
   const token = resolveMetaToken()
   if (!token) return NextResponse.json({ ok: false, erro: "sem token Meta" }, { status: 401 })
   const pixel = metaPixelId()
+  if (!pixel) return NextResponse.json({ ok: false, erro: "META_PIXEL_ID não configurado" }, { status: 500 })
   const force = url.searchParams.get("force") === "1"
   const usarAgora = url.searchParams.get("now") === "1"
   const limparLogs = url.searchParams.get("clear_logs") === "1"

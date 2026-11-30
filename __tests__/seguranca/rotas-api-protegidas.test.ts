@@ -20,6 +20,7 @@ const PUBLICAS: Record<string, string> = {
   "auth/change-password/route.ts": "Exige a senha atual no corpo da requisição.",
   "health/route.ts": "Healthcheck sem dados nem dependências.",
   "meta/click/route.ts": "Ponte pública de anúncio (/r): o lead ainda não tem sessão; grava apenas o clique.",
+  "public/lead/route.ts": "Formulário do site: visitante não tem sessão. Protegido por origem (LEAD_ALLOWED_ORIGINS), validação com zod, consentimento obrigatório, isca anti-robô, tempo mínimo, limite por IP e dedupe por telefone; só cria/atualiza lead, nunca lê dados.",
 }
 
 function rotas(dir: string): string[] {

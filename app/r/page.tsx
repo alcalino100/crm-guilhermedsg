@@ -7,7 +7,7 @@
 // O webhook casa o código com o clique e grava os dados no lead.
 import { useEffect } from "react"
 
-const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "2053723892017546"
+const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || ""
 const NUMERO_PADRAO = process.env.NEXT_PUBLIC_WHATSAPP_NUMERO || ""
 
 function cookieVal(nome: string): string {
@@ -31,8 +31,10 @@ function carregarPixel() {
   s.defer = true
   s.src = "https://connect.facebook.net/en_US/fbevents.js"
   document.head.appendChild(s)
-  w.fbq("init", PIXEL_ID)
-  w.fbq("track", "PageView")
+  if (PIXEL_ID) {
+    w.fbq("init", PIXEL_ID)
+    w.fbq("track", "PageView")
+  }
 }
 
 export default function RastreioPage() {

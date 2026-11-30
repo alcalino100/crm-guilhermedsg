@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react"
 import type { Role, User } from "./mock-data"
+import { limparTokenSupabase } from "./supabase/client"
 
 type SessionUser = Omit<User, "senha">
 
@@ -57,6 +58,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   function logout() {
     setUser(null)
     localStorage.removeItem(KEY)
+    limparTokenSupabase()
     // Apaga também a sessão do servidor (cookie). Best-effort: sair nunca pode falhar por causa disso.
     fetch("/api/auth/logout", { method: "POST" }).catch(() => {})
   }

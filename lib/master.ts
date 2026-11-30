@@ -32,15 +32,15 @@ export interface BrandSettings {
 
 export const BRAND_DEFAULTS: BrandSettings = {
   id: "main",
-  brand_name: "Sua Imobiliária",
-  logo_url: null,
-  favicon_url: null,
-  cor_primaria: "#b22222",
-  fonte_titulo: "Geist",
-  fonte_texto: "Geist",
-  sidebar_bg: "#0a0a0a",
-  sidebar_fg: "#fafafa",
-  sidebar_accent: "#262626",
+  brand_name: "GA Gestão de Tráfego",
+  logo_url: "/logo-ga-marca.png",
+  favicon_url: "/icon.png",
+  cor_primaria: "#ffffff",
+  fonte_titulo: "Inter",
+  fonte_texto: "Inter",
+  sidebar_bg: "#050505",
+  sidebar_fg: "#d4d4d4",
+  sidebar_accent: "#1a1a1a",
   links: { site: "", instagram: "", suporte: "" },
 }
 

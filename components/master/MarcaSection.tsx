@@ -222,7 +222,7 @@ export function MarcaSection() {
             <img
               src={form.logo_url}
               alt="logo"
-              className="h-9 w-auto rounded border border-border bg-white px-2 py-1"
+              className="h-9 w-auto rounded border border-border bg-black px-2 py-1"
             />
           )}
         </div>

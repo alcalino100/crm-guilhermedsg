@@ -121,7 +121,7 @@ export function KnowledgeBase({ id }: { id: string }){
       <Card>
         <CardHeader><CardTitle className="flex items-center gap-2 text-sm"><Globe className="size-4" /> Websites</CardTitle></CardHeader>
         <CardContent className="grid gap-2">
-          <div className="flex gap-2"><Input placeholder="https://colucciimoveis.com.br" /><Button variant="outline">Adicionar</Button></div>
+          <div className="flex gap-2"><Input placeholder="https://seusite.com.br" /><Button variant="outline">Adicionar</Button></div>
           <p className="text-xs text-muted-foreground">Raspagem de sites entra numa próxima fase — por ora, use documentos de texto.</p>
         </CardContent>
       </Card>

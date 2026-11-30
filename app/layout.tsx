@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Inter, Geist_Mono } from 'next/font/google'
 import { AuthProvider } from '@/lib/auth-context'
 import { fetchBrandServer } from '@/lib/brand-server'
 import { BRAND_DEFAULTS } from '@/lib/master'
@@ -8,25 +8,26 @@ import { SUPABASE_URL } from '@/lib/supabase/config'
 import './globals.css'
 
 // Os nomes das variáveis (--font-inter, --font-jakarta, --font-jetbrains) são mantidos porque o resto do código as referencia.
-const sans = Geist({ subsets: ['latin'], variable: '--font-inter' })
-const display = Geist({ subsets: ['latin'], variable: '--font-jakarta' })
+const sans = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const display = Inter({ subsets: ['latin'], variable: '--font-jakarta' })
 const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-jetbrains' })
 
 export async function generateMetadata(): Promise<Metadata> {
   const brand = await fetchBrandServer().catch(() => BRAND_DEFAULTS)
   return {
     title: `${brand.brand_name} — CRM`,
-    description: `CRM de leads, visitas e propostas — ${brand.brand_name}`,
-    generator: 'v0.app',
-    icons: brand.favicon_url ? { icon: brand.favicon_url } : undefined,
+    description: `CRM de leads, clientes e propostas — ${brand.brand_name}`,
+    icons: brand.favicon_url
+      ? { icon: brand.favicon_url }
+      : { icon: '/icon.png', apple: '/apple-icon.png' },
   }
 }
 
 export async function generateViewport(): Promise<Viewport> {
   const brand = await fetchBrandServer().catch(() => BRAND_DEFAULTS)
   return {
-    colorScheme: 'light',
-    themeColor: brand.cor_primaria,
+    colorScheme: 'dark',
+    themeColor: '#000000',
   }
 }
 
@@ -51,7 +52,7 @@ export default async function RootLayout({
     fonte_texto: brand.fonte_texto,
   }).replace(/</g, "\\u003c")
   return (
-    <html lang="pt-BR" suppressHydrationWarning className={`${sans.variable} ${display.variable} ${mono.variable} bg-background`} style={{ ["--primary" as string]: brand.cor_primaria }}>
+    <html lang="pt-BR" suppressHydrationWarning className={`dark ${sans.variable} ${display.variable} ${mono.variable} bg-background`} style={{ ["--primary" as string]: brand.cor_primaria }}>
       <head>
         {/* A conexão com o banco já é aberta enquanto a página carrega (poupa ~100–300 ms na primeira consulta). */}
         <link rel="preconnect" href={new URL(SUPABASE_URL).origin} crossOrigin="" />

@@ -247,7 +247,7 @@ export function WidgetPanel(){
   }
 
   return (
-    <div className="flex h-full w-full flex-col gap-3 overflow-y-auto bg-[#f0f2f5] p-3 dark:bg-[#0b141a]">
+    <div className="flex h-full w-full flex-col gap-3 overflow-y-auto bg-[#f0f2f5] p-3 dark:bg-[#000000]">
       <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
         <h3 className="mb-2 font-display text-sm font-bold text-slate-900 dark:text-slate-100" style={{fontFamily:"var(--font-inter)"}}>Lead Details</h3>
         <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{conv.leadName}</p>

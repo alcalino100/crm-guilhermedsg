@@ -37,7 +37,7 @@ function Linha({ c, ativa, onClick, style }: { c: InboxConversation; ativa: bool
   const previa = c.ultimaMensagem.replace(/^Você:\s*/, "")
   const tags = (c.tags || []).map((t: any) => (typeof t === "string" ? t : t?.ref ?? "")).filter(Boolean)
   return (
-    <button onClick={onClick} aria-pressed={ativa} style={style} className={cn("flex w-full items-center gap-3 border-b border-slate-100 px-3 py-2.5 text-left transition hover:bg-[#f5f6f6] dark:border-slate-800/70 dark:hover:bg-[#202c33]", ativa && "bg-[#f0f2f5] dark:bg-[#2a3942]")}>
+    <button onClick={onClick} aria-pressed={ativa} style={style} className={cn("flex w-full items-center gap-3 border-b border-slate-100 px-3 py-2.5 text-left transition hover:bg-[#f5f6f6] dark:border-slate-800/70 dark:hover:bg-[#171717]", ativa && "bg-[#f0f2f5] dark:bg-[#262626]")}>
       <Avatar nome={c.leadName} chave={c.telefone} />
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline justify-between gap-2">
@@ -112,8 +112,8 @@ export function InboxList() {
   const filtrosAtivos = [filtroStatus!=="todos", filtroOrigem!=="todas", filtroCorretor!=="todos"].filter(Boolean).length
 
   return (
-    <div role="navigation" aria-label="Inbox" className="flex h-full w-full flex-col overflow-hidden bg-white dark:bg-[#111b21] lg:w-[340px]">
-      <div className="bg-[#f0f2f5] px-3 pb-2 pt-3 dark:bg-[#202c33]">
+    <div role="navigation" aria-label="Inbox" className="flex h-full w-full flex-col overflow-hidden bg-white dark:bg-[#0a0a0a] lg:w-[340px]">
+      <div className="bg-[#f0f2f5] px-3 pb-2 pt-3 dark:bg-[#171717]">
         <div className="mb-2 flex items-center justify-between">
           <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">Conversas</h2>
           <button type="button" onClick={()=>setFiltrosAbertos(v=>!v)} aria-expanded={filtrosAbertos} aria-label="Filtros e ordenação" className={cn("relative rounded-full p-2 text-slate-600 hover:bg-black/5 dark:text-slate-300 dark:hover:bg-white/10", filtrosAbertos && "bg-black/5 dark:bg-white/10")}>
@@ -123,11 +123,11 @@ export function InboxList() {
         </div>
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
-          <input value={filtro} onChange={e=>setFiltro(e.target.value)} placeholder="Pesquisar conversas" aria-label="Buscar conversas" className="h-9 w-full rounded-lg border-0 bg-white pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-[#00a884]/40 dark:bg-[#111b21] dark:text-slate-100" />
+          <input value={filtro} onChange={e=>setFiltro(e.target.value)} placeholder="Pesquisar conversas" aria-label="Buscar conversas" className="h-9 w-full rounded-lg border-0 bg-white pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-[#00a884]/40 dark:bg-[#0a0a0a] dark:text-slate-100" />
         </div>
         <div role="group" aria-label="Filtros rápidos" className="mt-2 flex gap-1.5">
           {([["todas","Todas"],["nao_lidas",`Não lidas${naoLidas>0 ? ` (${naoLidas})` : ""}`],["sem_ia","Sem IA"]] as const).map(([v,l])=>(
-            <button key={v} type="button" onClick={()=>setFiltroRapido(v)} aria-pressed={filtroRapido===v} className={cn("rounded-full px-3 py-1 text-xs font-medium transition", filtroRapido===v ? "bg-[#d9fdd3] text-[#005c4b] dark:bg-[#005c4b] dark:text-white" : "bg-white text-slate-600 hover:bg-slate-100 dark:bg-[#111b21] dark:text-slate-300 dark:hover:bg-[#2a3942]")}>{l}</button>
+            <button key={v} type="button" onClick={()=>setFiltroRapido(v)} aria-pressed={filtroRapido===v} className={cn("rounded-full px-3 py-1 text-xs font-medium transition", filtroRapido===v ? "bg-[#d9fdd3] text-[#005c4b] dark:bg-[#005c4b] dark:text-white" : "bg-white text-slate-600 hover:bg-slate-100 dark:bg-[#0a0a0a] dark:text-slate-300 dark:hover:bg-[#262626]")}>{l}</button>
           ))}
         </div>
         {filtrosAbertos && (
@@ -175,7 +175,7 @@ export function InboxList() {
 
 export function InboxSkeleton() {
   return (
-    <div className="flex h-full w-full flex-col gap-3 bg-white p-3 dark:bg-[#111b21] lg:w-[340px]">
+    <div className="flex h-full w-full flex-col gap-3 bg-white p-3 dark:bg-[#0a0a0a] lg:w-[340px]">
       {[1,2,3].map(i=> <div key={i} className="h-16 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800" />)}
     </div>
   )

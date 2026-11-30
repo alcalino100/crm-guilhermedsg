@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { HORAS_RESUMO_BRT, montarResumoAlertas } from "@/lib/whatsapp/resumo-alertas"
-import vercel from "@/vercel.json"
+// Os crons ficam desativados em vercel.json ate cada integracao ser configurada; a referencia validada fica em docs/.
+import vercel from "@/docs/crons-referencia-colucci.json"
 
 const AGORA = new Date("2026-11-17T15:00:00Z") // 12h BRT
 

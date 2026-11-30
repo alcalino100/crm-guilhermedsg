@@ -15,13 +15,12 @@ import { LocacaoProvider } from "@/lib/locacao-store"
 import { AutomationProvider } from "@/lib/automation-store"
 import { PresenceProvider } from "@/lib/presence"
 import { EmergencyPauseButton } from "@/components/automation/EmergencyPauseButton"
-import { ColucciLogo } from "@/components/colucci-logo"
+import { MarcaGA } from "@/components/marca-ga"
 import { NotificationBell } from "@/components/notification-bell"
 import { CrmTicker } from "@/components/crm-ticker"
 import { DailySummary } from "@/components/daily-summary"
 import { SaleCelebrationProvider } from "@/components/sale-celebration"
 import { BootLoader } from "@/components/boot-loader"
-import { LogoMarca } from "@/components/logo-marca"
 import { agendarPrecarga, cancelarPrecarga } from "@/lib/precarga"
 import { WhatsAppStatusProvider } from "@/lib/whatsapp-status-context"
 import { WhatsAppEmergencyBanner } from "@/components/whatsapp/WhatsAppEmergencyBanner"
@@ -218,11 +217,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const SidebarContent = (
     <>
       <div className="flex items-center px-5 py-5">
-        {brand?.logo_url ? (
-          <LogoMarca src={brand.logo_url} alt={brand.brand_name} prioridade largura={160} altura={64} className="h-10 w-auto rounded-lg bg-white px-3 py-2 shadow-sm" />
-        ) : (
-          <ColucciLogo />
-        )}
+        <MarcaGA src={brand?.logo_url || undefined} />
       </div>
       <nav className="flex flex-1 flex-col overflow-y-auto px-3">
         {items.length > 0 && (

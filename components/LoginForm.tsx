@@ -58,7 +58,7 @@ export default function LoginForm() {
         <Label htmlFor="email">E-mail</Label>
         <div className="relative">
           <Mail className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" strokeWidth={1.5} />
-          <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nome@colucci.com" className="pl-9" aria-label="E-mail" autoComplete="email" />
+          <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="voce@empresa.com" className="pl-9" aria-label="E-mail" autoComplete="email" />
         </div>
       </div>
 

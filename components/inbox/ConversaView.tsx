@@ -166,9 +166,9 @@ export function ConversaView(){
   let diaAnterior = ""
 
   return (
-    <motion.div key={conv.id} initial={{opacity:0}} animate={{opacity:1}} transition={{duration:0.15}} role="main" className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[#efeae2] dark:bg-[#0b141a]">
+    <motion.div key={conv.id} initial={{opacity:0}} animate={{opacity:1}} transition={{duration:0.15}} role="main" className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[#efeae2] dark:bg-[#000000]">
       {/* Cabeçalho */}
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#f0f2f5] px-3 py-2 dark:bg-[#202c33]">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#f0f2f5] px-3 py-2 dark:bg-[#171717]">
         <div className="flex min-w-0 items-center gap-3">
           <button type="button" onClick={() => setSelected(null)} className="md:hidden -ml-1 rounded-full p-1.5 text-slate-600 hover:bg-black/5 dark:text-slate-300 dark:hover:bg-white/10" aria-label="Voltar à lista de conversas">
             <ArrowLeft className="size-5" />
@@ -210,7 +210,7 @@ export function ConversaView(){
       {/* Mensagens */}
       <div ref={threadRef} className="flex-1 overflow-y-auto px-3 py-4 sm:px-[8%]">
         {thread.length===0 ? (
-          <p className="mx-auto mt-10 w-fit rounded-lg bg-white/80 px-4 py-2 text-center text-sm text-slate-600 shadow-sm dark:bg-[#202c33] dark:text-slate-300">
+          <p className="mx-auto mt-10 w-fit rounded-lg bg-white/80 px-4 py-2 text-center text-sm text-slate-600 shadow-sm dark:bg-[#171717] dark:text-slate-300">
             {carregandoReal ? "Carregando mensagens…" : "Nenhuma mensagem ainda."}
           </p>
         ) : (
@@ -223,12 +223,12 @@ export function ConversaView(){
               return (
                 <div key={m.id} className="flex flex-col">
                   {novoDia && (
-                    <span className="mx-auto my-3 rounded-lg bg-white/90 px-3 py-1 text-[11px] font-medium uppercase tracking-wide text-slate-600 shadow-sm dark:bg-[#182229] dark:text-slate-300">{dia}</span>
+                    <span className="mx-auto my-3 rounded-lg bg-white/90 px-3 py-1 text-[11px] font-medium uppercase tracking-wide text-slate-600 shadow-sm dark:bg-[#0a0a0a] dark:text-slate-300">{dia}</span>
                   )}
                   <div className={cn("flex", minha ? "justify-end" : "justify-start")}>
                     <div className={cn("relative max-w-[85%] rounded-lg px-2.5 py-1.5 text-[14.5px] leading-snug shadow-sm sm:max-w-[70%]",
                       minha ? "rounded-tr-none bg-[#d9fdd3] text-slate-900 dark:bg-[#005c4b] dark:text-slate-50"
-                            : "rounded-tl-none bg-white text-slate-900 dark:bg-[#202c33] dark:text-slate-100"
+                            : "rounded-tl-none bg-white text-slate-900 dark:bg-[#171717] dark:text-slate-100"
                     )}>
                       {m.sender==="ia" && <p className="mb-0.5 text-[11px] font-semibold text-[#00a884]">🤖 Assistente IA</p>}
                       {m.viaAnuncio && (
@@ -261,13 +261,13 @@ export function ConversaView(){
       )}
 
       {/* Compositor */}
-      <div className="flex items-end gap-2 bg-[#f0f2f5] px-3 py-2 dark:bg-[#202c33]">
+      <div className="flex items-end gap-2 bg-[#f0f2f5] px-3 py-2 dark:bg-[#171717]">
         {oficial && (
           <button type="button" onClick={() => setModeloAberto(true)} className={cn("h-[42px] shrink-0 rounded-full px-3 text-xs font-semibold", janelaAberta ? "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:bg-transparent dark:text-slate-200" : "bg-[#00a884] text-white hover:bg-[#008f72]")}>
             Modelo
           </button>
         )}
-        <textarea value={texto} onChange={e=>setTexto(e.target.value)} onKeyDown={aoDigitar} placeholder={janelaAberta ? "Digite uma mensagem" : "Janela de 24h expirada"} disabled={!janelaAberta} aria-label="Mensagem" rows={1} className="max-h-32 min-h-[42px] flex-1 resize-none rounded-3xl border-0 bg-white px-4 py-2.5 text-[15px] text-slate-900 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-[#00a884]/40 dark:bg-[#2a3942] dark:text-slate-100 dark:placeholder:text-slate-400" />
+        <textarea value={texto} onChange={e=>setTexto(e.target.value)} onKeyDown={aoDigitar} placeholder={janelaAberta ? "Digite uma mensagem" : "Janela de 24h expirada"} disabled={!janelaAberta} aria-label="Mensagem" rows={1} className="max-h-32 min-h-[42px] flex-1 resize-none rounded-3xl border-0 bg-white px-4 py-2.5 text-[15px] text-slate-900 placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-[#00a884]/40 dark:bg-[#262626] dark:text-slate-100 dark:placeholder:text-slate-400" />
         <button onClick={handleEnviar} disabled={!texto.trim() || !janelaAberta} aria-label="Enviar mensagem" className="flex size-[42px] shrink-0 items-center justify-center rounded-full bg-[#00a884] text-white transition hover:bg-[#008f72] disabled:opacity-40">
           <SendHorizontal className="size-5" />
         </button>
@@ -277,5 +277,5 @@ export function ConversaView(){
 }
 
 export function ConversaSkeleton(){
-  return <div className="flex flex-1 animate-pulse flex-col gap-3 bg-[#efeae2] p-4 dark:bg-[#0b141a]"><div className="h-10 rounded bg-black/10" /><div className="h-40 rounded bg-black/10" /></div>
+  return <div className="flex flex-1 animate-pulse flex-col gap-3 bg-[#efeae2] p-4 dark:bg-[#000000]"><div className="h-10 rounded bg-black/10" /><div className="h-40 rounded bg-black/10" /></div>
 }

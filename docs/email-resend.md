@@ -12,7 +12,7 @@ O CRM envia e recebe e-mails pela [Resend](https://resend.com). Tela: **E-mail**
 - **HTML de terceiros:** o texto é mostrado por padrão; "Ver original" abre em iframe sem scripts e com CSP restrita.
 
 ## Configuração (uma vez)
-1. **Domínio na Resend.** Em *Domains* → *Add Domain*, use um **subdomínio** (ex.: `mail.seudominio.com.br`), com *Sending* e *Receiving* ligados. Copie para o DNS (Cloudflare, "DNS only", sem proxy) todos os registros que a Resend mostrar: SPF, DKIM e o **MX de recebimento do subdomínio**. Use subdomínio para **não mexer no MX do domínio principal**, que pode estar em uso por outra caixa de e-mail.
+1. **Domínio na Resend.** Em *Domains*, o domínio precisa estar **verificado** com *Sending* e *Receiving* ligados (registros DKIM, SPF e o MX de recebimento da Resend, em "DNS only" na Cloudflare). Atenção: o MX de recebimento do domínio passa a ser o da Resend (`receive-...rmta.net`), então **todo e-mail enviado para esse domínio chega ao CRM**; se o domínio tiver outra caixa de e-mail em uso, prefira um subdomínio (ex.: `mail.seudominio.com.br`).
 2. **Webhook.** Em *Webhooks* → *Add Endpoint*: URL `https://SEU-CRM/api/email/webhook`; eventos `email.received`, `email.delivered`, `email.bounced`, `email.complained`, `email.failed`. Copie o *Signing Secret* (`whsec_...`).
 3. **Variáveis na Vercel (projeto do CRM):**
 
@@ -20,7 +20,7 @@ O CRM envia e recebe e-mails pela [Resend](https://resend.com). Tela: **E-mail**
 |---|---|
 | `RESEND_API_KEY` | chave da API da Resend (permissão de envio e leitura) |
 | `RESEND_WEBHOOK_SECRET` | `whsec_...` do passo 2 |
-| `EMAIL_DOMAIN` | o subdomínio verificado (ex.: `mail.seudominio.com.br`) |
+| `EMAIL_DOMAIN` | o domínio verificado na Resend (ex.: `guilhermegarciadsg.com.br`) |
 | `EMAIL_FROM_NAME` | nome exibido (ex.: `GA Gestão de Tráfego`) |
 | `EMAIL_REPLY_LOCAL` | parte local do endereço (padrão `contato`) |
 | `EMAIL_FROM` | opcional; sobrescreve o remetente completo |

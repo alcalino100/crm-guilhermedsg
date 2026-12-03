@@ -49,6 +49,7 @@ export function ConversaView(){
   const [recarga, setRecarga] = useState(0)
   const [modeloAberto, setModeloAberto] = useState(false)
   const threadRef = useRef<HTMLDivElement>(null)
+  const enviandoRef = useRef(false)
   const conv = conversas.find((c: any) => c.id === selectedId) || null
   const thread = selectedId ? (mensagens[selectedId] || []) : []
 
@@ -129,8 +130,11 @@ export function ConversaView(){
 
   const handleEnviar = async () => {
     if(!texto.trim() || !selectedId || !conv) return
+    // Trava contra envio duplo (Enter repetido ou duplo clique): o texto só é limpo depois da resposta da API.
+    if(enviandoRef.current) return
     const content = texto.trim()
     if(modoReal){
+      enviandoRef.current = true
       try{
         const inst = instanciaSelecionada || "patricia-6c2875b4"
         const r = await fetch("/api/whatsapp/send", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ instanceName: inst, telefone: (conv as any).telefone, texto: content }) })
@@ -142,6 +146,8 @@ export function ConversaView(){
         setTimeout(() => setRecarga(n => n + 1), 600)
       }catch(e:any){
         toast(e.message || "Erro ao enviar via WhatsApp","error")
+      }finally{
+        enviandoRef.current = false
       }
       return
     }

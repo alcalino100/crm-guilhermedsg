@@ -82,7 +82,7 @@ const NAV_AUTOMACOES: { href: string; label: string; icon: any; roles: Role[] }[
 
 const NAV_IA: { href: string; label: string; icon: any; roles: Role[] }[] = [
   { href: "/ai-agents", label: "IA Conversacional", icon: Bot, roles: ["gestor"] },
-  { href: "/assistente", label: "Assistente Virtual", icon: MessagesSquare, roles: ["gestor"] },
+  // Assistente Virtual (módulo imobiliário: boletos/reajustes/Immobillis) escondido neste CRM; a rota continua existindo para o CRM da Colucci.
 ]
 
 const NAV2: { href: string; label: string; icon: any; roles: Role[] }[] = [

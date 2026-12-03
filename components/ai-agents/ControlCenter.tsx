@@ -98,7 +98,8 @@ export function ControlCenter({ id }: { id: string }) {
   }
 
   async function carregarInstancias() {
-    try { const r = await fetch("/api/whatsapp/instancias"); const j = await r.json(); if (Array.isArray(j)) setInstancias(j) } catch {}
+    // oficiais=1: inclui os canais da API oficial (Meta), senão eles não aparecem para vincular à IA. A rota responde { data: [...] }.
+    try { const r = await fetch("/api/whatsapp/instancias?oficiais=1"); const j = await r.json(); const lista = Array.isArray(j) ? j : j?.data; if (Array.isArray(lista)) setInstancias(lista) } catch {}
   }
 
   async function salvarRegras() {

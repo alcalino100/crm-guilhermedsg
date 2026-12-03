@@ -69,6 +69,21 @@ async function acionarAtendimentoAutomatico(canal: CanalInfo, ev: EventoMensagem
 }
 
 /** Grava uma mensagem recebida. Idempotente pelo wamid (a Meta reentrega o mesmo evento em falhas). */
+async function criarLeadWhatsApp(nome: string | null | undefined, telefone: string): Promise<string | null> {
+  try {
+    const { data, error } = await wsupabase
+      .from("leads")
+      .insert({ nome: (nome || "").trim() || telefone, telefone, email: "", referencia_imovel: "", referencias: [], temperatura: "morno", origem: "WhatsApp", observacoes: "Lead criado automaticamente ao chamar no WhatsApp oficial.", status: "novo", corretor_id: null })
+      .select("id")
+      .maybeSingle()
+    if (error) { logger.warn("[whatsapp-oficial] falha ao criar lead do contato", { error: error.message }); return null }
+    return data?.id ?? null
+  } catch (e) {
+    logger.warn("[whatsapp-oficial] erro ao criar lead do contato", { error: e instanceof Error ? e.message : String(e) })
+    return null
+  }
+}
+
 export async function registrarMensagemRecebida(ev: EventoMensagem): Promise<void> {
   const canal = await canalInfo(ev.phoneNumberId)
   if (!canal || !canal.ativo) {
@@ -78,7 +93,9 @@ export async function registrarMensagemRecebida(ev: EventoMensagem): Promise<voi
   const instanceName = instanceDoCanal(ev.phoneNumberId)
   const { data: jaExiste } = await wsupabase.from("whatsapp_mensagens").select("id").eq("mensagem_id", ev.wamid).maybeSingle()
   if (jaExiste) return
-  const leadId = await encontrarLeadPorTelefone(ev.telefone, null)
+  let leadId = await encontrarLeadPorTelefone(ev.telefone, null)
+  // Canal em modo IA: contato novo vira lead (origem WhatsApp) para a IA poder atender, registrar memória e agendar.
+  if (!leadId && canal.modo === "ia" && !ehEventoDeTeste(ev.wamid)) leadId = await criarLeadWhatsApp(ev.nome, ev.telefone)
   const { error } = await wsupabase.from("whatsapp_mensagens").insert({
     instance_name: instanceName,
     canal: "oficial",

@@ -1,6 +1,7 @@
 import { normalizePhone } from "@/lib/labels"
 import { sendPresence, sendWhatsAppText } from "@/lib/whatsapp/server"
 import { dividirEmMensagens, tempoDigitandoMs } from "./mensagens-picadas"
+import { atualizarMemoria, carregarMemoria, memoriaParaPrompt } from "./memoria"
 import {
   getBoundInstances,
   getRules,
@@ -232,7 +233,8 @@ export async function responderConversaIa({
     // Velocidade percebida: "digitando..." antes de gerar (best-effort).
     if (instanceName) await sendPresence(instanceName, telefone, "composing", mensagemId).catch(() => {})
     const metas = await metasAtivasParaPrompt(AI_ID)
-    const partesSuplemento = [regrasParaPrompt(rules, nomeApresentacao(agenteNome)), metas]
+    const memoriaTexto = memoriaParaPrompt(await carregarMemoria(AI_ID, telefone))
+    const partesSuplemento = [regrasParaPrompt(rules, nomeApresentacao(agenteNome)), memoriaTexto, metas]
     // Agenda (opt-in por agente): tools + instrução de consulta antes de propor.
     const usarAgenda = rules.coordination.agendarVisitas && !!leadIdEfetivo
     if (usarAgenda) partesSuplemento.push(suplementoAgendaHoje())
@@ -304,6 +306,9 @@ export async function responderConversaIa({
       enviadas.push({ texto: partes[i], keyId: r.keyId })
       envRes = r
     }
+
+    // Memória consultiva: grava o que o cliente revelou (nicho, orçamento, momento...) para as próximas respostas.
+    if (envRes.ok) await atualizarMemoria({ aiId: AI_ID, telefone, leadId: leadIdEfetivo, mensagemCliente: userMessage, respostaIa: aiResp })
 
     // Degrau da pipeline: IA enviou = IA assumiu. Lead em novo/em_atendimento
     // vai para atendimento_ia (dono agora é a IA; gestor vê, corretor não).

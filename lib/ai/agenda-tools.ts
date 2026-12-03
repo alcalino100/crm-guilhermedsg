@@ -6,9 +6,9 @@ function db() {
   return createClient(SUPABASE_URL, SUPABASE_SERVER_KEY)
 }
 
-// Janela de agendamento: seg–sex, 08:00–18:00, blocos de 30min (America/Sao_Paulo).
+// Janela de agendamento (horário comercial): seg–sex, 09:00–18:00, blocos de 30min (America/Sao_Paulo).
 const DIAS_UTEIS = [1, 2, 3, 4, 5]
-const INICIO_MIN = 8 * 60
+const INICIO_MIN = 9 * 60
 const FIM_MIN = 18 * 60
 const BLOCO_MIN = 30
 

@@ -5,7 +5,7 @@ export const AGENDA_TOOLS = [
   {
     name: "consultar_disponibilidade",
     description:
-      "Consulta os horários livres da agenda (blocos de 30min, seg–sex 08–18h). Chame SEMPRE antes de sugerir data/horário. Retorna dias (AAAA-MM-DD) com horários livres.",
+      "Consulta os horários livres da agenda (blocos de 30min, seg–sex 09–18h). Chame SEMPRE antes de sugerir data/horário. Retorna dias (AAAA-MM-DD) com horários livres.",
     input_schema: {
       type: "object",
       properties: {
@@ -35,7 +35,7 @@ export function suplementoAgendaHoje(): string {
   const agora = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })
   return [
     `[AGENDAMENTO — leia com atenção] Hoje é ${agora} (America/Sao_Paulo).`,
-    "Você agenda reuniões de qualificação (30min, seg–sex 08–18h).",
+    "Você agenda reuniões de qualificação (30min, seg–sex 09–18h).",
     "REGRA DE OURO: NUNCA invente data/horário. SEMPRE chame consultar_disponibilidade antes de sugerir, ofereça 2-3 opções reais, e SÓ chame agendar_reuniao depois que o lead confirmar dia e horário.",
     "Se o lead pedir outra data/horário, consulte de novo e, ao confirmar, chame agendar_reuniao (ela remarca sozinha se já houver reunião — avise isso ao lead).",
     "Após agendar, confirme data/hora por extenso na resposta.",

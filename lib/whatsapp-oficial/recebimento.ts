@@ -138,7 +138,8 @@ export async function registrarMensagemRecebida(ev: EventoMensagem): Promise<voi
 
 /** Atualiza o status de entrega (enviada → entregue → lida | falhou) da mensagem enviada. */
 export async function registrarStatusOficial(ev: EventoStatus): Promise<void> {
-  await wsupabase.from("whatsapp_mensagens").update({ status_entrega: ev.status, erro_entrega: ev.erro }).eq("mensagem_id", ev.wamid)
+  const cobranca = ev.cobranca ? { categoria_cobranca: ev.cobranca.categoria, cobravel: ev.cobranca.cobravel } : {}
+  await wsupabase.from("whatsapp_mensagens").update({ status_entrega: ev.status, erro_entrega: ev.erro, ...cobranca }).eq("mensagem_id", ev.wamid)
   if (ev.status === "delivered" || ev.status === "read") await registrarStatusEntrega(ev.wamid, ev.status).catch(() => {})
 }
 

@@ -23,7 +23,7 @@ export default function AssistentePage() {
   return (
     <RequireGestor>
       <div className="flex flex-col gap-5">
-        <PageHeading badge="Colucci Conecta 360°" title="Assistente Virtual" subtitle="Atendimento 24h por WhatsApp: boletos, contratos, reajustes e encaminhamento para a equipe." />
+        <PageHeading badge="Assistente 360°" title="Assistente Virtual" subtitle="Atendimento 24h por WhatsApp: boletos, contratos, reajustes e encaminhamento para a equipe." />
 
         <div role="tablist" className="flex gap-1 overflow-x-auto border-b border-border">
           {ABAS.map(({ id, rotulo, icone: Icone }) => (

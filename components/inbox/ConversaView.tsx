@@ -62,7 +62,7 @@ export function ConversaView(){
     const leadId = (conv as any).leadId
     const telefone = (conv as any).telefone
     if(!leadId && !telefone) return
-    const inst = instanciaSelecionada || "patricia-6c2875b4"
+    const inst = instanciaSelecionada
     const params = leadId ? `leadId=${encodeURIComponent(leadId)}` : `telefone=${encodeURIComponent(telefone)}`
     const chave = selectedId
     let cancelled = false
@@ -136,7 +136,8 @@ export function ConversaView(){
     if(modoReal){
       enviandoRef.current = true
       try{
-        const inst = instanciaSelecionada || "patricia-6c2875b4"
+        const inst = instanciaSelecionada
+        if(!inst) throw new Error("Selecione o número de WhatsApp antes de enviar")
         const r = await fetch("/api/whatsapp/send", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ instanceName: inst, telefone: (conv as any).telefone, texto: content }) })
         const j = await r.json()
         if(!j.ok) throw new Error(j.erro || "falha")

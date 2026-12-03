@@ -1,6 +1,6 @@
 "use client"
 import { create } from "zustand"
-import { mockConversas, mockMensagens, type InboxConversation, type InboxMessage } from "./inbox-mock"
+import type { InboxConversation, InboxMessage } from "./inbox-mock"
 
 const LIDO_KEY = "inbox-lido-em"
 function lerLido(): Record<string, string> {
@@ -47,12 +47,13 @@ type InboxState = {
 }
 
 export const useInboxStore = create<InboxState>((set, get) => ({
-  conversas: mockConversas,
-  mensagens: mockMensagens,
+  // Começa vazio: dados de demonstração não podem aparecer enquanto as conversas reais carregam.
+  conversas: [],
+  mensagens: {},
   selectedId: null,
   filtro: "",
   modoReal: false,
-  instanciaSelecionada: "patricia-6c2875b4",
+  instanciaSelecionada: "",
   ordenacao: "prioridade_ia" as OrdenacaoInbox,
   filtroOrigem: "todas",
   filtroStatus: "todos",

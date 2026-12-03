@@ -74,6 +74,11 @@ export async function generateAIResponse({ aiId, userMessage, conversationHistor
     if(joined.trim()) context = "\n\n# CONTEXTO RELEVANTE:\n" + joined
   }
 
+  // Agente recém-criado vem sem instruções: o Claude recusa system em branco ("text content blocks must contain non-whitespace text")
+  // e, pior, uma IA sem instruções responderia clientes sem regra nenhuma. Falha com mensagem clara em vez de responder.
+  if (!String(ai.system_prompt ?? "").trim()) {
+    throw new Error("Este agente ainda não tem instruções. Preencha o prompt em \"Prompts & Voz\" e salve antes de testar ou ligar.")
+  }
   let systemPrompt = (ai.system_prompt || "") + context + "\n\n" + (ai.additional_instructions || "")
   const brand = (ai as any).brand_voice || ""
   if(brand) systemPrompt += `\n\nTom de voz: ${brand}`

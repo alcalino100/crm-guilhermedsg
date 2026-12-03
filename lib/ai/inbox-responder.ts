@@ -1,5 +1,6 @@
 import { normalizePhone } from "@/lib/labels"
 import { sendPresence, sendWhatsAppText } from "@/lib/whatsapp/server"
+import { dividirEmMensagens, tempoDigitandoMs } from "./mensagens-picadas"
 import {
   getBoundInstances,
   getRules,
@@ -37,6 +38,8 @@ export interface ResponderConversaIaParams {
   userMessage: string
   inserirUsuario: boolean
   ignorarLimite: boolean
+  /** ID da mensagem do cliente (API oficial: necessário para mostrar "digitando…"). */
+  mensagemId?: string
 }
 
 // Gera + registra + ENVIA a resposta da IA numa conversa já existente (com limite de
@@ -55,6 +58,7 @@ export async function responderConversaIa({
   userMessage,
   inserirUsuario,
   ignorarLimite,
+  mensagemId,
 }: ResponderConversaIaParams): Promise<{ ok: boolean; erro?: string }> {
   const t0 = Date.now()
   // Mensagem vazia (sticker/reaction sem texto): não aciona ciclo de IA.
@@ -226,7 +230,7 @@ export async function responderConversaIa({
 
     if (rules.style.waitMs > 0) await sleep(Math.min(rules.style.waitMs, 15000))
     // Velocidade percebida: "digitando..." antes de gerar (best-effort).
-    if (instanceName) await sendPresence(instanceName, telefone).catch(() => {})
+    if (instanceName) await sendPresence(instanceName, telefone, "composing", mensagemId).catch(() => {})
     const metas = await metasAtivasParaPrompt(AI_ID)
     const partesSuplemento = [regrasParaPrompt(rules, nomeApresentacao(agenteNome)), metas]
     // Agenda (opt-in por agente): tools + instrução de consulta antes de propor.
@@ -286,7 +290,20 @@ export async function responderConversaIa({
     })
 
     if (!instanceName) return { ok: false, erro: "Instância não informada." }
-    const envRes = await sendWhatsAppText(instanceName, telefone, aiResp)
+    // Mensagens picadas: cada parágrafo vai como uma mensagem, com "digitando…" e pausa proporcional entre elas.
+    const partes = dividirEmMensagens(aiResp)
+    const enviadas: { texto: string; keyId?: string }[] = []
+    let envRes: { ok: boolean; erro?: string; keyId?: string } = { ok: false, erro: "Nada enviado." }
+    for (let i = 0; i < partes.length; i++) {
+      if (i > 0) {
+        await sendPresence(instanceName, telefone, "composing", mensagemId).catch(() => {})
+        await sleep(tempoDigitandoMs(partes[i]))
+      }
+      const r = await sendWhatsAppText(instanceName, telefone, partes[i])
+      if (!r.ok) { envRes = enviadas.length ? { ok: true, erro: r.erro, keyId: envRes.keyId } : r; break }
+      enviadas.push({ texto: partes[i], keyId: r.keyId })
+      envRes = r
+    }
 
     // Degrau da pipeline: IA enviou = IA assumiu. Lead em novo/em_atendimento
     // vai para atendimento_ia (dono agora é a IA; gestor vê, corretor não).
@@ -317,16 +334,21 @@ export async function responderConversaIa({
     // Evolution apenas confirma a entrega e NÃO duplica graças ao key_id).
     if (envRes.ok) {
       try {
-        await db().from("whatsapp_mensagens").insert({
-          instance_name: instanceName,
-          telefone,
-          nome_contato: null,
-          corpo: aiResp,
-          lead_id: leadIdEfetivo ?? null,
-          de_mim: true,
-          veio_de_anuncio: false,
-          mensagem_id: envRes.keyId ?? null,
-        })
+        const oficial = instanceName.startsWith("oficial:")
+        // Uma linha por mensagem enviada (picadas), na ordem; o criado_em crescente mantém a sequência no Inbox.
+        for (const e of enviadas) {
+          await db().from("whatsapp_mensagens").insert({
+            instance_name: instanceName,
+            telefone,
+            nome_contato: null,
+            corpo: e.texto,
+            lead_id: leadIdEfetivo ?? null,
+            de_mim: true,
+            veio_de_anuncio: false,
+            mensagem_id: e.keyId ?? null,
+            ...(oficial ? { canal: "oficial", status_entrega: "sent" } : {}),
+          })
+        }
       } catch {
         /* vitrine é best-effort */
       }

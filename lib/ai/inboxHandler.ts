@@ -378,6 +378,7 @@ export async function handleIAInbound({
       userMessage: textoEfetivo,
       inserirUsuario: true,
       ignorarLimite: false,
+      mensagemId,
     })
     try {
       await db().from("automation_logs").insert({

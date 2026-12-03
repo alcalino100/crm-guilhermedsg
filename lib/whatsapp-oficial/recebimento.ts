@@ -54,7 +54,7 @@ async function armazenarMidia(instanceName: string, wamid: string, mediaId: stri
 /** Aciona o atendimento automático conforme o modo do canal. Cada camada tem as próprias travas (ligado/números de teste/regra de ouro). */
 async function acionarAtendimentoAutomatico(canal: CanalInfo, ev: EventoMensagem, instanceName: string, corpo: string, leadId: string | null): Promise<void> {
   if (canal.modo === "manual" || ehEventoDeTeste(ev.wamid) || !corpo.trim()) return
-  void marcarComoLida(ev.phoneNumberId, ev.wamid)
+  void marcarComoLida(ev.phoneNumberId, ev.wamid, true) // lida + "digitando…" enquanto a IA/assistente prepara a resposta
   try {
     if (canal.modo === "assistente") {
       const { handleAssistenteInbound } = await import("@/lib/assistente/whatsapp")

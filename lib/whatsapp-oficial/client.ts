@@ -33,9 +33,12 @@ export async function enviarTextoOficial(phoneNumberId: string, para: string, te
 }
 
 /** Marca a mensagem como lida (tique azul para o cliente). Best-effort. */
-export async function marcarComoLida(phoneNumberId: string, wamid: string): Promise<void> {
+export async function marcarComoLida(phoneNumberId: string, wamid: string, digitando = false): Promise<void> {
   if (!tokenCloud()) return
-  await graph(`/${encodeURIComponent(phoneNumberId)}/messages`, { method: "POST", body: JSON.stringify({ messaging_product: "whatsapp", status: "read", message_id: wamid }) }).catch(() => {})
+  // typing_indicator: a Meta mostra "digitando…" ao cliente (até ~25 s ou até a próxima mensagem). Só existe atrelado a uma mensagem recebida.
+  const corpo: Record<string, unknown> = { messaging_product: "whatsapp", status: "read", message_id: wamid }
+  if (digitando) corpo.typing_indicator = { type: "text" }
+  await graph(`/${encodeURIComponent(phoneNumberId)}/messages`, { method: "POST", body: JSON.stringify(corpo) }).catch(() => {})
 }
 
 /** Baixa uma mídia recebida (2 passos: URL temporária + download autenticado). */

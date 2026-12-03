@@ -205,9 +205,16 @@ export async function resolveNotifyTarget(): Promise<NotifyTarget | null> {
 
 // Presença "digitando..." (velocidade percebida). Best-effort: nunca derruba.
 // Evolution v2: POST /chat/sendPresence/{instance} { number, presence, delay }.
-export async function sendPresence(instanceName: string, telefone: string, presence: "composing" | "recording" | "paused" = "composing"): Promise<void> {
+export async function sendPresence(instanceName: string, telefone: string, presence: "composing" | "recording" | "paused" = "composing", mensagemId?: string): Promise<void> {
   try {
-    if (instanceName.startsWith("oficial:")) return // a API oficial não tem "digitando" sem resposta associada
+    if (instanceName.startsWith("oficial:")) {
+      // API oficial: "digitando" só existe atrelado a uma mensagem recebida do cliente (typing_indicator).
+      if (presence === "composing" && mensagemId) {
+        const { marcarComoLida } = await import("@/lib/whatsapp-oficial/client")
+        await marcarComoLida(instanceName.slice("oficial:".length), mensagemId, true)
+      }
+      return
+    }
     const cfg = evolutionConfig()
     if (!cfg.ok || !instanceName || !telefone) return
     const ctrl = new AbortController()

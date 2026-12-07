@@ -17,10 +17,17 @@ export const capturaSchema = z.object({
   utm_source: curto(200), utm_medium: curto(200), utm_campaign: curto(200), utm_term: curto(200), utm_content: curto(200),
   fbclid: curto(500), fbc: curto(300), fbp: curto(300),
   event_id: curto(100),
+  tags: z.array(z.string().trim().min(1).max(40)).max(10).optional(), // etiquetas extras (ex.: "funil-ga", "qualificado")
   hp: curto(200), // isca para robôs: humano nunca preenche
   t: z.number().int().min(0).max(86_400_000).optional(), // tempo (ms) que o formulário ficou aberto
 })
 export type DadosCaptura = z.infer<typeof capturaSchema>
+
+/** "site" sempre; as extras só com letras, números, "-", "_", ":" e ".", sem repetir. */
+export function tagsDoLead(d: Pick<DadosCaptura, "tags">): string[] {
+  const extras = (d.tags ?? []).map((t) => t.toLowerCase()).filter((t) => /^[a-z0-9_:.\-]+$/.test(t))
+  return [...new Set(["site", ...extras])]
+}
 
 /** Lista de origens (CORS) aceitas, vinda de LEAD_ALLOWED_ORIGINS (separadas por vírgula). Vazia = recusa tudo. */
 export function origensPermitidas(env: Record<string, string | undefined> = process.env): string[] {
@@ -82,7 +89,7 @@ export async function capturarLead(db: Db, d: DadosCaptura, ctx: { ip?: string |
   const origem = classificarOrigem(d)
   const { data, error } = await db.from("leads").insert({
     nome: d.nome, telefone: tel, email: d.email || "", origem, status: "novo", temperatura: "morno",
-    referencia_imovel: d.servico || "", referencias: [], tags: ["site"],
+    referencia_imovel: d.servico || "", referencias: [], tags: tagsDoLead(d),
     observacoes: montarObservacoes(d), consentimento_contato: true,
     utm_campaign: d.utm_campaign || null, utm_adset: d.utm_term || null, utm_ad: d.utm_content || null,
     fbc: d.fbc || null, fbp: d.fbp || null, client_ip: ctx.ip || null, client_ua: ctx.ua?.slice(0, 400) || null,

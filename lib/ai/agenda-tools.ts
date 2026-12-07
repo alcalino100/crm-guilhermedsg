@@ -1,14 +1,15 @@
 import { createClient } from "@supabase/supabase-js"
 import { SUPABASE_URL } from "@/lib/supabase/config"
 import { SUPABASE_SERVER_KEY } from "@/lib/supabase/server-key"
+import { enviarEventoDeEtapa } from "@/lib/meta/etapas"
 
 function db() {
   return createClient(SUPABASE_URL, SUPABASE_SERVER_KEY)
 }
 
-// Janela de agendamento: seg–sex, 08:00–18:00, blocos de 30min (America/Sao_Paulo).
+// Janela de agendamento (horário comercial): seg–sex, 09:00–18:00, blocos de 30min (America/Sao_Paulo).
 const DIAS_UTEIS = [1, 2, 3, 4, 5]
-const INICIO_MIN = 8 * 60
+const INICIO_MIN = 9 * 60
 const FIM_MIN = 18 * 60
 const BLOCO_MIN = 30
 
@@ -117,6 +118,8 @@ export async function agendarOuRemarcar(params: {
         event_description: linha,
         actor_type: "ia",
       })
+      // Meta (CAPI): reunião marcada pela IA também vira ReuniaoAgendada (1x por lead; remarcar não duplica)
+      await enviarEventoDeEtapa(db(), leadId, "visita agendada").catch(() => null)
     } catch { /* trilha best-effort */ }
     return { ok: true, acao }
   } catch (e) {

@@ -3,8 +3,9 @@ import { criarFakeDb } from "../email/fake-db"
 
 let fake = criarFakeDb({})
 const capi = vi.fn(async (_evento: Record<string, unknown>) => ({ ok: true }))
+const capiEvento = vi.fn(async (_evento: Record<string, unknown>) => ({ ok: true }))
 vi.mock("@/lib/supabase/admin", () => ({ supabaseAdmin: { from: (t: string) => fake.db.from(t) } }))
-vi.mock("@/lib/meta/capi", () => ({ enviarLeadCapi: (e: Record<string, unknown>) => capi(e) }))
+vi.mock("@/lib/meta/capi", () => ({ enviarLeadCapi: (e: Record<string, unknown>) => capi(e), enviarEventoCapi: (_n: string, e: Record<string, unknown>) => capiEvento(e) }))
 
 import { OPTIONS, POST } from "@/app/api/public/lead/route"
 

@@ -8,7 +8,18 @@ import { useToast } from "@/components/ui/primitives"
 import { useWhatsAppStatus } from "@/lib/whatsapp-status-context"
 
 export function BotSettings({ id }: { id: string }){
-  const { instances: instanciasWA } = useWhatsAppStatus()
+  const { instances: instanciasEvolution } = useWhatsAppStatus()
+  // Canais da API oficial não vêm do contexto de status (só Evolution): busca à parte e junta na lista.
+  const [canaisOficiais, setCanaisOficiais] = useState<{ instance_name: string; corretorNome?: string }[]>([])
+  useEffect(() => {
+    let vivo = true
+    fetch("/api/whatsapp/instancias?oficiais=1").then(r => r.json()).then(j => {
+      const lista = (Array.isArray(j) ? j : j?.data) as { instance_name: string; corretorNome?: string; oficial?: boolean }[] | undefined
+      if (vivo && Array.isArray(lista)) setCanaisOficiais(lista.filter(i => i.oficial))
+    }).catch(() => {})
+    return () => { vivo = false }
+  }, [])
+  const instanciasWA = [...instanciasEvolution, ...canaisOficiais.filter(o => !instanciasEvolution.some(e => e.instance_name === o.instance_name))] as { instance_name: string; corretorNome?: string }[]
   const agent = useAIAgentsStore(s=> s.agents.find(a=>a.id===id))
   const updateLocal = useAIAgentsStore(s=> s.updateAgent)
   const toast = useToast()

@@ -2,6 +2,7 @@
 import { useState } from "react"
 import { cn } from "@/lib/utils"
 import { WhatsappOficialTestes } from "@/components/whatsapp-oficial-testes"
+import { Custos } from "./Custos"
 import { Eventos } from "./Eventos"
 import { Modelos } from "./Modelos"
 import { Numeros } from "./Numeros"
@@ -12,6 +13,7 @@ const ABAS = [
   { id: "visao", rotulo: "Visão geral" },
   { id: "numeros", rotulo: "Números" },
   { id: "modelos", rotulo: "Modelos" },
+  { id: "custos", rotulo: "Custos" },
   { id: "testes", rotulo: "Testes" },
   { id: "eventos", rotulo: "Eventos" },
 ] as const
@@ -36,6 +38,7 @@ export function ApiOficialTela() {
       {aba === "visao" && <VisaoGeral dados={dados} irPara={setAba} />}
       {aba === "numeros" && <Numeros dados={dados} recarregar={recarregar} />}
       {aba === "modelos" && <Modelos dados={dados} />}
+      {aba === "custos" && <Custos />}
       {aba === "testes" && <WhatsappOficialTestes canais={dados.canais} />}
       {aba === "eventos" && <Eventos />}
     </div>

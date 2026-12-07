@@ -19,6 +19,8 @@ export type EventoStatus = {
   status: "sent" | "delivered" | "read" | "failed"
   telefone: string | null
   erro: string | null
+  /** Cobrança informada pela Meta (só vem em sent/delivered). */
+  cobranca: { cobravel: boolean | null; categoria: string | null } | null
 }
 export type EventoOficial = EventoMensagem | EventoStatus
 
@@ -89,6 +91,7 @@ export function parsearWebhook(payload: unknown): EventoOficial[] {
           wamid,
           status: status as EventoStatus["status"],
           telefone: txt(obj(s).recipient_id),
+          cobranca: obj(s).pricing && typeof obj(s).pricing === "object" ? { cobravel: typeof obj(s).pricing.billable === "boolean" ? obj(s).pricing.billable : null, categoria: txt(obj(s).pricing.category) } : null,
           erro: status === "failed" ? [err.code, txt(err.title) ?? txt(obj(err.error_data).details)].filter(Boolean).join(" · ") || "falha no envio" : null,
         })
       }

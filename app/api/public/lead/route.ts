@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { supabaseAdmin } from "@/lib/supabase/admin"
 import { capturaSchema, capturarLead, origensPermitidas, telefoneBR, type Db } from "@/lib/leads/captura"
-import { enviarLeadCapi } from "@/lib/meta/capi"
+import { enviarEventoCapi, enviarLeadCapi } from "@/lib/meta/capi"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -73,6 +73,18 @@ export async function POST(req: Request) {
         }).catch(() => null),
         new Promise((res) => setTimeout(res, 2500)),
       ])
+      // Lead que passou no filtro do formulário => evento LeadQualificado (mesmo event_id do pixel + "_q" para deduplicar).
+      if (d.tags?.includes("qualificado")) {
+        await Promise.race([
+          enviarEventoCapi("LeadQualificado", {
+            lead_id: r.leadId, telefone: tel, nome: d.nome, email: d.email || null, fbc: d.fbc || null, fbp: d.fbp || null,
+            ip: ip === "desconhecido" ? null : ip, ua: req.headers.get("user-agent"), event_source_url: d.pagina || null,
+            event_id: d.event_id ? `${d.event_id}_q` : null,
+            utm_campaign: d.utm_campaign || null, utm_adset: d.utm_term || null, utm_ad: d.utm_content || null,
+          }, "lead_event").catch(() => null),
+          new Promise((res) => setTimeout(res, 2500)),
+        ])
+      }
     }
   }
   return json({ ok: true }, 200, origem)

@@ -50,6 +50,16 @@ export function sendMetaSaleEvent(lead: Lead): void {
   }).catch(() => {})
 }
 
+// Avisa a Meta que o lead entrou em "visita agendada" (ReuniaoAgendada) ou "negociando" (Proposta). Best-effort.
+export function sendMetaStageEvent(leadId: string, etapa: "visita agendada" | "negociando", valor?: number): void {
+  fetch("/api/meta/etapa", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    keepalive: true,
+    body: JSON.stringify({ lead_id: leadId, etapa, valor }),
+  }).catch(() => {})
+}
+
 export function notifyWhatsAppSale(params: {
   nome: string
   valor: number

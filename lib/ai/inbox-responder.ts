@@ -13,6 +13,7 @@ import {
 import { consultarDisponibilidade, agendarOuRemarcar } from "./agenda-tools"
 import { generateAIResponse } from "./generateResponse"
 import { logger } from "@/lib/logger"
+import { contextoDoFunil } from "@/lib/funil/boas-vindas"
 import {
   db,
   MANUAL_PIPELINE_INSTANCES,
@@ -234,7 +235,8 @@ export async function responderConversaIa({
     if (instanceName) await sendPresence(instanceName, telefone, "composing", mensagemId).catch(() => {})
     const metas = await metasAtivasParaPrompt(AI_ID)
     const memoriaTexto = memoriaParaPrompt(await carregarMemoria(AI_ID, telefone))
-    const partesSuplemento = [regrasParaPrompt(rules, nomeApresentacao(agenteNome)), memoriaTexto, metas]
+    const contextoFunil = leadIdEfetivo ? await carregarContextoFunil(leadIdEfetivo) : ""
+    const partesSuplemento = [regrasParaPrompt(rules, nomeApresentacao(agenteNome)), memoriaTexto, metas, contextoFunil]
     // Agenda (opt-in por agente): tools + instrução de consulta antes de propor.
     const usarAgenda = rules.coordination.agendarVisitas && !!leadIdEfetivo
     if (usarAgenda) partesSuplemento.push(suplementoAgendaHoje())
@@ -495,5 +497,16 @@ export async function dispararRespostaIA({
     })
   } catch (e: unknown) {
     return { ok: false, erro: String((e as Error)?.message ?? e) }
+  }
+}
+
+/** Respostas do formulário da landing (só para leads do funil); falha silenciosa não pode derrubar a resposta da IA. */
+async function carregarContextoFunil(leadId: string): Promise<string> {
+  try {
+    const { wsupabase } = await import("@/lib/whatsapp/server")
+    const { data } = await (wsupabase as unknown as { from: (t: string) => any }).from("leads").select("tags, observacoes").eq("id", leadId).maybeSingle()
+    return contextoDoFunil(data)
+  } catch {
+    return ""
   }
 }

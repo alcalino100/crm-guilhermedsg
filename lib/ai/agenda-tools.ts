@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js"
 import { SUPABASE_URL } from "@/lib/supabase/config"
 import { SUPABASE_SERVER_KEY } from "@/lib/supabase/server-key"
+import { enviarEventoDeEtapa } from "@/lib/meta/etapas"
 
 function db() {
   return createClient(SUPABASE_URL, SUPABASE_SERVER_KEY)
@@ -117,6 +118,8 @@ export async function agendarOuRemarcar(params: {
         event_description: linha,
         actor_type: "ia",
       })
+      // Meta (CAPI): reunião marcada pela IA também vira ReuniaoAgendada (1x por lead; remarcar não duplica)
+      await enviarEventoDeEtapa(db(), leadId, "visita agendada").catch(() => null)
     } catch { /* trilha best-effort */ }
     return { ok: true, acao }
   } catch (e) {

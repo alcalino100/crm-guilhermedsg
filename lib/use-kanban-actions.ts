@@ -13,6 +13,7 @@ import {
   broadcastSaleCelebration,
   notifyWhatsAppSale,
   sendMetaSaleEvent,
+  sendMetaStageEvent,
 } from "@/lib/kanban-sale-dispatcher"
 
 export function useKanbanActions({
@@ -305,6 +306,7 @@ export function useKanbanActions({
       corretor: userName(vCorretor),
       texto: `Reunião agendada para ${vData.split("-").reverse().join("/")} às ${vHora} — Ref: ${vRefs.trim()}.`,
     })
+    sendMetaStageEvent(visitLead.id, "visita agendada")
     toast("Reunião agendada e enviada para a agenda.")
     setVisitLead(null)
   }
@@ -322,6 +324,7 @@ export function useKanbanActions({
       return
     }
     updateLead(propLead.id, { valorNegociacao: valor, refProposta: pRefs.trim() })
+    sendMetaStageEvent(propLead.id, "negociando", valor)
     if (pObs) addInteraction(propLead.id, { corretor: userName(propLead.corretorId), texto: pObs })
     logAudit({
       leadId: propLead.id,

@@ -60,12 +60,21 @@ export function buildLeadEvent(input: PurchaseEventInput) {
   return buildEventCore("Lead", input)
 }
 
-function buildEventCore(eventName: "Purchase" | "Lead", input: PurchaseEventInput) {
+// Eventos das etapas do funil (além de Lead e Purchase). "Proposta" e "Purchase" levam valor em BRL.
+export type MetaEventName = "Purchase" | "Lead" | "LeadQualificado" | "ReuniaoAgendada" | "Proposta"
+const EVENTOS_COM_VALOR: MetaEventName[] = ["Purchase", "Proposta"]
+
+export function buildStageEvent(eventName: MetaEventName, input: PurchaseEventInput) {
+  return buildEventCore(eventName, input)
+}
+
+function buildEventCore(eventName: MetaEventName, input: PurchaseEventInput) {
   const eventTime = input.event_time ?? Math.floor(Date.now() / 1000)
   const phoneDigits = String(input.telefone).replace(/\D/g, "")
   const nomePartes = String(input.nome ?? "").trim().split(/\s+/)
   const userData: Record<string, any> = {
     ph: [hashMetaValue(phoneDigits)],
+    em: input.email?.trim() ? [hashMetaValue(input.email)] : undefined,
     fn: nomePartes[0] ? [hashMetaValue(nomePartes[0])] : undefined,
     ln: nomePartes.length > 1 ? [hashMetaValue(nomePartes.slice(1).join(" "))] : undefined,
   }
@@ -86,7 +95,7 @@ function buildEventCore(eventName: "Purchase" | "Lead", input: PurchaseEventInpu
     utm_adset: input.utm_adset ?? null,
     utm_ad: input.utm_ad ?? null,
   }
-  if (eventName === "Purchase") {
+  if (EVENTOS_COM_VALOR.includes(eventName)) {
     customData.currency = "BRL"
     customData.value = typeof input.valor === "number" ? input.valor : Number.parseFloat(String(input.valor ?? "")) || 0
   }
@@ -94,7 +103,7 @@ function buildEventCore(eventName: "Purchase" | "Lead", input: PurchaseEventInpu
   const event: Record<string, any> = {
     event_name: eventName,
     event_time: eventTime,
-    event_id: input.event_id?.trim() || (eventName === "Lead" ? `lead-${input.lead_id}-${eventTime}` : `${input.lead_id}-${eventTime}`),
+    event_id: input.event_id?.trim() || (eventName === "Purchase" ? `${input.lead_id}-${eventTime}` : `${eventName.toLowerCase()}-${input.lead_id}-${eventTime}`),
     action_source: "website",
     event_source_url: input.event_source_url?.trim() || process.env.NEXT_PUBLIC_APP_URL || "",
     user_data: userData,
@@ -153,6 +162,37 @@ export async function enviarLeadCapi(input: PurchaseEventInput): Promise<{ ok: b
       status: "erro",
       meta_message: e.message,
     })
+    return { ok: false, erro: e.message }
+  }
+}
+
+// Envia um evento de etapa/qualificação (CAPI) e registra em meta_event_logs. Best-effort.
+export async function enviarEventoCapi(
+  eventName: MetaEventName,
+  input: PurchaseEventInput,
+  origem = "etapa",
+): Promise<{ ok: boolean; http?: number; erro?: string | null; event_id?: string }> {
+  const token = resolveMetaToken()
+  if (!token) return { ok: false, erro: "sem token Meta" }
+  const pixel = metaPixelId()
+  if (!pixel) return { ok: false, erro: "META_PIXEL_ID não configurado" }
+  const base = {
+    origem, event_name: eventName, pixel_id: pixel, lead_id: input.lead_id, nome: input.nome, telefone: input.telefone,
+    valor: EVENTOS_COM_VALOR.includes(eventName) ? input.valor : null, corretor_id: input.corretor_id,
+    campaign_id: input.campanha_id, adset_id: input.adset_id, ad_id: input.ad_id,
+  }
+  try {
+    const event = buildStageEvent(eventName, input)
+    const { status, json } = await sendMetaEvents(token, pixel, [event])
+    const ok = !json.error
+    await persistMetaEventLog({
+      ...base, event_id: event.event_id, status: ok ? "enviado" : "erro", http_status: status,
+      events_received: ok ? json.events_received : null, meta_code: ok ? null : json.error?.code,
+      meta_message: ok ? null : json.error?.message, event_time: event.event_time,
+    })
+    return { ok, http: status, erro: json.error?.message ?? null, event_id: event.event_id }
+  } catch (e: any) {
+    await persistMetaEventLog({ ...base, status: "erro", meta_message: e.message })
     return { ok: false, erro: e.message }
   }
 }
